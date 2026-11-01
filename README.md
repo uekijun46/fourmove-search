@@ -6,8 +6,30 @@
   unknot. Each solution is written as a checked certificate `results/13/<knot>.json`; every attempt is logged in
   `results/13/log.tsv` (knot, pass, status, end knot, moves, depth, peak crossings, knots seen, seconds, steps not
   decided by Reidemeister moves). Resumable; `--shard I/N` splits the table, `--workers` sets the processes.
-- In the certificates of this search, the last step (reaching the known knot) is usually decided by SnapPy's
-  identification of the exterior (an isometry), not by Reidemeister moves.
+- Status: all 9988 prime knots of 13 crossings are solved (`results/13/`, 9988 certificates). Number of 4-moves:
+  1 move for 9053 knots, 2 for 675, 3 for 143, 4 for 74, 5 for 29, 6 for 11, 7 for 3 (K13a3428, K13a4696,
+  K13n3983). End: a knot of 12 crossings for 4617 knots, of 11 crossings for 1384, of at most 10 crossings for
+  3856, the unknot for 131. Passes: `p1` (width 12, depth 6, 60 s; 9850 solved), `p2` for the 37 knots left (width 24,
+  depth 8, 300 s; 36 solved), `p3s29` for K13a3428 (width 48, depth 10, 1200 s, seed 29); the pilot pass covered the first
+  101 knots.
+- Every step of every certificate is decided by Reidemeister moves: either by spherogram's simplification
+  (`Reidemeister`) or by Regina's exhaustive Reidemeister rewriting (`Regina`, see below). The last step, which
+  reaches a reduced diagram of the table knot, typically needs flype-like moves that do not decrease the number of
+  crossings; spherogram's simplification does not find them, but Regina's rewriting with at most 2 (in five cases 3)
+  extra crossings does.
+
+## Regina witnesses
+- `certlib.regina_rewrite(A, B)`: simplify A by spherogram (mode `global`, recorded seed), then let Regina
+  (`Link.rewrite`) enumerate every diagram reachable by Reidemeister moves with at most h extra crossings, and compare
+  Regina's diagram signatures with that of B. The witness `{"regina": h, "seed": s}` is replayed by `check.py`.
+- Regina's signatures identify a diagram with its mirror image. At the last step this does not matter (a knot and its
+  mirror image are 4-move trivial together). At an intermediate step the mirror image is excluded when the Jones
+  polynomials (Regina, exact) of the two diagrams agree and differ from that of the mirror image; the method string
+  says which case occurred. Even a step decided only up to mirror image keeps the chain valid for 4-move triviality:
+  if the result of the i-th move is the mirror image of D_{i+1}, the mirror image of the rest of the chain is again a
+  chain of 4-moves, and it ends at the mirror image of the end, which is 4-move trivial as well.
+- `add_witnesses.py [--tries N] [--jobs J] [--height H] CERT ...` records such witnesses; `check.py --tries 3` checks
+  many certificates quickly, replaying the recorded witnesses.
 
 ## Certificates (format 2) and the general checker
 - `results/*.json`: all certificates in one format (`fourmove-cert/2`, described in `certlib.py`): for every step the

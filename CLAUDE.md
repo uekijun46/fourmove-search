@@ -15,6 +15,10 @@ and every claim of 4-move triviality must come with a certificate that passes an
   `(n, adj)` diagram (see `mkcables.py` for how to make one). It stops when it reaches a knot of at most
   12 crossings, which is known to be 4-move trivial (Dabkowski–Jablan–Khan–Sahi). A found chain is saved as
   `ktarget_TAG_SEED.pkl`.
+- 13-crossing table: all 9988 prime knots of 13 crossings are 4-move trivial; `results/13/<knot>.json` (one
+  certificate each, every step decided by Reidemeister moves) and `results/13/log.tsv`. Search: `table_search.py`
+  (`--crossings`, `--pass`, `--seed`, `--only`, `--out work` with `sync_results.sh` for long runs). Checking all of
+  them: `python3 check.py --tries 3 results/13/*.json` (about an hour on two cores; split the list to parallelize).
 
 ## Setup
 
@@ -38,7 +42,7 @@ The animation packages (scipy and below in `requirements.txt`) are needed only f
 2. A new certificate must be in the format `fourmove-cert/2` (see `certlib.py` and `results/fig8_2cable.json`):
    for every step the slot adjacency `D`, the PD code and the move, with `start` (a braid word or a name) and `end`.
    Run `python3 add_witnesses.py CERT` to record Reidemeister witnesses, then `python3 check.py CERT` must print OK.
-   Report, for every step, the method that decided it (`Reidemeister`, `isometry` or `HFK`); a step decided only by
+   Report, for every step, the method that decided it (`Reidemeister`, `Regina`, `isometry` or `HFK`); a step decided only by
    `HFK` is evidence, not a proof, unless HFK is known to detect that knot.
 3. Long runs must be resumable: write a checkpoint and a progress log at regular intervals, and commit the
    results found so far. Cloud sessions stop after a period of inactivity.
@@ -51,6 +55,11 @@ The animation packages (scipy and below in `requirements.txt`) are needed only f
 - "Reidemeister" means: spherogram's simplification, which applies only Reidemeister moves, turns one diagram into a
   diagram isomorphic to the other. The correctness of spherogram's moves is trusted. An independent replay of the
   elementary moves (as `record.py` does for the figures) would remove this dependence.
+- "Regina" means: after a recorded spherogram simplification, Regina's `Link.rewrite` (exhaustive Reidemeister moves
+  with at most h extra crossings) reaches a diagram whose Regina signature equals that of the target. Signatures do
+  not distinguish mirror images; at intermediate steps the mirror is excluded by the Jones polynomial when possible,
+  and the method string says so. Regina's implementation of the moves and of `fromPD` is trusted. The PD code passed
+  to Regina is spherogram's `PD_code()`; a convention mismatch would mirror both sides alike.
 - The old `check_cert.py` and `verify.py` are kept for reference; use `check.py` for everything.
-- All certificates in `results/` are decided by Reidemeister moves at every step, so an independent re-check of
-  isometries (e.g. with Regina) is not needed for them.
+- All certificates in `results/` and `results/13/` are decided by Reidemeister moves (spherogram or Regina) at every
+  step, so no step depends on SnapPy's numerical isometry test or on HFK.
