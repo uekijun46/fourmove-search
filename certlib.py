@@ -367,6 +367,10 @@ def load(path):
 
 
 def save(cert, path):
-    with open(path, 'w') as f:
+    """Write atomically (a temporary file, then rename), so that an interrupted run leaves no partial file."""
+    import os
+    tmp = path + '.tmp'
+    with open(tmp, 'w') as f:
         json.dump(cert, f, separators=(',', ':'))
         f.write('\n')
+    os.replace(tmp, path)
