@@ -154,7 +154,10 @@ def regina_link(n, adj):
     return regina.Link.fromPD([[x + 1 for x in c] for c in diag_to_link(n, adj).PD_code()])
 
 
-def regina_rewrite(A, B, hmax=2, seed=None, height=None):
+REGINA_HMAX = 2        # largest rewrite height searched when no witness is recorded
+
+
+def regina_rewrite(A, B, hmax=None, seed=None, height=None):
     """Search a Reidemeister path from A to B up to mirror image: simplify A by spherogram (mode 'global', given
     seed), then let Regina enumerate every diagram reachable from it by Reidemeister moves with at most h extra
     crossings (h = 0, 1, ..., hmax), and compare Regina's diagram signatures (which identify diagrams up to
@@ -167,6 +170,8 @@ def regina_rewrite(A, B, hmax=2, seed=None, height=None):
         return None
     if A[0] == 0 or B[0] == 0:
         return None
+    if hmax is None:
+        hmax = REGINA_HMAX
     seeds = [seed] if seed is not None else [0, 1, 2]
     target = regina_link(*B).sig()
     for s in seeds:
