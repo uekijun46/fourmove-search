@@ -174,8 +174,9 @@ def main():
     ap.add_argument('--tries', type=int, default=200)
     ap.add_argument('--pass', dest='passname', default='p1')
     ap.add_argument('--only', default='')
+    ap.add_argument('--out', default='', help='output folder (default results/<crossings>)')
     a = ap.parse_args()
-    out = f'results/{a.crossings}'
+    out = a.out or f'results/{a.crossings}'
     os.makedirs(out, exist_ok=True)
     logp = os.path.join(out, 'log.tsv')
     done = set()

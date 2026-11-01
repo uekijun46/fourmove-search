@@ -15,3 +15,6 @@ frames/
 # scratch
 scratch/
 tmp/
+
+# working output of long runs; synced into results/ by sync_results.sh
+work/
