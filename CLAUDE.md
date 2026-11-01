@@ -51,8 +51,6 @@ The animation packages (scipy and below in `requirements.txt`) are needed only f
 - "Reidemeister" means: spherogram's simplification, which applies only Reidemeister moves, turns one diagram into a
   diagram isomorphic to the other. The correctness of spherogram's moves is trusted. An independent replay of the
   elementary moves (as `record.py` does for the figures) would remove this dependence.
-- `results/T25_2_11_cable.json`: move 1 is decided only by equal knot Floer homology (both knots are satellites, so
-  the isometry test does not apply). See the log of `add_witnesses.py` for the current state.
 - The old `check_cert.py` and `verify.py` are kept for reference; use `check.py` for everything.
-- An independent re-check of the isometries with Regina is no longer needed for the certificates that are decided by
-  Reidemeister moves at every step.
+- All certificates in `results/` are decided by Reidemeister moves at every step, so an independent re-check of
+  isometries (e.g. with Regina) is not needed for them.

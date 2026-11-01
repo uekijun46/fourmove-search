@@ -11,9 +11,12 @@
   successful mode and seed in the certificate (`R`, `start_R`), so that `check.py` replays them in seconds.
 - `convert_old.py` produced `results/` from the older `cert_*.json`. The PD-only certificates fixed the slots of a crossing
   only up to a rotation by 2; the converter resolves this by checking which choice gives the next diagram.
-- Status: `fig8_2cable.json` (27 moves), `trefoil_2_7_cable.json`, `trefoil_2_5_cable.json` and
-  `trefoil_parallel_2cable_to_hopf.json` are decided by Reidemeister moves at every step, including the start (against the
-  braid closure) and the end. They no longer depend on SnapPy's numerical isometry test.
+- A witness is either one simplification of one diagram onto the other (mode, seed, direction) or, when neither side
+  simplifies onto the other, two simplifications (seeds `seed` and `seed_other`) that reach a common diagram.
+- Status: all five certificates (`fig8_2cable.json` with 27 moves, `T25_2_11_cable.json`, `trefoil_2_7_cable.json`,
+  `trefoil_2_5_cable.json`, `trefoil_parallel_2cable_to_hopf.json`) are decided by Reidemeister moves at every step,
+  including the start (against the braid closure) and the end. They no longer depend on SnapPy's numerical isometry test
+  or on knot Floer homology; `check.py results/*.json` takes about two seconds.
 
 - `fm.py`: diagrams as slot adjacency; `insert_twist` inserts 4 half twists between two edges on a common face (= one 4-move); `simplify` = Reidemeister simplification (spherogram).
 - `cables.py`: 2-cables via doubled braids. `dbl.py`: blackboard doubling of a PD diagram.
