@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+
+# logs and run markers
+*.log
+*.out
+*.done
+
+# large or regenerable outputs (videos, frame dumps, resume states)
+*.mp4
+*_state*.pkl
+fm_*.mp4
+frames/
+
+# scratch
+scratch/
+tmp/

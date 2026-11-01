@@ -1,0 +1,11 @@
+# Search engine, certificates and checkers
+snappy          # includes spherogram (knot diagrams, Reidemeister simplification, HFK)
+numpy
+networkx
+
+# Figures and animation only (render*.py, anim_build*.py, geom.py, move*.py, odraw.py)
+scipy
+scikit-image
+cairocffi
+imageio-ffmpeg
+Pillow

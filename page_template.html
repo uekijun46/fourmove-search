@@ -1,0 +1,214 @@
+<title>4₁ 2-cable の27手</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;700&family=Noto+Sans+JP:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: an atlas of plates. A step index (27 entries) beside a grid of numbered frames for the chosen step. */
+:root {
+  --paper: #f4f5f2;
+  --card: #ffffff;
+  --ink: #1b2024;
+  --muted: #5d6870;
+  --rule: #d8dcd6;
+  --accent: #23566a;
+  --accent-soft: #e2ecef;
+  --hl-edge: #c9302a;
+  --hl-cross: #e07a10;
+  --new-cross: #2867d6;
+  --ok: #2f7a4a;
+  --f-display: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif;
+  --f-body: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", system-ui, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #13171a; --card: #1b2125; --ink: #e5e9ea; --muted: #9aa5ac; --rule: #2e363b;
+    --accent: #8cc3d6; --accent-soft: #1f3640; --hl-edge: #ff6b5f; --hl-cross: #ffa448; --new-cross: #72a9ff; --ok: #7fd09c;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #13171a; --card: #1b2125; --ink: #e5e9ea; --muted: #9aa5ac; --rule: #2e363b;
+  --accent: #8cc3d6; --accent-soft: #1f3640; --hl-edge: #ff6b5f; --hl-cross: #ffa448; --new-cross: #72a9ff; --ok: #7fd09c;
+  color-scheme: dark;
+}
+body { background: var(--paper); color: var(--ink); font-family: var(--f-body); font-size: 15px; line-height: 1.7; }
+.wrap { max-width: 1240px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 28px 56px; }
+header { display: grid; gap: 14px; max-width: 78ch; }
+h1 { font-family: var(--f-display); font-weight: 700; font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.3rem); line-height: 1.35; margin: 0; text-wrap: balance; }
+h1 .sub { display: block; font-size: 0.55em; color: var(--muted); font-weight: 600; margin-top: 4px; }
+.lead { margin: 0; }
+.mono { font-family: var(--f-mono); font-variant-numeric: tabular-nums; }
+.legend { display: flex; flex-wrap: wrap; gap: 10px 22px; margin: 6px 0 0; padding: 12px 14px; border: 1px solid var(--rule); border-radius: 8px; background: var(--card); font-size: 13.5px; }
+.legend span { display: inline-flex; align-items: center; gap: 8px; }
+.sw { width: 26px; height: 14px; flex: none; }
+.layout { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 28px; margin-top: 28px; align-items: start; }
+nav.steps { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 12px); max-height: calc(100vh - 24px); overflow-y: auto; border: 1px solid var(--rule); border-radius: 8px; background: var(--card); }
+nav.steps h2 { font-size: 12px; letter-spacing: 0.08em; color: var(--muted); margin: 0; padding: 10px 14px 6px; font-weight: 500; }
+nav.steps ol { list-style: none; margin: 0; padding: 0 0 8px; }
+nav.steps button { all: unset; box-sizing: border-box; display: grid; grid-template-columns: 2.4em 1fr; width: 100%; padding: 5px 14px; cursor: pointer; font-size: 13px; line-height: 1.45; }
+nav.steps button:hover { background: var(--accent-soft); }
+nav.steps button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+nav.steps button[aria-current="true"] { background: var(--accent-soft); box-shadow: inset 3px 0 0 var(--accent); }
+nav.steps .no { font-family: var(--f-mono); color: var(--muted); }
+nav.steps .cn { font-family: var(--f-mono); font-variant-numeric: tabular-nums; }
+nav.steps .nm { display: block; color: var(--muted); font-size: 12px; }
+.stephead { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 16px; border-bottom: 1px solid var(--rule); padding-bottom: 10px; }
+.stephead h2 { font-family: var(--f-display); font-size: 1.5rem; margin: 0; font-weight: 700; }
+.stephead .meta { color: var(--muted); font-size: 13.5px; }
+.pager { display: flex; gap: 8px; }
+.pager button { font: inherit; font-size: 13px; padding: 6px 12px; border-radius: 6px; border: 1px solid var(--rule); background: var(--card); color: var(--ink); cursor: pointer; }
+.pager button:hover:not(:disabled) { border-color: var(--accent); }
+.pager button:disabled { opacity: 0.4; cursor: default; }
+.pager button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.frames { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 18px; margin-top: 18px; }
+figure.fr { margin: 0; background: var(--card); border: 1px solid var(--rule); border-radius: 8px; padding: 12px 14px 14px; display: grid; gap: 8px; min-width: 0; }
+figure.fr .top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+figure.fr .idx { font-family: var(--f-mono); font-size: 12px; color: var(--muted); }
+.tag { font-family: var(--f-mono); font-size: 11.5px; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--rule); color: var(--muted); white-space: nowrap; }
+.tag.four { border-color: var(--hl-edge); color: var(--hl-edge); }
+.tag.end { border-color: var(--accent); color: var(--accent); }
+figure.fr svg.kd { width: 100%; height: auto; display: block; }
+figure.fr figcaption { font-size: 13.5px; line-height: 1.6; }
+figure.fr .check { font-size: 12px; color: var(--ok); line-height: 1.5; }
+figure.fr .check::before { content: "✓ "; }
+svg .lb { font: 500 10px var(--f-mono); fill: var(--muted); }
+svg .tw { font: 700 13px var(--f-mono); fill: var(--hl-edge); }
+.unknot { width: 100%; height: auto; display: block; }
+section.notes { margin-top: 40px; max-width: 78ch; font-size: 14px; color: var(--muted); display: grid; gap: 8px; }
+section.notes h2 { font-family: var(--f-display); color: var(--ink); font-size: 1.15rem; margin: 0; }
+section.notes p { margin: 0; }
+@media (max-width: 860px) {
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  nav.steps { position: static; max-height: none; }
+  nav.steps ol { display: flex; flex-wrap: wrap; gap: 6px; padding: 4px 10px 10px; }
+  nav.steps li { flex: 0 0 auto; }
+  nav.steps button { display: inline-block; width: auto; padding: 4px 9px; border: 1px solid var(--rule); border-radius: 6px; }
+  nav.steps button .cn, nav.steps button .nm { display: none; }
+  nav.steps button[aria-current="true"] { box-shadow: none; border-color: var(--accent); }
+  .frames { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: no-preference) { figure.fr { transition: border-color .15s; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>8の字結び目の 2-cable を 4-move で自明化する 27 手<span class="sub">全中間図式と基本変形の図（全 135 コマ）</span></h1>
+    <p class="lead">8の字結び目 4<sub>1</sub> の (2,−1)-cable（17交点）を，27回の 4-move で自明な結び目に変形する手順です．各手は「4-move を1回施すコマ」と，それに続く基本変形（R1，R2，R3，弧の付け替え）のコマからなります．どのコマも，次のコマの図式に対して何をするかを示しています．</p>
+    <div class="legend" role="list">
+      <span role="listitem"><svg class="sw" viewBox="0 0 26 14"><line x1="1" y1="7" x2="25" y2="7" stroke="var(--hl-edge)" stroke-width="4"/></svg>4-move を施す弧／付け替える弧</span>
+      <span role="listitem"><svg class="sw" viewBox="0 0 26 14"><circle cx="13" cy="7" r="5.5" fill="none" stroke="var(--hl-cross)" stroke-width="2.4"/></svg>次の変形に関わる交点</span>
+      <span role="listitem"><svg class="sw" viewBox="0 0 26 14"><circle cx="13" cy="7" r="5.5" fill="none" stroke="var(--new-cross)" stroke-width="2.4" stroke-dasharray="3 2"/></svg>直前の変形でできた交点</span>
+      <span role="listitem"><span class="mono">12</span>交点の番号（各手の始めに 1 から振り直す）</span>
+    </div>
+  </header>
+
+  <div class="layout">
+    <nav class="steps" aria-label="手の一覧">
+      <h2>手と交点数（前 → 4-move 後 → 簡約後）</h2>
+      <ol id="steplist"></ol>
+    </nav>
+    <main>
+      <div class="stephead">
+        <div>
+          <h2 id="sh-title">第 1 手</h2>
+          <div class="meta" id="sh-meta"></div>
+        </div>
+        <div class="pager">
+          <button id="prev" type="button">← 前の手</button>
+          <button id="next" type="button">次の手 →</button>
+        </div>
+      </div>
+      <div class="frames" id="frames"></div>
+    </main>
+  </div>
+
+  <section class="notes">
+    <h2>検証について</h2>
+    <p>隣り合うコマが同じ結び目を表すことは，すべて計算機で確かめてあります．双曲結び目の段では外部空間が向きを保って等長であること（Gordon–Luecke の定理により同じ結び目），双曲的でない段では knot Floer homology の一致，最後は結び目群が ℤ であることを用いました．4-move のコマは，次のコマが「赤い2本の弧のあいだに半ひねり4回を挿入した図式」と平面同型であることを確かめています．</p>
+    <p>図は SnapPy/spherogram の直交レイアウトで描き，各交点について，絵から読み取った符号が図式の符号と一致すること（鏡像になっていないこと）を描画時に検査しています．各コマは独立に配置しているため，コマ間で絵の形は変わります．対応は交点の番号でたどってください．</p>
+    <p>第 6〜12 手と第 20〜21 手は，元の証明書とは別の図式を通りますが，各手の後の結び目の型は証明書と同じです．</p>
+  </section>
+</div>
+
+<script type="application/json" id="figdata">__DATA__</script>
+<script>
+(function () {
+  var DATA = JSON.parse(document.getElementById('figdata').textContent);
+  var KIND = { '4move': '4-move', 'R1': 'R1', 'R2': 'R2', 'R3': 'R3', 'PU-over': '上の弧の付け替え', 'PU-under': '下の弧の付け替え', 'inv-R1': 'R1 の逆', 'inv-R2': 'R2 の逆' };
+  function nice(name) {
+    if (!name) return null;
+    return name.replace(/^(\d+)_(\d+)$/, function (m, a, b) { return a + '_' + b; });
+  }
+  function knotLabel(name, n) {
+    if (n === 0) return '自明な結び目';
+    if (!name) return n + ' 交点の図式（15交点以下の表に名前なし）';
+    return (name === '5_1' ? '5_1 = T(2,5)' : name) + '（図式は ' + n + ' 交点）';
+  }
+  var list = document.getElementById('steplist');
+  DATA.forEach(function (st, i) {
+    var li = document.createElement('li');
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.setAttribute('data-i', i);
+    var nm = st.end_name ? ('→ ' + (st.end_name === '5_1' ? 'T(2,5)' : st.end_name)) : (st.end_n === 0 ? '→ 自明な結び目' : '');
+    b.innerHTML = '<span class="no">' + st.step + '</span><span><span class="cn">' + st.start_n + ' → ' + st.mid_n + ' → ' + st.end_n + '</span>' + (nm ? '<span class="nm">' + nm + '</span>' : '') + '</span>';
+    b.addEventListener('click', function () { show(i, true); });
+    li.appendChild(b); list.appendChild(li);
+  });
+  var cur = 0;
+  function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+  function show(i, focus) {
+    cur = i;
+    var st = DATA[i];
+    document.getElementById('sh-title').textContent = '第 ' + st.step + ' 手';
+    document.getElementById('sh-meta').textContent =
+      knotLabel(st.start_name, st.start_n) + ' → ' + knotLabel(st.end_name, st.end_n) +
+      '．4-move の後に基本変形 ' + st.moves.length + ' 回．';
+    var box = document.getElementById('frames');
+    box.innerHTML = '';
+    st.cards.forEach(function (c, j) {
+      var f = el('figure', 'fr');
+      var top = el('div', 'top');
+      top.appendChild(el('span', 'idx', 'コマ ' + st.step + '.' + (j + 1) + '　<span class="mono">' + c.n + '</span> 交点'));
+      top.appendChild(el('span', 'tag' + (c.kind === '4move' ? ' four' : ''), KIND[c.kind] || c.kind));
+      f.appendChild(top);
+      var holder = el('div', null, c.svg);
+      f.appendChild(holder);
+      f.appendChild(el('figcaption', null, c.cap));
+      f.appendChild(el('div', 'check', c.check));
+      box.appendChild(f);
+    });
+    var f = el('figure', 'fr');
+    var top = el('div', 'top');
+    top.appendChild(el('span', 'idx', 'この手の結果　<span class="mono">' + st.end_n + '</span> 交点'));
+    top.appendChild(el('span', 'tag end', st.step < DATA.length ? '次の手の出発図式' : '自明な結び目'));
+    f.appendChild(top);
+    if (st.end_svg) {
+      f.appendChild(el('div', null, st.end_svg));
+      f.appendChild(el('figcaption', null, '第 ' + (st.step + 1) + ' 手の最初のコマと同じ図式です（そちらでは番号を振り直しています）．青い交点は直前の変形でできたもの．'));
+    } else {
+      f.appendChild(el('div', null, '<svg class="unknot" viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg"><circle cx="160" cy="110" r="80" fill="none" stroke="var(--ink)" stroke-width="2.4"/></svg>'));
+      f.appendChild(el('figcaption', null, '交点のない図式．8の字結び目の 2-cable は自明な結び目に変形されました．'));
+    }
+    box.appendChild(f);
+    Array.prototype.forEach.call(list.querySelectorAll('button'), function (b, k) {
+      b.setAttribute('aria-current', k === i ? 'true' : 'false');
+    });
+    document.getElementById('prev').disabled = i === 0;
+    document.getElementById('next').disabled = i === DATA.length - 1;
+    try { history.replaceState(null, '', '#step' + st.step); } catch (e) {}
+    if (focus) { document.getElementById('sh-title').scrollIntoView({ block: 'nearest' }); }
+  }
+  document.getElementById('prev').addEventListener('click', function () { if (cur > 0) show(cur - 1, true); });
+  document.getElementById('next').addEventListener('click', function () { if (cur < DATA.length - 1) show(cur + 1, true); });
+  document.addEventListener('keydown', function (e) {
+    if (e.target && /input|textarea|select/i.test(e.target.tagName)) return;
+    if (e.key === 'ArrowRight' && cur < DATA.length - 1) show(cur + 1, false);
+    if (e.key === 'ArrowLeft' && cur > 0) show(cur - 1, false);
+  });
+  var m = /^#step(\d+)$/.exec(location.hash || '');
+  show(m ? Math.min(Math.max(parseInt(m[1], 10) - 1, 0), DATA.length - 1) : 0, false);
+})();
+</script>

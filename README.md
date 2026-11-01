@@ -1,0 +1,73 @@
+# 4-move search engine (SnapPy/spherogram)
+
+- `fm.py`: diagrams as slot adjacency; `insert_twist` inserts 4 half twists between two edges on a common face (= one 4-move); `simplify` = Reidemeister simplification (spherogram).
+- `cables.py`: 2-cables via doubled braids. `dbl.py`: blackboard doubling of a PD diagram.
+- `beam.py` / `beam3.py` / `beamL.py`: beam searches (knots / with known-knot targets / 2-component links).
+- `verify.py`, `verifyL.py`: replay a saved path; each step checks that (D_i + one 4-move) and D_{i+1} have homeomorphic exteriors (isometry when hyperbolic, else homology of covers); the last step checks pi_1.
+- `cert_*.json`: certificates (PD code of D_i and the move at each step).
+  - `cert_trefoil_2_7_cable.json`: (2,7)-cable of the right-handed trefoil -> unknot, 8 moves.
+  - `cert_trefoil_2_5_cable.json`: (2,5)-cable -> unknot, 7 moves.
+  - `cert_trefoil_parallel_2cable_to_Hopf.json`: parallel 2-cable (lk 3) -> Hopf link, 5 moves.
+
+Requires: `pip install snappy` (Python 3).
+
+## Main result: the 2-cable of the figure-eight knot
+- `cert_fig8_2cable.json`: 27 four-moves taking the (2,-1)-cable of 4_1 (17 crossings; the mirror of the
+  (2,1)-cable) to the unknot. Each step stores the diagram as slot adjacency (`adj`: [c, i, d, j] means slot i
+  of crossing c is joined to slot j of crossing d; slots counterclockwise, strand 0-2 under), its PD code,
+  and the move [dart1, dart2, sign].
+- `python3 check_cert.py cert_fig8_2cable.json` re-checks everything: the darts lie on a common face, the
+  result is a planar one-component diagram, its exterior is orientation-preservingly isometric to that of the
+  next diagram (Gordon-Luecke), knot Floer homology for the one non-hyperbolic step (T(2,5)), and pi_1 = Z
+  at the end. The start is checked against the braid-closure (2,-1)-cable by knot Floer homology.
+- Route: cable -> ... -> K13n3484 -> K12n714 -> K11n8 -> 10_136 -> 9_44 -> 8_20 -> T(2,5) -> unknot.
+- `cert_T25_2_11_cable.json`: (2,11)-cable of T(2,5) -> unknot in 12 moves.
+
+## Figures (every elementary move drawn)
+- `record.py`: simplification with every elementary move recorded (R1, R2, R3, and pick-up of an over/under arc).
+- `build_chain.py`: rebuilds the 27-move chain as 135 frames (`chain_frames.pkl`). Where the recorded simplification
+  does not land on the certificate's diagram, it connects the two by R3 moves and arc pick-ups, or (steps 6-12, 20-21)
+  chooses another 4-move on the current diagram that gives the same next knot.
+- `verify_frames.py`: checks every frame transition (108 elementary moves + 27 four-moves).
+- `odraw.py`: orthogonal drawings with highlights; each drawing is checked to reproduce every crossing sign.
+- `build_figs.py` + `page_template.html`: the figure page.
+
+## Continuous animation (fig8_cable_unknotting.mp4)
+- `geom.py`: a knot diagram as a closed planar polyline with heights; the diagram is read off the geometry
+  (transversal self-intersections, higher strand over); relaxation is a planar isotopy (non-shrinking Taubin
+  smoothing + repulsion) that is checked to keep the diagram after every batch.
+- `move.py`: every recorded R1/R2/R3/arc pick-up is realised as "lift an arc above (or below) the whole diagram,
+  slide it to a new route, lower it". The new route crosses exactly the edges prescribed by the recorded
+  after-diagram; it is found face by face as a least-cost path on a raster. Each result is checked to be
+  isomorphic to the recorded after-diagram.
+- `fourmove.py`: a 4-move as two fingers growing into the common face, then the finger tips are cut inside a small
+  disk and reglued after two full twists (a 4-move is not an isotopy, so this step is a local surgery).
+- `anim_build.py`: runs the whole chain and writes the MP4 (`python3 anim_build.py out.mp4`). Two moves
+  (step 13 first R2, step 21 4-move) are preceded by a labelled re-layout of the same diagram (crossfade).
+
+## Animation v2 (fig8_cable_unknotting_v2.mp4, 1920x1080)
+- `quality.py`: visual quality of a geometry in units of the sample spacing: smallest crossing angle, smallest
+  distance from a crossing to a third strand, smallest distance between strands that do not meet at a common crossing,
+  smallest distance between two crossings.
+- `relax2.py`: tidying isotopy with a torque that turns crossings toward right angles, repulsion of crossings from
+  third strands and from each other, a long-range repulsion between crossings, and optional "balloons" that clear a disk.
+  The dynamics run on a uniform resampling with smoothing measured in physical units; repulsion ignores the two
+  strands of an isolated crossing (no dents at crossings) but stays on inside bigons and twists. Every batch is checked
+  to keep the diagram and not to lower the quality score.
+- `move2.py`: routes with genericity constraints. Each gate is put where the rest edge has the most room; the route
+  crosses it perpendicularly; the least-cost search penalises closeness to strands and to crossings; the route is then
+  relaxed as an elastic band inside its faces. Arc endpoints are taken close to the arc's crossings (local moves).
+- `render2.py`, `anim_build2.py`: zoom to the moving region with an overview inset, tint the disk swept by the arc,
+  shadow under a lifted arc, badges that separate 4-moves, isotopies and tidying, a legend panel. Moves are planned
+  at the current scale and, if the route or the twist is poor, again at larger scales (a uniform rescaling, invisible
+  because the camera compensates); the best plan is used. After a move the diagram is tidied and shrunk step by step
+  back to the compact scale, each shrink kept only if the tidied result stays of good quality. `python3 anim_build2.py out.mp4`;
+  the log records the quality after every move. No re-layout (crossfade) occurs in the whole chain.
+
+## Partial re-rendering (scene.py, run_scenes.sh, assemble.py)
+- The geometry is deterministic, so a change that affects only the 4-move scenes can be re-rendered scene by
+  scene (`scene.py STEP morph fm_STEP.mp4`, two workers via `run_scenes.sh`) and spliced into the previous full
+  video (`assemble.py`). The splice is made 40 frames into each 4-move, where the camera has settled and the
+  frames of the old and new versions coincide.
+- The finger tips become the two twisting columns by a continuous morph (checked frame by frame to keep the number
+  of crossings); the finger growth stops just short of full length, so the columns never appear for a single frame.
