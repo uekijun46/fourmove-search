@@ -1,5 +1,14 @@
 # 4-move search engine (SnapPy/spherogram)
 
+## Search over the 13-crossing knot table
+- `table_search.py`: for every knot of a table (SnapPy's `HTLinkExteriors`, default 13 crossings), a knot-level beam search
+  to a prime knot of at most 12 crossings identified by SnapPy (4-move trivial by Dabkowski-Jablan-Khan-Sahi) or to the
+  unknot. Each solution is written as a checked certificate `results/13/<knot>.json`; every attempt is logged in
+  `results/13/log.tsv` (knot, pass, status, end knot, moves, depth, peak crossings, knots seen, seconds, steps not
+  decided by Reidemeister moves). Resumable; `--shard I/N` splits the table, `--workers` sets the processes.
+- In the certificates of this search, the last step (reaching the known knot) is usually decided by SnapPy's
+  identification of the exterior (an isometry), not by Reidemeister moves.
+
 ## Certificates (format 2) and the general checker
 - `results/*.json`: all certificates in one format (`fourmove-cert/2`, described in `certlib.py`): for every step the
   diagram `D` (slot adjacency), its PD code and the move, plus how the start is given (a braid word) and what the end is

@@ -1,0 +1,220 @@
+"""4-move search over a knot table: reduce every knot to a known knot of at most 12 crossings (or the unknot).
+
+usage: python3 table_search.py [--crossings 13] [--shard I/N] [--workers W] [--width 12] [--depth 6]
+                               [--budget 60] [--extra 10] [--tries 200] [--pass NAME] [--only K13a1,K13n5]
+
+For each knot of the table (SnapPy's HTLinkExteriors, one diagram per knot type; mirror images need no separate
+treatment, since the mirror image of a 4-move is a 4-move), a knot-level beam search (as in kbeam.py) looks for a
+sequence of 4-moves reaching
+  - a prime knot of at most 12 crossings, identified by SnapPy (these are 4-move trivial by
+    Dabkowski-Jablan-Khan-Sahi), or
+  - the unknot.
+A solution is written as a fourmove-cert/2 certificate results/<crossings>/<knot>.json, checked with certlib.check
+(with Reidemeister witnesses recorded).  Every attempt, solved or not, is appended to results/<crossings>/log.tsv;
+a knot with a line for the same pass is skipped on restart, so the run is resumable.  Knots are distributed over
+shards by their index in the table modulo N.
+"""
+import argparse, cmath, json, os, random, re, sys, time, warnings
+warnings.filterwarnings('ignore')
+from multiprocessing import Pool
+import snappy, spherogram
+from fm import insert_twist, simplify, faces, diag_to_link, link_to_diag
+from alex import alex_abs
+from certlib import FORMAT, enc, pd_of, check, save
+
+TABLE = re.compile(r'^(?:K(\d+)[an]\d+|(\d+)_\d+)$')   # not census names such as K10_1398 or 11_544
+ROOTS = [cmath.exp(2j * cmath.pi * k / m) for (k, m) in
+         [(1, 4), (1, 3), (1, 5), (2, 5), (1, 6), (1, 7), (2, 7), (1, 8), (3, 8)]]
+
+
+def kkey(n, adj):
+    v = []
+    for z in ROOTS:
+        a = alex_abs(n, adj, z)
+        if a is None:
+            return None
+        v.append(round(a, 4))
+    return (n == 0,) + tuple(v)
+
+
+def known_small(n, adj):
+    """Name of a prime knot of <= 12 crossings with the same exterior, 'unknot', or None."""
+    if n == 0:
+        return 'unknot'
+    if n > 24:
+        return None
+    try:
+        ids = [x.name() for x in diag_to_link(n, adj).exterior().identify()]
+    except Exception:
+        return None
+    for x in ids:
+        m = TABLE.match(x)                 # Hoste-Thistlethwaite names K11a1 ... K12n888, Rolfsen names 3_1 ... 10_165
+        if m and (m.group(1) and int(m.group(1)) in (11, 12) or m.group(2) and int(m.group(2)) <= 10):
+            return x
+    return None
+
+
+def moves_of(n, adj):
+    out = []
+    for f in faces(n, adj):
+        for a in range(len(f)):
+            for b in range(a + 1, len(f)):
+                for s in (1, -1):
+                    out.append((f[a], f[b], s))
+    return out
+
+
+def child(n, adj, mv):
+    r = insert_twist(n, adj, mv[0], mv[1], mv[2], 4)
+    if r is None:
+        return None
+    k, b = simplify(*r, mode='basic')
+    k, b = simplify(k, b, mode='level')
+    return k, b
+
+
+def search(D, width, depth, budget, extra, seed):
+    """Knot-level beam search from diagram D.  Returns (chain, end_name, stats) or (None, None, stats);
+    chain = [(diagram, move), ...] with each move applied to its diagram."""
+    rng = random.Random(seed)
+    random.seed(seed)
+    t0 = time.time()
+    n, adj = simplify(*D, mode='global')
+    k0 = kkey(n, adj)
+    best = {k0: (n, adj)}
+    parent = {k0: None}
+    beam = [k0]
+    seen = {k0}
+    maxn = n + extra
+    peak = n
+    for d in range(depth):
+        cand = {}
+        for key in beam:
+            bn, badj = best[key]
+            mvs = moves_of(bn, badj)
+            rng.shuffle(mvs)
+            for mv in mvs:
+                if time.time() - t0 > budget:
+                    break
+                r = child(bn, badj, mv)
+                if r is None:
+                    continue
+                k, b = r
+                if k > maxn:
+                    continue
+                ck = kkey(k, b)
+                if ck is None:
+                    continue
+                if ck in seen:
+                    continue
+                if ck not in cand or k < cand[ck][0]:
+                    cand[ck] = (k, b, key, (bn, badj), mv)
+                if k <= 12:                       # check small results at once
+                    name = known_small(k, b)
+                    if name:
+                        chain = [((bn, badj), mv)]
+                        cur = key
+                        while parent[cur]:
+                            pk, pdiag, mv0 = parent[cur]
+                            chain.append((pdiag, mv0))
+                            cur = pk
+                        chain.reverse()
+                        peak = max(peak, max(x[0][0] for x in chain) + 4)
+                        return chain, name, dict(depth=d + 1, seen=len(seen), peak=peak, sec=time.time() - t0)
+        if not cand or time.time() - t0 > budget:
+            break
+        order = sorted(cand.items(), key=lambda kv: kv[1][0] + rng.random() * 2.5)
+        beam = []
+        for key, (k, b, pkey, pdiag, mv) in order[:width * 3]:
+            seen.add(key)
+            k2, b2 = simplify(k, b, mode='global')
+            best[key] = (k2, b2)          # fixed once set: moves of later steps refer to this diagram
+            parent[key] = (pkey, pdiag, mv)
+            peak = max(peak, k + 4)
+            beam.append((k2 + rng.random() * 2.5, key))
+        for key, _ in order[width * 3:]:
+            seen.add(key)
+        beam = [key for _, key in sorted(beam)[:width]]
+    return None, None, dict(depth=depth, seen=len(seen), peak=peak, sec=time.time() - t0)
+
+
+def certificate(name, chain, end, tries):
+    """Build a fourmove-cert/2 certificate.  D_{i+1} is the stored diagram of the next step, so the steps must be
+    consecutive: chain[i+1][0] is (a polished form of) the result of chain[i]."""
+    steps = [{'D': enc(*D), 'PD': pd_of(*D), 'move': [list(mv[0]), list(mv[1]), mv[2]]} for D, mv in chain]
+    cert = dict(format=FORMAT, components=1, start={'name': name},
+                end='unknot' if end == 'unknot' else {'known': end},
+                description=f'{name} to {end}', steps=steps)
+    msgs = []
+    ok, methods = check(cert, log=msgs.append, tries=tries, record=True)
+    return cert, ok, methods, msgs
+
+
+def work(args):
+    name, opts, seed = args
+    D = link_to_diag(spherogram.Link(name))
+    chain, end, st = search(D, opts['width'], opts['depth'], opts['budget'], opts['extra'], seed)
+    if chain is None:
+        return dict(name=name, status='unsolved', **st)
+    cert, ok, methods, msgs = certificate(name, chain, end, opts['tries'])
+    weak = [s for s, h in methods if not h.startswith('Reidemeister')]
+    return dict(name=name, status='solved' if ok else 'check_failed', end=end, moves=len(chain),
+                weak=weak, cert=cert, msgs=msgs if not ok else [], **st)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--crossings', type=int, default=13)
+    ap.add_argument('--shard', default='0/1')
+    ap.add_argument('--workers', type=int, default=os.cpu_count())
+    ap.add_argument('--width', type=int, default=12)
+    ap.add_argument('--depth', type=int, default=6)
+    ap.add_argument('--budget', type=float, default=60)
+    ap.add_argument('--extra', type=int, default=10)
+    ap.add_argument('--tries', type=int, default=200)
+    ap.add_argument('--pass', dest='passname', default='p1')
+    ap.add_argument('--only', default='')
+    a = ap.parse_args()
+    out = f'results/{a.crossings}'
+    os.makedirs(out, exist_ok=True)
+    logp = os.path.join(out, 'log.tsv')
+    done = set()
+    solved = set()
+    if os.path.exists(logp):
+        for line in open(logp):
+            f = line.rstrip('\n').split('\t')
+            if len(f) > 2:
+                if f[1] == a.passname:
+                    done.add(f[0])
+                if f[2] == 'solved':
+                    solved.add(f[0])
+    T = snappy.HTLinkExteriors(knots_vs_links='knots', crossings=a.crossings)
+    names = [M.name() for M in T]
+    i, N = map(int, a.shard.split('/'))
+    todo = [nm for k, nm in enumerate(names) if k % N == i]
+    if a.only:
+        todo = a.only.split(',')
+    todo = [nm for nm in todo if nm not in done and nm not in solved]
+    print(f'{len(todo)} knots to do in shard {a.shard}, pass {a.passname}', flush=True)
+    opts = dict(width=a.width, depth=a.depth, budget=a.budget, extra=a.extra, tries=a.tries)
+    t0 = time.time()
+    cnt = {'solved': 0, 'unsolved': 0, 'check_failed': 0}
+    with Pool(a.workers) as pool:
+        for r in pool.imap_unordered(work, [(nm, opts, 1000 + k) for k, nm in enumerate(todo)]):
+            cnt[r['status']] += 1
+            if 'cert' in r:
+                save(r['cert'], os.path.join(out, r['name'] + '.json'))
+            with open(logp, 'a') as f:
+                f.write('\t'.join(map(str, [r['name'], a.passname, r['status'], r.get('end', ''), r.get('moves', ''),
+                                            r['depth'], r['peak'], r['seen'], f"{r['sec']:.1f}",
+                                            ','.join(map(str, r.get('weak', [])))])) + '\n')
+            if r['status'] == 'check_failed':
+                print('CHECK FAILED', r['name'], r['msgs'][-3:], flush=True)
+            tot = sum(cnt.values())
+            if tot % 25 == 0 or tot == len(todo):
+                el = time.time() - t0
+                print(f'[{el:7.0f}s] {tot}/{len(todo)} {cnt}  ({el / tot:.1f}s per knot)', flush=True)
+
+
+if __name__ == '__main__':
+    main()
