@@ -1,5 +1,20 @@
 # 4-move search engine (SnapPy/spherogram)
 
+## Certificates (format 2) and the general checker
+- `results/*.json`: all certificates in one format (`fourmove-cert/2`, described in `certlib.py`): for every step the
+  diagram `D` (slot adjacency), its PD code and the move, plus how the start is given (a braid word) and what the end is
+  (`unknot`, `hopf`, or a known knot of at most 12 crossings).
+- `python3 check.py results/*.json` checks them all. For each step it reports how "same link" was decided:
+  `Reidemeister` (spherogram's Reidemeister simplification of one diagram gives a diagram isomorphic to the other, a
+  combinatorial proof; the isomorphism test is `certlib.canonical_code`), `isometry` (SnapPy, numerical) or `HFK`.
+- `add_witnesses.py CERT [TRIES]` searches Reidemeister simplifications with many random seeds and records the
+  successful mode and seed in the certificate (`R`, `start_R`), so that `check.py` replays them in seconds.
+- `convert_old.py` produced `results/` from the older `cert_*.json`. The PD-only certificates fixed the slots of a crossing
+  only up to a rotation by 2; the converter resolves this by checking which choice gives the next diagram.
+- Status: `fig8_2cable.json` (27 moves), `trefoil_2_7_cable.json`, `trefoil_2_5_cable.json` and
+  `trefoil_parallel_2cable_to_hopf.json` are decided by Reidemeister moves at every step, including the start (against the
+  braid closure) and the end. They no longer depend on SnapPy's numerical isometry test.
+
 - `fm.py`: diagrams as slot adjacency; `insert_twist` inserts 4 half twists between two edges on a common face (= one 4-move); `simplify` = Reidemeister simplification (spherogram).
 - `cables.py`: 2-cables via doubled braids. `dbl.py`: blackboard doubling of a PD diagram.
 - `beam.py` / `beam3.py` / `beamL.py`: beam searches (knots / with known-knot targets / 2-component links).
