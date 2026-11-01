@@ -2,6 +2,7 @@
 
 usage: python3 table_search.py [--crossings 13] [--shard I/N] [--workers W] [--width 12] [--depth 6]
                                [--budget 60] [--extra 10] [--tries 200] [--pass NAME] [--only K13a1,K13n5]
+                               [--seed 1000] [--out DIR]
 
 For each knot of the table (SnapPy's HTLinkExteriors, one diagram per knot type; mirror images need no separate
 treatment, since the mirror image of a 4-move is a 4-move), a knot-level beam search (as in kbeam.py) looks for a
@@ -174,6 +175,7 @@ def main():
     ap.add_argument('--tries', type=int, default=200)
     ap.add_argument('--pass', dest='passname', default='p1')
     ap.add_argument('--only', default='')
+    ap.add_argument('--seed', type=int, default=1000, help='random seed of the first knot (the k-th knot gets SEED+k)')
     ap.add_argument('--out', default='', help='output folder (default results/<crossings>)')
     a = ap.parse_args()
     out = a.out or f'results/{a.crossings}'
@@ -201,7 +203,7 @@ def main():
     t0 = time.time()
     cnt = {'solved': 0, 'unsolved': 0, 'check_failed': 0}
     with Pool(a.workers) as pool:
-        for r in pool.imap_unordered(work, [(nm, opts, 1000 + k) for k, nm in enumerate(todo)]):
+        for r in pool.imap_unordered(work, [(nm, opts, a.seed + k) for k, nm in enumerate(todo)]):
             cnt[r['status']] += 1
             if 'cert' in r:
                 save(r['cert'], os.path.join(out, r['name'] + '.json'))

@@ -1,6 +1,9 @@
 """General checker for fourmove-cert/2 certificates (see certlib.py for the format).
 
-usage: python3 check.py CERT.json [CERT.json ...]
+usage: python3 check.py [--tries N] CERT.json [CERT.json ...]
+
+A step without a recorded witness is searched with N random seeds (default 60); a small N makes the check of
+many certificates fast, at the cost of reporting some steps as decided by isometry instead of Reidemeister moves.
 
 For every step it reports the method that decided "same link":
   Reidemeister : spherogram's Reidemeister simplification of one diagram gives a diagram isomorphic to the other
@@ -15,11 +18,16 @@ warnings.filterwarnings('ignore')
 from collections import Counter
 from certlib import load, check
 
+args = sys.argv[1:]
+tries = 60
+if args[:1] == ['--tries']:
+    tries = int(args[1])
+    args = args[2:]
 allok = True
-for path in sys.argv[1:]:
+for path in args:
     C = load(path)
     print(f'== {path}: {C["description"]}')
-    ok, methods = check(C)
+    ok, methods = check(C, tries=tries)
     tally = Counter(h.split(' ')[0] for _, h in methods)
     print(f'-> {"OK" if ok else "FAILED"}; methods: ' + ', '.join(f'{k} {v}' for k, v in sorted(tally.items())))
     weak = [s for s, h in methods if not h.startswith('Reidemeister')]
