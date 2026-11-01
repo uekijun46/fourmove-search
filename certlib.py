@@ -149,6 +149,58 @@ def replay(A, B, w):
     return C[0] == B[0] and canonical_code(*C) == canonical_code(*B)
 
 
+def regina_link(n, adj):
+    import regina
+    return regina.Link.fromPD([[x + 1 for x in c] for c in diag_to_link(n, adj).PD_code()])
+
+
+def regina_rewrite(A, B, hmax=2, seed=None, height=None):
+    """Search a Reidemeister path from A to B up to mirror image: simplify A by spherogram (mode 'global', given
+    seed), then let Regina enumerate every diagram reachable from it by Reidemeister moves with at most h extra
+    crossings (h = 0, 1, ..., hmax), and compare Regina's diagram signatures (which identify diagrams up to
+    relabelling, isotopy of the sphere, mirror image and reversal) with that of B.
+    Returns a witness {"regina": h, "seed": seed} (h = -1: equal signatures without rewriting) or None.
+    With `height` given, only that height is tried (replay)."""
+    try:
+        import regina
+    except ImportError:
+        return None
+    if A[0] == 0 or B[0] == 0:
+        return None
+    seeds = [seed] if seed is not None else [0, 1, 2]
+    target = regina_link(*B).sig()
+    for s in seeds:
+        C = _simplified(A, 'global', s)
+        if C[0] == 0:
+            continue
+        L = regina_link(*C)
+        if L.sig() == target:
+            return {"regina": -1, "seed": s}
+        for h in ([height] if height is not None else range(hmax + 1)):
+            if h < 0:
+                continue
+            hit = []
+            L.rewrite(h, 1, lambda sig, K: (sig == target) and (hit.append(1) or True))
+            if hit:
+                return {"regina": h, "seed": s}
+        if height is not None:
+            break
+    return None
+
+
+def regina_method(w, A=None, B=None):
+    """Method string of a Regina witness.  With diagrams A, B (an intermediate step, where the mirror image matters),
+    the mirror image is excluded when the Jones polynomials of A and B agree and differ from that of the mirror of B
+    (Regina's exact computation): then A is not related to the mirror of B, so A and B are related by Reidemeister
+    moves."""
+    how = f"rewrite height {w['regina']}, seed {w['seed']}"
+    if A is not None:
+        jA, jB, jBm = (str(regina_link(*X).jones()) for X in (A, B, mirror(*B)))
+        if jA == jB != jBm:
+            return f"Regina (Reidemeister moves; {how}; mirror image excluded by the Jones polynomial)"
+    return f"Regina (Reidemeister moves up to mirror image; {how})"
+
+
 # ---------------------------------------------------------------- invariants
 def orient_isometric(M, N):
     """True/False for hyperbolic M, N (orientation-preserving isometry of the exteriors); None if undecided."""
@@ -176,7 +228,10 @@ def same_link(A, B, components, witness=None, tries=60):
     Returns (verdict, method, witness): verdict True/False/None."""
     if witness is not None:
         X, Y = (A, B) if witness['dir'] == 'forward' else (B, A)
-        if replay(X, Y, witness):
+        if 'regina' in witness:
+            if regina_rewrite(X, Y, seed=witness['seed'], height=witness['regina']):
+                return True, regina_method(witness, A, B), witness
+        elif replay(X, Y, witness):
             return True, 'Reidemeister', witness
     for d, (X, Y) in (('forward', (A, B)), ('backward', (B, A))):
         w = reidemeister_match(X, Y, tries=tries)
@@ -185,6 +240,9 @@ def same_link(A, B, components, witness=None, tries=60):
     w = reidemeister_meet(A, B, tries=max(tries // 10, 30))
     if w is not None:
         return True, 'Reidemeister', dict(dir='forward', **w)
+    w = regina_rewrite(A, B)
+    if w is not None:
+        return True, regina_method(w, A, B), dict(dir='forward', **w)
     r = orient_isometric(diag_to_link(*A).exterior(), diag_to_link(*B).exterior())
     if r is not None:
         return r, 'isometry', None
@@ -216,12 +274,21 @@ def is_end(n, adj, end, witness=None, tries=60):
     """Check that the diagram represents `end`.  Returns (verdict, method, witness).
     `witness` = {"target": k, "mode", "seed"} replays a Reidemeister simplification onto end_targets(end)[k]."""
     T = end_targets(end)
-    if witness is not None and replay((n, adj), T[witness['target']], witness):
-        return True, 'Reidemeister', witness
+    if witness is not None:
+        B = T[witness['target']]
+        if 'regina' in witness:
+            if regina_rewrite((n, adj), B, seed=witness['seed'], height=witness['regina']):
+                return True, regina_method(witness), witness
+        elif replay((n, adj), B, witness):
+            return True, 'Reidemeister', witness
     for k, B in enumerate(T):
         w = reidemeister_match((n, adj), B, tries=tries)
         if w is not None:
             return True, 'Reidemeister', dict(target=k, **w)
+    for k, B in enumerate(T[:1]):        # Regina's signatures do not distinguish mirror images
+        w = regina_rewrite((n, adj), B)
+        if w is not None:
+            return True, regina_method(w), dict(target=k, **w)
     L = diag_to_link(n, adj)
     if end == 'unknot':
         G = L.exterior().fundamental_group()

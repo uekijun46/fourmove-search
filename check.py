@@ -30,7 +30,7 @@ for path in args:
     ok, methods = check(C, tries=tries)
     tally = Counter(h.split(' ')[0] for _, h in methods)
     print(f'-> {"OK" if ok else "FAILED"}; methods: ' + ', '.join(f'{k} {v}' for k, v in sorted(tally.items())))
-    weak = [s for s, h in methods if not h.startswith('Reidemeister')]
+    weak = [s for s, h in methods if not h.startswith(('Reidemeister', 'Regina'))]
     if weak:
         print(f'   not decided by Reidemeister moves: {weak}')
     allok &= ok

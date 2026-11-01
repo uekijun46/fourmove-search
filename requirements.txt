@@ -2,6 +2,7 @@
 snappy          # includes spherogram (knot diagrams, Reidemeister simplification, HFK)
 numpy
 networkx
+regina          # independent Reidemeister rewriting (certlib.regina_rewrite) and Jones polynomials
 
 # Figures and animation only (render*.py, anim_build*.py, geom.py, move*.py, odraw.py)
 scipy
