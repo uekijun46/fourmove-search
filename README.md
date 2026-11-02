@@ -35,6 +35,17 @@
   5_2, 6_1, 6_2, 6_3). The beam stays at about 4c + 1 crossings (for 5_2 more than 10^6 distinct knots of at least 19
   crossings), which is above the range of SnapPy's identification (at most 14 crossings) and of the known targets.
 
+## Torus knots T(p,q), p >= 4
+- T(2,q) are 2-bridge and T(3,q) are closed 3-braids, so they are 4-move trivial by Przytycki; T(p,q) with p, q >= 4 are
+  not covered by the known results (at least 15 crossings, not 2-algebraic, braid index p >= 4).
+- `torus_search.py`: beam search from the closed braid (s1...s_{p-1})^q to a knot of at most 12 crossings or a certified
+  13-crossing knot; certificates `results/torus/T_p_q.json`, log `results/torus/log.tsv`. It calls
+  `table_search.search(..., witness=True)`, which records the seed of every polishing simplification, so the checker
+  replays each step instead of searching (without this, checking diagrams of more than 25 crossings took hours).
+- Status (November 2026): solved, every step decided by Reidemeister moves (spherogram or Regina):
+  T(4,5) (1 move, to K12n591), T(4,7) (2, K13n604), T(4,9) (6, K13n4085), T(4,11) (6, K12n528), T(5,6) (8, K13n5027),
+  T(5,7) (11, K13n4339). Unsolved with width 24 and 600 s: T(5,8), T(6,7), T(5,9), T(4,13).
+
 ## Regina witnesses
 - `certlib.regina_rewrite(A, B)`: simplify A by spherogram (mode `global`, recorded seed), then let Regina
   (`Link.rewrite`) enumerate every diagram reachable by Reidemeister moves with at most h extra crossings, and compare

@@ -25,6 +25,11 @@ and every claim of 4-move triviality must come with a certificate that passes an
   each), and 5_2, 6_1, 6_2, 6_3 also with 2-hour runs; the search plateaus at about 4c + 1 crossings.
   Check: `python3 check.py --tries 3 results/cables/*.json`.
 
+- Torus knots T(p,q) with p >= 4 (not covered by known results): `torus_search.py`, results in `results/torus/`.
+  Solved: T(4,5), T(4,7), T(4,9), T(4,11), T(5,6), T(5,7). Unsolved (600 s): T(5,8), T(6,7), T(5,9), T(4,13).
+- `table_search.search(..., witness=True)` records the seeds of the polishing simplifications; use it for diagrams of
+  more than about 25 crossings, otherwise check.py spends hours searching for Reidemeister witnesses.
+
 ## Setup
 
 ```
