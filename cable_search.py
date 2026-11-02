@@ -1,8 +1,8 @@
 """4-move search for the (2,1)- and (2,-1)-cables of the knots of at most 10 crossings (Rolfsen's table).
 
 usage: python3 cable_search.py [--max-crossings 10] [--only 3_1,5_2] [--q 1,-1] [--workers W] [--width 12]
-                               [--depth 60] [--budget 600] [--extra 12] [--tries 200] [--pass NAME] [--seed 1000]
-                               [--out results/cables]
+                               [--depth 10000] [--budget 600] [--extra 12] [--tries 200] [--pass NAME] [--seed 1000]
+                               [--out results/cables] [--kpol 20] [--level 0] [--noise 2.5]
 
 Every knot K of the table with both q = 1 and q = -1 (the mirror image of C_{2,1}(K) is C_{2,-1}(mirror K), so this
 covers the (2,1)-cables of all knots of at most 10 crossings and of their mirror images).  The certificate starts at
@@ -99,7 +99,7 @@ def work(args):
     pre, qq = prefix(K, q)
     D = cable_diagram(K, qq)
     chain, end, st = search(D, opts['width'], opts['depth'], opts['budget'], opts['extra'], seed,
-                            known=known13, kmax=13)
+                            known=known13, kmax=13, kpol=opts['kpol'], level=opts['level'], noise=opts['noise'])
     st['sec'] = time.time() - t0
     st['start'] = D[0]
     st['twists'] = len(pre)
@@ -118,13 +118,16 @@ def main():
     ap.add_argument('--q', default='1,-1')
     ap.add_argument('--workers', type=int, default=os.cpu_count())
     ap.add_argument('--width', type=int, default=12)
-    ap.add_argument('--depth', type=int, default=60)
+    ap.add_argument('--depth', type=int, default=10000)
     ap.add_argument('--budget', type=float, default=600)
     ap.add_argument('--extra', type=int, default=12)
     ap.add_argument('--tries', type=int, default=200)
     ap.add_argument('--pass', dest='passname', default='c1')
     ap.add_argument('--seed', type=int, default=1000)
     ap.add_argument('--out', default='results/cables')
+    ap.add_argument('--kpol', type=int, default=20, help='identify polished beam diagrams of at most KPOL crossings')
+    ap.add_argument('--level', type=int, default=0, help='1: simplify children also by level mode (slower)')
+    ap.add_argument('--noise', type=float, default=2.5)
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
     logp = os.path.join(a.out, 'log.tsv')
@@ -141,7 +144,8 @@ def main():
     qs = [int(x) for x in a.q.split(',')]
     todo = [(K, q) for K in knots for q in qs if f'{K} {q}' not in done and f'{K} {q}' not in solved]
     print(f'{len(todo)} cables to do, pass {a.passname}', flush=True)
-    opts = dict(width=a.width, depth=a.depth, budget=a.budget, extra=a.extra, tries=a.tries)
+    opts = dict(width=a.width, depth=a.depth, budget=a.budget, extra=a.extra, tries=a.tries, kpol=a.kpol,
+                level=bool(a.level), noise=a.noise)
     t0 = time.time()
     cnt = {'solved': 0, 'unsolved': 0, 'check_failed': 0}
     with Pool(a.workers) as pool:

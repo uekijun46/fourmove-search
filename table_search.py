@@ -99,13 +99,14 @@ def volume(n, adj):
     return _VOL[key]
 
 
-def search(D, width, depth, budget, extra, seed, known=None, kmax=12, log=None, kpol=None, level=True, vscore=None):
+def search(D, width, depth, budget, extra, seed, known=None, kmax=12, log=None, kpol=None, level=True, vscore=None, noise=2.5):
     """Knot-level beam search from diagram D.  Returns (chain, end_name, stats) or (None, None, stats);
     chain = [(diagram, move), ...] with each move applied to its diagram.  known(k, b) is tried on every child with at
     most kmax crossings and, if kpol is given, on every polished beam diagram with at most kpol crossings.  With
     level=False the children are simplified by spherogram's basic simplification only (much faster; the beam diagrams
     are still polished by the global simplification).  With vscore = beta the beam is ranked by
-    crossings + beta * (hyperbolic volume) instead of crossings (30 for non-hyperbolic results)."""
+    crossings + beta * (hyperbolic volume) instead of crossings (30 for non-hyperbolic results).  The ranking adds
+    a uniform random term in [0, noise)."""
     known = known or known_small
     rng = random.Random(seed)
     random.seed(seed)
@@ -156,7 +157,7 @@ def search(D, width, depth, budget, extra, seed, known=None, kmax=12, log=None, 
         reached = d + 1
         if not cand or time.time() - t0 > budget:
             break
-        order = sorted(cand.items(), key=lambda kv: kv[1][0] + rng.random() * 2.5)
+        order = sorted(cand.items(), key=lambda kv: kv[1][0] + rng.random() * noise)
         beam = []
         for key, (k, b, pkey, pdiag, mv) in order[:width * 3]:
             seen.add(key)
@@ -165,7 +166,7 @@ def search(D, width, depth, budget, extra, seed, known=None, kmax=12, log=None, 
             parent[key] = (pkey, pdiag, mv)
             peak = max(peak, k + 4)
             sc = k2 + (vscore * volume(k2, b2) if vscore else 0)
-            beam.append((sc + rng.random() * 2.5, key))
+            beam.append((sc + rng.random() * noise, key))
             if kpol is not None and k2 <= kpol:
                 name = known(k2, b2)
                 if name:
