@@ -18,7 +18,7 @@ import sys; s = open(sys.argv[1]).read(); open(sys.argv[2], 'w').write(s[:s.rfin
   git add "$D" .gitignore >/dev/null 2>&1
   if ! git diff --cached --quiet; then
     n=$(grep -c . "$D/log.tsv")
-    git -c user.name="Jun Ueki" -c user.email="uekijun46@gmail.com" commit -q -m "13-crossing search: $n knots attempted (auto-sync)
+    git -c user.name="Jun Ueki" -c user.email="uekijun46@gmail.com" commit -q -m "$D: $n attempts logged (auto-sync)
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01VMMwGNJrBPcifHMR8d97eM"
