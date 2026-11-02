@@ -1,0 +1,32 @@
+3_1	-1	pilot	solved	K13n4640	2	1	13	1	1	0.3	
+3_1	1	pilot	solved	K13n3960	3	2	13	1	1	0.3	
+4_1	1	pilot	unsolved			0	17	60	8478	300.0	
+4_1	-1	pilot	unsolved			0	17	60	7813	300.0	
+5_1	1	pilot	solved	K13n4896	11	3	21	8	6247	263.3	
+5_1	-1	pilot	solved	K13n4560	9	2	21	7	5406	272.4	
+5_2	1	pilot	unsolved			2	21	60	6512	300.1	
+5_2	-1	pilot	unsolved			3	21	60	7505	300.1	
+4_1	1	fig8cert	solved	unknot	27	0	17				
+4_1	-1	fig8cert	solved	unknot	27	0	17				
+5_2	1	pilot2	unsolved			2	21	300	31700	1200.2	
+5_2	-1	pilot2	unsolved			3	21	300	31553	1200.2	
+6_1	1	pilot2	unsolved			1	25	300	25332	1200.1	
+6_1	-1	pilot2	unsolved			1	25	300	30245	1200.2	
+6_2	1	pilot2	unsolved			1	25	300	27497	1200.2	
+6_2	-1	pilot2	unsolved			1	25	300	26312	1200.2	
+6_3	1	pilot2	unsolved			0	25	300	28825	1200.1	
+6_3	-1	pilot2	unsolved			0	25	300	28871	1200.1	
+5_2	1	s1	unsolved			2	21	8	16156	120.2	
+5_2	-1	s1	unsolved			3	21	8	15012	120.2	
+6_1	1	s1	unsolved			1	25	7	14174	120.1	
+6_1	-1	s1	unsolved			1	25	7	15304	120.6	
+6_2	1	s1	unsolved			1	25	7	16384	120.1	
+6_2	-1	s1	unsolved			1	25	7	15487	120.1	
+6_3	1	s1	unsolved			0	25	7	17046	120.1	
+6_3	-1	s1	unsolved			0	25	7	16944	120.1	
+7_1	1	s1	unsolved			4	29	5	9737	120.5	
+7_1	-1	s1	unsolved			3	29	5	9270	120.4	
+7_2	1	s1	unsolved			4	29	6	13054	120.3	
+7_2	-1	s1	unsolved			3	29	6	14230	120.8	
+7_3	1	s1	unsolved			4	29	6	13881	120.3	
+7_3	-1	s1	unsolved			3	29	6	14273	120.5	
