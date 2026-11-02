@@ -99,19 +99,29 @@ def volume(n, adj):
     return _VOL[key]
 
 
-def search(D, width, depth, budget, extra, seed, known=None, kmax=12, log=None, kpol=None, level=True, vscore=None, noise=2.5):
+def search(D, width, depth, budget, extra, seed, known=None, kmax=12, log=None, kpol=None, level=True, vscore=None, noise=2.5,
+           witness=False):
     """Knot-level beam search from diagram D.  Returns (chain, end_name, stats) or (None, None, stats);
     chain = [(diagram, move), ...] with each move applied to its diagram.  known(k, b) is tried on every child with at
     most kmax crossings and, if kpol is given, on every polished beam diagram with at most kpol crossings.  With
     level=False the children are simplified by spherogram's basic simplification only (much faster; the beam diagrams
     are still polished by the global simplification).  With vscore = beta the beam is ranked by
     crossings + beta * (hyperbolic volume) instead of crossings (30 for non-hyperbolic results).  The ranking adds
-    a uniform random term in [0, noise)."""
+    a uniform random term in [0, noise).  With witness=True every polished diagram is computed by
+    certlib._simplified(raw result of the move, 'global', s) with a recorded seed s, and stats['R'] holds the
+    Reidemeister witnesses (stats['R'][0] for the start, stats['R'][i] for step i), so that the checker replays them
+    instead of searching."""
     known = known or known_small
     rng = random.Random(seed)
     random.seed(seed)
     t0 = time.time()
-    n, adj = simplify(*D, mode='global')
+    if witness:
+        from certlib import _simplified
+        s0 = rng.randrange(10 ** 9)
+        n, adj = _simplified(D, 'global', s0)
+        wit = {}
+    else:
+        n, adj = simplify(*D, mode='global')
     k0 = kkey(n, adj)
     best = {k0: (n, adj)}
     parent = {k0: None}
@@ -129,6 +139,7 @@ def search(D, width, depth, budget, extra, seed, known=None, kmax=12, log=None, 
             for mv in mvs:
                 if time.time() - t0 > budget:
                     break
+                raw = insert_twist(bn, badj, mv[0], mv[1], mv[2], 4) if witness else None
                 r = child(bn, badj, mv, level)
                 if r is None:
                     continue
@@ -141,7 +152,7 @@ def search(D, width, depth, budget, extra, seed, known=None, kmax=12, log=None, 
                 if ck in seen:
                     continue
                 if ck not in cand or k < cand[ck][0]:
-                    cand[ck] = (k, b, key, (bn, badj), mv)
+                    cand[ck] = (k, b, key, (bn, badj), mv, raw)
                 if k <= kmax:                     # check small results at once
                     name = known(k, b)
                     if name:
@@ -153,15 +164,23 @@ def search(D, width, depth, budget, extra, seed, known=None, kmax=12, log=None, 
                             cur = pk
                         chain.reverse()
                         peak = max(peak, max(x[0][0] for x in chain) + 4)
-                        return chain, name, dict(depth=d + 1, seen=len(seen), peak=peak, sec=time.time() - t0)
+                        st = dict(depth=d + 1, seen=len(seen), peak=peak, sec=time.time() - t0)
+                        if witness:
+                            st['R'] = _chain_wit(key, parent, wit, s0)
+                        return chain, name, st
         reached = d + 1
         if not cand or time.time() - t0 > budget:
             break
         order = sorted(cand.items(), key=lambda kv: kv[1][0] + rng.random() * noise)
         beam = []
-        for key, (k, b, pkey, pdiag, mv) in order[:width * 3]:
+        for key, (k, b, pkey, pdiag, mv, raw) in order[:width * 3]:
             seen.add(key)
-            k2, b2 = simplify(k, b, mode='global')
+            if witness:
+                sd = rng.randrange(10 ** 9)
+                k2, b2 = _simplified(raw, 'global', sd)
+                wit[key] = sd
+            else:
+                k2, b2 = simplify(k, b, mode='global')
             best[key] = (k2, b2)          # fixed once set: moves of later steps refer to this diagram
             parent[key] = (pkey, pdiag, mv)
             peak = max(peak, k + 4)
@@ -177,13 +196,30 @@ def search(D, width, depth, budget, extra, seed, known=None, kmax=12, log=None, 
                         chain.append((pdiag, mv0))
                         cur = pk
                     chain.reverse()
-                    return chain, name, dict(depth=d + 1, seen=len(seen), peak=peak, sec=time.time() - t0)
+                    st = dict(depth=d + 1, seen=len(seen), peak=peak, sec=time.time() - t0)
+                    if witness:
+                        st['R'] = _chain_wit(parent[key][0], parent, wit, s0)
+                    return chain, name, st
         for key, _ in order[width * 3:]:
             seen.add(key)
         beam = [key for _, key in sorted(beam)[:width]]
         if log:
             log(f'depth {d + 1}: beam {[(best[k][0], round(volume(*best[k]), 1)) if vscore else best[k][0] for k in beam[:6]]} seen {len(seen)} {time.time() - t0:.0f}s')
     return None, None, dict(depth=reached, seen=len(seen), peak=peak, sec=time.time() - t0)
+
+
+def _chain_wit(key, parent, wit, s0):
+    """Witnesses for a chain through the beam diagrams up to `key` followed by one last step to the end:
+    [start witness, step 1, ..., None].  The step leading to a beam diagram replays
+    certlib._simplified(raw result, 'global', seed); the last step is checked against the end by the checker."""
+    seeds = []
+    cur = key
+    while parent[cur]:
+        seeds.append(wit[cur])
+        cur = parent[cur][0]
+    seeds.reverse()
+    out = [dict(dir='forward', mode='global', seed=s0)] + [dict(dir='forward', mode='global', seed=s) for s in seeds]
+    return out + [None]
 
 
 def certificate(name, chain, end, tries):

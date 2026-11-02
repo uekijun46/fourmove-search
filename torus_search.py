@@ -28,7 +28,7 @@ def work(args):
     t0 = time.time()
     D = link_to_diag(spherogram.Link(braid_closure=word(p, q)))
     chain, end, st = search(D, opts['width'], 100000, opts['budget'], 12, seed, known=known13, kmax=13, kpol=20,
-                            level=False)
+                            level=False, witness=True)
     st['sec'] = time.time() - t0
     st['start'] = D[0]
     if chain is None:
@@ -37,6 +37,11 @@ def work(args):
     cert = dict(format=FORMAT, components=1, start={'braid': word(p, q)},
                 end='unknot' if end == 'unknot' else {'known': end},
                 description=f'torus knot T({p},{q}) to {end}', steps=steps)
+    R = st.pop('R')
+    cert['start_R'] = R[0]
+    for stp, w in zip(steps, R[1:]):
+        if w is not None:
+            stp['R'] = w
     msgs = []
     ok, methods = check(cert, log=msgs.append, tries=opts['tries'], record=True)
     weak = [s for s, h in methods if not h.startswith(('Reidemeister', 'Regina'))]
