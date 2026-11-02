@@ -20,6 +20,11 @@ and every claim of 4-move triviality must come with a certificate that passes an
   (`--crossings`, `--pass`, `--seed`, `--only`, `--out work` with `sync_results.sh` for long runs). Checking all of
   them: `python3 check.py --tries 3 results/13/*.json` (about an hour on two cores; split the list to parallelize).
 
+- Cables of knots of at most 10 crossings (Takioka's suggestion): `cable_search.py` (see README), results in
+  `results/cables/`. Solved: 3_1, 4_1, 5_1 (q = ±1). Unsolved: every other knot of at most 8 crossings (pass `s1`, 120 s
+  each), and 5_2, 6_1, 6_2, 6_3 also with 2-hour runs; the search plateaus at about 4c + 1 crossings.
+  Check: `python3 check.py --tries 3 results/cables/*.json`.
+
 ## Setup
 
 ```

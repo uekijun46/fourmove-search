@@ -18,6 +18,23 @@
   crossings; spherogram's simplification does not find them, but Regina's rewriting with at most 2 (in five cases 3)
   extra crossings does.
 
+## (2,±1)-cables of the knots of at most 10 crossings
+- `cablelib.py`: `cable_diagram(K, q)` is C_{2,q}(K) as the blackboard double of spherogram's diagram of K (writhe w)
+  with q - 2w half twists added between the two lanes. Self-test against the braid construction: `python3 cablelib.py`.
+- `cable_search.py`: for each K of Rolfsen's table and q = 1, -1, the certificate starts at `{"cable": {"knot": K, "q": q}}`.
+  The first moves are 4-moves between the two parallel strands, which take q to q' = 2w ± 1 (diagram of 4c + 1 crossings).
+  From there `table_search.search` looks for 4-moves to the unknot, a knot of at most 12 crossings, or a 13-crossing knot
+  with a certificate in `results/13/` (the checker follows that certificate too). Options `--kpol` (identify polished beam
+  diagrams of at most KPOL crossings), `--level`, `--noise`; resumable log `results/cables/log.tsv` (K, q, pass, status, end,
+  moves, prefix twists, start crossings, depth, knots seen, seconds, weak steps).
+- `fig8_cable_certs.py`: the 27 moves of `results/fig8_2cable.json` restated with the cable start, for q = -1 and (mirrored) q = 1.
+- Status (November 2026): 6 cables solved, every step decided by Reidemeister moves (spherogram or Regina):
+  3_1 q=+1 (3 moves, to K13n3960), 3_1 q=-1 (2 moves, to K13n4640), 4_1 q=±1 (27 moves, to the unknot),
+  5_1 q=+1 (11 moves, to K13n4896), 5_1 q=-1 (9 moves, to K13n4560).
+  Unsolved: all other knots of at most 8 crossings (pass `s1`: width 24, 120 s each, 64 cables; also 2-hour runs for
+  5_2, 6_1, 6_2, 6_3). The beam stays at about 4c + 1 crossings (for 5_2 more than 10^6 distinct knots of at least 19
+  crossings), which is above the range of SnapPy's identification (at most 14 crossings) and of the known targets.
+
 ## Regina witnesses
 - `certlib.regina_rewrite(A, B)`: simplify A by spherogram (mode `global`, recorded seed), then let Regina
   (`Link.rewrite`) enumerate every diagram reachable by Reidemeister moves with at most h extra crossings, and compare
