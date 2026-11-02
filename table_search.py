@@ -65,18 +65,47 @@ def moves_of(n, adj):
     return out
 
 
-def child(n, adj, mv):
+def child(n, adj, mv, level=True):
     r = insert_twist(n, adj, mv[0], mv[1], mv[2], 4)
     if r is None:
         return None
     k, b = simplify(*r, mode='basic')
-    k, b = simplify(k, b, mode='level')
+    if level:
+        k, b = simplify(k, b, mode='level')
     return k, b
 
 
-def search(D, width, depth, budget, extra, seed, known=None, kmax=12, log=None):
+_VOL = {}
+
+
+def volume(n, adj):
+    """Hyperbolic volume of the exterior (30 if no positively oriented solution is found, e.g. for satellites);
+    cached by diagram."""
+    key = (n, tuple(sorted(adj.items())))
+    if key not in _VOL:
+        v = 30.0
+        try:
+            M = diag_to_link(n, adj).exterior()
+            for _ in range(6):
+                if M.solution_type() == 'all tetrahedra positively oriented':
+                    v = float(M.volume())
+                    break
+                M.randomize()
+        except Exception:
+            pass
+        if len(_VOL) > 200000:
+            _VOL.clear()
+        _VOL[key] = v
+    return _VOL[key]
+
+
+def search(D, width, depth, budget, extra, seed, known=None, kmax=12, log=None, kpol=None, level=True, vscore=None):
     """Knot-level beam search from diagram D.  Returns (chain, end_name, stats) or (None, None, stats);
-    chain = [(diagram, move), ...] with each move applied to its diagram."""
+    chain = [(diagram, move), ...] with each move applied to its diagram.  known(k, b) is tried on every child with at
+    most kmax crossings and, if kpol is given, on every polished beam diagram with at most kpol crossings.  With
+    level=False the children are simplified by spherogram's basic simplification only (much faster; the beam diagrams
+    are still polished by the global simplification).  With vscore = beta the beam is ranked by
+    crossings + beta * (hyperbolic volume) instead of crossings (30 for non-hyperbolic results)."""
     known = known or known_small
     rng = random.Random(seed)
     random.seed(seed)
@@ -89,6 +118,7 @@ def search(D, width, depth, budget, extra, seed, known=None, kmax=12, log=None):
     seen = {k0}
     maxn = n + extra
     peak = n
+    reached = 0
     for d in range(depth):
         cand = {}
         for key in beam:
@@ -98,7 +128,7 @@ def search(D, width, depth, budget, extra, seed, known=None, kmax=12, log=None):
             for mv in mvs:
                 if time.time() - t0 > budget:
                     break
-                r = child(bn, badj, mv)
+                r = child(bn, badj, mv, level)
                 if r is None:
                     continue
                 k, b = r
@@ -123,6 +153,7 @@ def search(D, width, depth, budget, extra, seed, known=None, kmax=12, log=None):
                         chain.reverse()
                         peak = max(peak, max(x[0][0] for x in chain) + 4)
                         return chain, name, dict(depth=d + 1, seen=len(seen), peak=peak, sec=time.time() - t0)
+        reached = d + 1
         if not cand or time.time() - t0 > budget:
             break
         order = sorted(cand.items(), key=lambda kv: kv[1][0] + rng.random() * 2.5)
@@ -133,13 +164,25 @@ def search(D, width, depth, budget, extra, seed, known=None, kmax=12, log=None):
             best[key] = (k2, b2)          # fixed once set: moves of later steps refer to this diagram
             parent[key] = (pkey, pdiag, mv)
             peak = max(peak, k + 4)
-            beam.append((k2 + rng.random() * 2.5, key))
+            sc = k2 + (vscore * volume(k2, b2) if vscore else 0)
+            beam.append((sc + rng.random() * 2.5, key))
+            if kpol is not None and k2 <= kpol:
+                name = known(k2, b2)
+                if name:
+                    chain = []
+                    cur = key
+                    while parent[cur]:
+                        pk, pdiag, mv0 = parent[cur]
+                        chain.append((pdiag, mv0))
+                        cur = pk
+                    chain.reverse()
+                    return chain, name, dict(depth=d + 1, seen=len(seen), peak=peak, sec=time.time() - t0)
         for key, _ in order[width * 3:]:
             seen.add(key)
         beam = [key for _, key in sorted(beam)[:width]]
         if log:
-            log(f'depth {d + 1}: beam {[best[k][0] for k in beam[:8]]} seen {len(seen)} {time.time() - t0:.0f}s')
-    return None, None, dict(depth=depth, seen=len(seen), peak=peak, sec=time.time() - t0)
+            log(f'depth {d + 1}: beam {[(best[k][0], round(volume(*best[k]), 1)) if vscore else best[k][0] for k in beam[:6]]} seen {len(seen)} {time.time() - t0:.0f}s')
+    return None, None, dict(depth=reached, seen=len(seen), peak=peak, sec=time.time() - t0)
 
 
 def certificate(name, chain, end, tries):
