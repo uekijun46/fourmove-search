@@ -6,8 +6,10 @@ Certificate format (format = "fourmove-cert/2"), a JSON object with
   start       : how D_0 is specified, one of
                   {"braid": [..]}  closure of a braid word (spherogram convention, generator i = +i)
                   {"name": "4_1"}  a knot or link name that spherogram.Link accepts
+                  {"cable": {"knot": "5_2", "q": 1}}  the (2,q)-cable of that knot (cablelib.cable_diagram)
   end         : what the last move produces, one of
-                  "unknot", "unlink", "hopf", {"known": "K12n714"}  (a knot of <= 12 crossings)
+                  "unknot", "unlink", "hopf", {"known": "K12n714"}  (a knot of <= 12 crossings, or of 13 crossings
+                  with a certificate results/13/<name>.json, which check.py then checks as well)
   steps       : list of {"D": {"n": n, "adj": [[c, i, d, j], ...]}, "PD": [...], "move": [dart1, dart2, sign]}
 Step i applies the 4-move `move` to D_i (insert four half twists of the given sign between the edges that start
 at dart1 and dart2, which lie on a common face of D_i); the result must be the same link as D_{i+1}, and after the
@@ -320,6 +322,9 @@ def start_diagram(start):
         return link_to_diag(spherogram.Link(braid_closure=start['braid']))
     if 'name' in start:
         return link_to_diag(spherogram.Link(start['name']))
+    if 'cable' in start:
+        from cablelib import cable_diagram
+        return cable_diagram(start['cable']['knot'], start['cable']['q'])
     raise ValueError(f'unknown start {start!r}')
 
 

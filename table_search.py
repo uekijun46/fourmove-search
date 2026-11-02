@@ -74,9 +74,10 @@ def child(n, adj, mv):
     return k, b
 
 
-def search(D, width, depth, budget, extra, seed):
+def search(D, width, depth, budget, extra, seed, known=None, kmax=12, log=None):
     """Knot-level beam search from diagram D.  Returns (chain, end_name, stats) or (None, None, stats);
     chain = [(diagram, move), ...] with each move applied to its diagram."""
+    known = known or known_small
     rng = random.Random(seed)
     random.seed(seed)
     t0 = time.time()
@@ -110,8 +111,8 @@ def search(D, width, depth, budget, extra, seed):
                     continue
                 if ck not in cand or k < cand[ck][0]:
                     cand[ck] = (k, b, key, (bn, badj), mv)
-                if k <= 12:                       # check small results at once
-                    name = known_small(k, b)
+                if k <= kmax:                     # check small results at once
+                    name = known(k, b)
                     if name:
                         chain = [((bn, badj), mv)]
                         cur = key
@@ -136,6 +137,8 @@ def search(D, width, depth, budget, extra, seed):
         for key, _ in order[width * 3:]:
             seen.add(key)
         beam = [key for _, key in sorted(beam)[:width]]
+        if log:
+            log(f'depth {d + 1}: beam {[best[k][0] for k in beam[:8]]} seen {len(seen)} {time.time() - t0:.0f}s')
     return None, None, dict(depth=depth, seen=len(seen), peak=peak, sec=time.time() - t0)
 
 
