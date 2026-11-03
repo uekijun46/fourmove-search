@@ -100,7 +100,7 @@ def volume(n, adj):
 
 
 def search(D, width, depth, budget, extra, seed, known=None, kmax=12, log=None, kpol=None, level=True, vscore=None, noise=2.5,
-           witness=False):
+           witness=False, polish_start=True, frontier=0):
     """Knot-level beam search from diagram D.  Returns (chain, end_name, stats) or (None, None, stats);
     chain = [(diagram, move), ...] with each move applied to its diagram.  known(k, b) is tried on every child with at
     most kmax crossings and, if kpol is given, on every polished beam diagram with at most kpol crossings.  With
@@ -110,7 +110,10 @@ def search(D, width, depth, budget, extra, seed, known=None, kmax=12, log=None, 
     a uniform random term in [0, noise).  With witness=True every polished diagram is computed by
     certlib._simplified(raw result of the move, 'global', s) with a recorded seed s, and stats['R'] holds the
     Reidemeister witnesses (stats['R'][0] for the start, stats['R'][i] for step i), so that the checker replays them
-    instead of searching."""
+    instead of searching.  With polish_start=False the search starts at D itself (D must already be polished).
+    With frontier=F > 0, a failed search also returns stats['frontier']: the F polished diagrams with fewest
+    crossings (distinct Alexander keys), each as (crossings, diagram, chain, seeds) with the chain from D and, if
+    witness=True, the polishing seed of every step of the chain."""
     known = known or known_small
     rng = random.Random(seed)
     random.seed(seed)
@@ -118,10 +121,10 @@ def search(D, width, depth, budget, extra, seed, known=None, kmax=12, log=None, 
     if witness:
         from certlib import _simplified
         s0 = rng.randrange(10 ** 9)
-        n, adj = _simplified(D, 'global', s0)
+        n, adj = _simplified(D, 'global', s0) if polish_start else D
         wit = {}
     else:
-        n, adj = simplify(*D, mode='global')
+        n, adj = simplify(*D, mode='global') if polish_start else D
     k0 = kkey(n, adj)
     best = {k0: (n, adj)}
     parent = {k0: None}
@@ -205,7 +208,19 @@ def search(D, width, depth, budget, extra, seed, known=None, kmax=12, log=None, 
         beam = [key for _, key in sorted(beam)[:width]]
         if log:
             log(f'depth {d + 1}: beam {[(best[k][0], round(volume(*best[k]), 1)) if vscore else best[k][0] for k in beam[:6]]} seen {len(seen)} {time.time() - t0:.0f}s')
-    return None, None, dict(depth=reached, seen=len(seen), peak=peak, sec=time.time() - t0)
+    st = dict(depth=reached, seen=len(seen), peak=peak, sec=time.time() - t0)
+    if frontier:
+        fr = []
+        for key in sorted((k for k in best if parent[k]), key=lambda k: (best[k][0], rng.random()))[:frontier]:
+            chain, seeds, cur = [], [], key
+            while parent[cur]:
+                pk, pdiag, mv0 = parent[cur]
+                chain.append((pdiag, mv0)); seeds.append(wit[cur] if witness else None)
+                cur = pk
+            chain.reverse(); seeds.reverse()
+            fr.append((best[key][0], best[key], chain, seeds))
+        st['frontier'] = fr
+    return None, None, st
 
 
 def _chain_wit(key, parent, wit, s0):
