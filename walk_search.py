@@ -16,6 +16,25 @@ from certlib import FORMAT, enc, pd_of, check, save, _simplified
 from table_search import moves_of, kkey
 from cable_search import prefix, known13
 from cablelib import cable_diagram
+from fm import faces
+
+
+def longest_twist(n, adj):
+    """Number of crossings in the longest twist region (chain of bigons)."""
+    if n == 0:
+        return 0
+    par = list(range(n))
+    def f(x):
+        while par[x] != x:
+            par[x] = par[par[x]]; x = par[x]
+        return x
+    for fc in faces(n, adj):
+        if len(fc) == 2 and fc[0][0] != fc[1][0]:
+            par[f(fc[0][0])] = f(fc[1][0])
+    cnt = {}
+    for x in range(n):
+        cnt[f(x)] = cnt.get(f(x), 0) + 1
+    return max(cnt.values())
 
 
 def children(D):
@@ -38,9 +57,11 @@ def main():
     ap.add_argument('--hours', type=float, default=0.5)
     ap.add_argument('--seed', type=int, default=1)
     ap.add_argument('--out', default='work/walk')
+    ap.add_argument('--prefer-twist', action='store_true',
+                    help='polish every child within reach and prefer children with a twist region of length >= 3')
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
-    tag = f'{a.K}_q{a.q:+d}_s{a.seed}'
+    tag = f'{a.K}_q{a.q:+d}_s{a.seed}' + ('_tw' if a.prefer_twist else '')
     stp, logp = os.path.join(a.out, tag + '.state'), os.path.join(a.out, tag + '.log')
     pre, qq = prefix(a.K, a.q)
     if os.path.exists(stp):
@@ -87,6 +108,22 @@ def main():
             cap = S['record'] + a.slack + extra
             cand = [c for c in kids if c[0] <= cap + 4]
             rng.shuffle(cand)
+            if a.prefer_twist:                # polish all; lower than the record first, then a twist region >= 3
+                pol = []
+                for k, key, mv, raw, Db in cand:
+                    sd = rng.randrange(10 ** 9)
+                    P = _simplified(raw, 'global', sd)
+                    if P[0] <= cap:
+                        pol.append((P[0], key, mv, sd, P, longest_twist(*P)))
+                if pol:
+                    low = [c for c in pol if c[0] < S['record']]
+                    tw = [c for c in pol if c[5] >= 3]
+                    if tw:
+                        S['tw3'] = S.get('tw3', 0) + 1
+                    pick = min(low, key=lambda c: c[0]) if low else (rng.choice(tw) if tw else rng.choice(pol))
+                    choice = pick[:5]
+                    break
+                continue
             for k, key, mv, raw, Db in cand:  # polish in random order; take the first child within the cap
                 sd = rng.randrange(10 ** 9)
                 P = _simplified(raw, 'global', sd)
@@ -113,7 +150,7 @@ def main():
                     finish(name, None); pickle.dump(S, open(stp, 'wb')); return
         if S['steps'] % 10 == 0:
             log.write(f'step {S["steps"]}: path {len(S["path"]) - 1}, here {S["path"][-1][0][0]}x, record {S["record"]}, '
-                      f'visited {len(S["visited"])}, backtracks {S["back"]}\n'); log.flush()
+                      f'visited {len(S["visited"])}, backtracks {S["back"]}, steps with a twist >= 3 option {S.get("tw3", 0)}\n'); log.flush()
             tmp = stp + '.tmp'; pickle.dump(S, open(tmp, 'wb')); os.replace(tmp, stp)
     pickle.dump(S, open(stp, 'wb'))
 
