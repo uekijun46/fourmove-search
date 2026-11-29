@@ -148,3 +148,14 @@ Requires: `pip install snappy` (Python 3).
   frames of the old and new versions coincide.
 - The finger tips become the two twisting columns by a continuous morph (checked frame by frame to keep the number
   of crossings); the finger growth stops just short of full length, so the columns never appear for a single frame.
+
+## 5_2 cable retry (November 2026), branch claude/5_2-cable-retry
+- `notes_5_2_retry.md`: what was tried and the numbers (in Japanese). Run logs in `results/cables_retry/`. No new certificate.
+- `mfw_search.py`: knot-level beam ranked by crossings + LAM * MFW (Morton-Franks-Williams bound of the braid index, Regina's HOMFLYPT).
+- `multi_search.py`: the same with the Tait core (`--mu`), re-polishings (`--alt`), a database of certified knots (`--db`), resume from a saved front (`--resume`) and a one-move lookahead (`--look`).
+- `div_search.py`: beam in which every knot carries several polished diagrams; all their 4-moves are tried. Certificates are built with recorded seeds.
+- `algebraic.py`: Conway-algebraic diagrams (Tait graph without K_4 minor), a target by Przytycki. `trivial_db.py`: HOMFLYPT database of all certificate diagrams of >= 14 crossings.
+- `ringlib.py`, `ring_search.py`: closed braids with a ring c; C_{2,q}(5_2) is 4-move equivalent to the double twist along c of C_{2,q}(4_1).
+- `tl_ring.py`: |coefficient of z^4| in the Kauffman bracket skein module of the complement of the ring at A = zeta16 (invariant under 4-moves there): 1 for closed 4-braids about c, sqrt(17) for the cables of 4_1 and 5_2, so they cannot be made braided about c.
+- `doubled_tangles.py`: necessary condition (TL brackets at zeta16 up to a unit and band twists) for the doubles of two rational tangles to be 4-move equivalent rel boundary; within the range tested only isotopic tangles pass.
+- `braid_search.py`: annealing on braid words (did not even reduce the 6-braid of the 4_1 cable).
