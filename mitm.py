@@ -19,6 +19,7 @@ A backward run ranks by |crossings - AIM| so that it explores the plateau where 
 import os, sys, time, pickle, random, warnings
 warnings.filterwarnings('ignore')
 import numpy as np
+from seifert import seifert_circles
 from fm import insert_twist, simplify, link_to_diag, diag_to_link
 from table_search import kkey, moves_of, child, volume
 from certlib import enc, dec, _simplified
@@ -69,7 +70,7 @@ class Recorder:
             self.buf = []
 
 
-def beam_run(starts, out, tag, seed, width, budget, aim=None, extra=14, noise=2.5, level=False, log=print, wcore=0.0, wvol=0.0):
+def beam_run(starts, out, tag, seed, width, budget, aim=None, extra=14, noise=2.5, level=False, log=print, wcore=0.0, wvol=0.0, wseif=0.0):
     """starts: list of (diagram, label).  aim=None: rank by crossings; else by |crossings - aim|."""
     rng = random.Random(seed)
     random.seed(seed)
@@ -128,8 +129,12 @@ def beam_run(starts, out, tag, seed, width, budget, aim=None, extra=14, noise=2.
             P = _simplified(raw, 'global', s)
             rec.node((nid, pid, mi, enc(*P), h, s))
             nodes[nid] = P
-            newbeam.append((score(P[0] + (wcore * core(*P) if wcore else 0) + (wvol * volume(*P) if wvol else 0))
-                            + rng.random() * noise, nid))
+            sc = seifert_circles(*P)
+            if sc <= 3:           # a closed 3-braid: 4-move trivial (reduce in B_3 / <<sigma^4>>, of order 96)
+                with open(os.path.join(out, 'braid3.txt'), 'a') as fb:
+                    fb.write(f'{tag} {nid} {P[0]} {sc}\n')
+            newbeam.append((score(P[0] + (wcore * core(*P) if wcore else 0) + (wvol * volume(*P) if wvol else 0)
+                                  + wseif * sc) + rng.random() * noise, nid))
             nid += 1
         for h, _ in order[width * 3:]:
             seen.add(h)
@@ -248,6 +253,7 @@ if __name__ == '__main__':
                 D, pre = cable_start(K, q)
             beam_run([(D, ('start', K, q, os.environ.get('START', 'cable')))], out, tag, seed, width, budget,
                      wcore=float(os.environ.get('WCORE', '0')), wvol=float(os.environ.get('WVOL', '0')),
+                     wseif=float(os.environ.get('WSEIF', '0')),
                      level=bool(int(os.environ.get('LEVEL', '0'))))
         elif cmd == 'bwd':
             aim = int(os.environ.get('AIM', '21'))
