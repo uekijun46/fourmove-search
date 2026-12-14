@@ -77,3 +77,16 @@ G = B_4 / << σ_1^4, σ_2^4, σ_3^4 >> とし、Δ を B_4 の Garside 元、B =
 - 当たりが出た場合、`python3 mitm_cert.py work/mitm TAG NODE END OUT` で fourmove-cert/2 の証明書を作り、
   `check.py` で確認する。
 - 相対探索: `python3 rel_search.py Q SEED WIDTH BUDGET OUTDIR [WSCORE]`。
+
+## 4. 追加 (12月14日): 2-bridge 結び目と代数的結び目を標的に加えた
+
+- `twobridge.py` で 24 交点以下の 2-bridge 結び目 b(p, q) をすべて (鏡像と q ~ q^{-1} を同一視して 1399466 個)
+  列挙し、`RationalTangle(p, q).numerator_closure()` の図式の Alexander 鍵を標的に加えた。各交点数の個数は既知の値と
+  一致し、5/2 → 4_1, 7/3 → 5_2, 13/5 → 6_3 であることを SnapPy で確かめた。2-bridge 結び目は 4-move 自明である。
+- 前夜の子図式 12370466 個 (その後の run を含めて 17191814 個) と照合した。鍵が一致した候補は 22 交点以下で 12991 個、
+  23–24 交点で 1328 個であり、いずれも体積と `is_isometric_to` の確認を通らなかった。
+- 14 交点の結び目 (46972 個) は前夜から標的に入っていたが、一致はなかった。
+- 代数的な図式 (`algebraic.core` が 0) に達すれば、その結び目は 2-algebraic であり、4-move 自明である。beam の全ノードと
+  全ての子でこれを検査するようにした (`OUT/alg.txt`)。試験として、22 交点の 2-bridge 結び目 [5,5,4,4,4] からは
+  `table_search.search` が 2 回の 4-move で 10_8 に達した (1 秒)。前夜のノードの core は 14–24 であり、core の重み
+  を入れた run (f9, f10: 重み 2, f11: 重み 0.7 と Seifert 円の重み 1) でも 16 未満にならなかった。
