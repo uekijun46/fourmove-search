@@ -115,7 +115,11 @@ def beam_run(starts, out, tag, seed, width, budget, aim=None, extra=14, noise=2.
                 if h in seen:
                     continue
                 if h not in cand or k < cand[h][0]:
-                    cand[h] = (k + (wcore * core(k, b) if wcore else 0), pid, mi)
+                    cc = core(k, b)
+                    if cc == 0:       # an algebraic diagram: the knot is 2-algebraic, hence 4-move trivial
+                        with open(os.path.join(out, 'alg.txt'), 'a') as fa:
+                            fa.write(f'{tag} {pid}:{mi} {k}\n')
+                    cand[h] = (k + (wcore * cc if wcore else 0), pid, mi)
             if time.time() - t0 > budget:
                 break
         order = sorted(cand.items(), key=lambda kv: score(kv[1][0]) + rng.random() * noise)
@@ -129,6 +133,9 @@ def beam_run(starts, out, tag, seed, width, budget, aim=None, extra=14, noise=2.
             P = _simplified(raw, 'global', s)
             rec.node((nid, pid, mi, enc(*P), h, s))
             nodes[nid] = P
+            if core(*P) == 0:
+                with open(os.path.join(out, 'alg.txt'), 'a') as fa:
+                    fa.write(f'{tag} {nid} {P[0]}\n')
             sc = seifert_circles(*P)
             if sc <= 3:           # a closed 3-braid: 4-move trivial (reduce in B_3 / <<sigma^4>>, of order 96)
                 with open(os.path.join(out, 'braid3.txt'), 'a') as fb:
