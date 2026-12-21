@@ -35,6 +35,19 @@
   5_2, 6_1, 6_2, 6_3). The beam stays at about 4c + 1 crossings (for 5_2 more than 10^6 distinct knots of at least 19
   crossings), which is above the range of SnapPy's identification (at most 14 crossings) and of the known targets.
 
+## Night search for the 2-cable of 5_2 (December 2026, unsolved)
+- `mitm.py`: forward beams from C_{2,q}(5_2) (`fwd`), backward beams from the targets (`bwd`), and the target table
+  (`targets`: HTLinkExteriors and all certificate step diagrams, keyed by |Delta| at 9 roots of unity). Environment
+  variables KNOT, Q, START, WCORE, WVOL, WSEIF, LEVEL. A polished node with at most 3 Seifert circles (a closed 3-braid)
+  is written to OUT/braid3.txt.
+- `mitm_confirm.py OUT SECONDS`: confirms key matches by volume and `is_isometric_to`; hits go to OUT/hits.txt.
+- `mitm_cert.py OUT TAG NODE END [OUTFILE]`: rebuilds a forward chain as a `fourmove-cert/2` certificate.
+- `algebraic.py`: the "algebraic core" (crossings left after collapsing twist and rational parts); 0 for algebraic knots.
+- `seifert.py`: the number of Seifert circles of a diagram.
+- `relcable.py`, `rel_search.py`: the relative formulation with the crossing circle c of the twist region (Whitehead
+  link); 4-moves on C_{2,q}(U) in the complement of c, aiming at a disk bounded by c that meets the knot in at most 2 points.
+- Outcome and statistics: `notes/5_2_cable_night_2026-12.md` (about 5.75 million knot keys, no hit).
+
 ## Torus knots T(p,q), p >= 4
 - T(2,q) are 2-bridge and T(3,q) are closed 3-braids, so they are 4-move trivial by Przytycki; T(p,q) with p, q >= 4 are
   not covered by the known results (at least 15 crossings, not 2-algebraic, braid index p >= 4).
