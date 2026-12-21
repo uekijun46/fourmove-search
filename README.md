@@ -64,6 +64,10 @@
 - Pass t3 (December 2026, width 24, 7200 s each, seeds 3000-3003): still unsolved. Fewest crossings reached (polished
   diagrams): T(5,8) 32 -> 18, T(6,7) 35 -> 25, T(5,9) 36 -> 19, T(4,13) 39 -> 17. In each case the minimum was reached
   within the first 30 minutes (T(4,13) after 8 moves, T(5,8) after 7 moves) and the beam then stayed 1-3 crossings above it.
+- `frontier_search.py JOB ...` (JOB = P_Q:PASS:I:SEED) continues the search from entry I of a frontier file, after
+  replaying the stored chain from the closed braid, and joins the two chains into one certificate; log
+  `results/torus/frontier_log.tsv`. Pass f1 (3600 s each, from the 17- and 18-crossing t3 frontier diagrams of T(4,13)
+  and T(5,8), seeds 5000-5003): unsolved; fewest crossings reached T(4,13) 17, T(5,8) 16.
 
 ## Regina witnesses
 - `certlib.regina_rewrite(A, B)`: simplify A by spherogram (mode `global`, recorded seed), then let Regina
