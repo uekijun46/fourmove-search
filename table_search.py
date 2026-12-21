@@ -2,7 +2,7 @@
 
 usage: python3 table_search.py [--crossings 13] [--shard I/N] [--workers W] [--width 12] [--depth 6]
                                [--budget 60] [--extra 10] [--tries 200] [--pass NAME] [--only K13a1,K13n5]
-                               [--seed 1000] [--out DIR]
+                               [--seed 1000] [--out DIR] [--target-max M]
 
 For each knot of the table (SnapPy's HTLinkExteriors, one diagram per knot type; mirror images need no separate
 treatment, since the mirror image of a 4-move is a 4-move), a knot-level beam search (as in kbeam.py) looks for a
@@ -14,6 +14,11 @@ A solution is written as a fourmove-cert/2 certificate results/<crossings>/<knot
 (with Reidemeister witnesses recorded).  Every attempt, solved or not, is appended to results/<crossings>/log.tsv;
 a knot with a line for the same pass is skipped on restart, so the run is resumable.  Knots are distributed over
 shards by their index in the table modulo N.
+
+With --target-max M the search ends only at the unknot or at a prime knot of at most M crossings, recorded by its
+Hoste-Thistlethwaite name (K8a11, ...).  Running --crossings c --target-max c-1 for c = 3, ..., 12 gives certificates
+for all prime knots of at most 12 crossings that do not rely on Dabkowski-Jablan-Khan-Sahi: every certificate ends
+at the unknot or at a knot of fewer crossings (check_tables.py verifies this structure).
 """
 import argparse, cmath, json, os, random, re, sys, time, warnings
 warnings.filterwarnings('ignore')
@@ -53,6 +58,29 @@ def known_small(n, adj):
         if m and (m.group(1) and int(m.group(1)) in (11, 12) or m.group(2) and int(m.group(2)) <= 10):
             return x
     return None
+
+
+HT = re.compile(r'^K(\d+)[an]\d+$')
+
+
+def known_upto(m):
+    """known(n, adj) for search(): 'unknot', or the Hoste-Thistlethwaite name of a prime knot of at most m crossings
+    with the same exterior (SnapPy identify; the certificate check then decides the step by Reidemeister moves)."""
+    def known(n, adj):
+        if n == 0:
+            return 'unknot'
+        if n > 24 or m < 3:
+            return None
+        try:
+            ids = [x.name() for x in diag_to_link(n, adj).exterior().identify()]
+        except Exception:
+            return None
+        for x in ids:
+            h = HT.match(x)
+            if h and int(h.group(1)) <= m:
+                return x
+        return None
+    return known
 
 
 def moves_of(n, adj):
@@ -252,7 +280,12 @@ def certificate(name, chain, end, tries):
 def work(args):
     name, opts, seed = args
     D = link_to_diag(spherogram.Link(name))
-    chain, end, st = search(D, opts['width'], opts['depth'], opts['budget'], opts['extra'], seed)
+    tm = opts.get('tmax')
+    if tm is None:
+        chain, end, st = search(D, opts['width'], opts['depth'], opts['budget'], opts['extra'], seed)
+    else:
+        chain, end, st = search(D, opts['width'], opts['depth'], opts['budget'], opts['extra'], seed,
+                                known=known_upto(tm), kmax=max(tm, 0))
     if chain is None:
         return dict(name=name, status='unsolved', **st)
     cert, ok, methods, msgs = certificate(name, chain, end, opts['tries'])
@@ -275,6 +308,8 @@ def main():
     ap.add_argument('--only', default='')
     ap.add_argument('--seed', type=int, default=1000, help='random seed of the first knot (the k-th knot gets SEED+k)')
     ap.add_argument('--out', default='', help='output folder (default results/<crossings>)')
+    ap.add_argument('--target-max', type=int, default=None,
+                    help='end only at the unknot or at a prime knot of at most this many crossings (Hoste-Thistlethwaite name)')
     a = ap.parse_args()
     out = a.out or f'results/{a.crossings}'
     os.makedirs(out, exist_ok=True)
@@ -297,7 +332,7 @@ def main():
         todo = a.only.split(',')
     todo = [nm for nm in todo if nm not in done and nm not in solved]
     print(f'{len(todo)} knots to do in shard {a.shard}, pass {a.passname}', flush=True)
-    opts = dict(width=a.width, depth=a.depth, budget=a.budget, extra=a.extra, tries=a.tries)
+    opts = dict(width=a.width, depth=a.depth, budget=a.budget, extra=a.extra, tries=a.tries, tmax=a.target_max)
     t0 = time.time()
     cnt = {'solved': 0, 'unsolved': 0, 'check_failed': 0}
     with Pool(a.workers) as pool:

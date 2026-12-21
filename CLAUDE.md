@@ -20,6 +20,11 @@ and every claim of 4-move triviality must come with a certificate that passes an
   (`--crossings`, `--pass`, `--seed`, `--only`, `--out work` with `sync_results.sh` for long runs). Checking all of
   them: `python3 check.py --tries 3 results/13/*.json` (about an hour on two cores; split the list to parallelize).
 
+- Knots of at most 12 crossings: `results/<c>/<knot>.json` for c = 3, ..., 12 (2977 certificates; each ends at the
+  unknot or at a table knot of fewer crossings, found by `table_search.py --crossings c --target-max c-1`).
+  `python3 check_tables.py` checks that every chain of certificates under `results/` ends at the unknot (or the Hopf
+  link); with them, no result relies on Dabkowski-Jablan-Khan-Sahi any more.
+
 - Cables of knots of at most 10 crossings (Takioka's suggestion): `cable_search.py` (see README), results in
   `results/cables/`. Solved: 3_1, 4_1, 5_1 (q = ±1). Unsolved: every other knot of at most 8 crossings (pass `s1`, 120 s
   each), and 5_2, 6_1, 6_2, 6_3 also with 2-hour runs; the search plateaus at about 4c + 1 crossings.

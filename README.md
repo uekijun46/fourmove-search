@@ -9,8 +9,9 @@ every knot can be changed into the trivial knot by 4-moves. This repository cont
 
 - a sequence of 27 four-moves that changes the (2,-1)-cable of the figure-eight knot (17 crossings) into the trivial knot
   (`results/fig8_2cable.json`), with a checker that replays every step by Reidemeister moves;
-- certificates for all 9988 prime knots with 13 crossings (`results/13/`), for 2-cables of T(2,3) and T(2,5)
-  (`results/*.json`, `results/cables/`), and for six torus knots (`results/torus/`);
+- certificates for all 2977 prime knots with at most 12 crossings (`results/3/`, ..., `results/12/`) and for all 9988
+  prime knots with 13 crossings (`results/13/`), for 2-cables of T(2,3) and T(2,5) (`results/*.json`,
+  `results/cables/`), and for six torus knots (`results/torus/`);
 - the search programs, and the notes on the searches for the 2-cables of 5_2, which did not succeed
   (`notes_5_2_retry.md`, `notes/5_2_cable_night_2026-12.md`);
 - the programs that produced the figures of the paper and the animation of the 27 moves.
@@ -23,6 +24,8 @@ python3 check.py results/fig8_2cable.json      # the main certificate, a few sec
 python3 check.py results/*.json                # the certificates of the first rows of Table 2 of the paper
 python3 check.py --tries 3 results/cables/*.json results/torus/*.json
 python3 check.py --tries 3 results/13/*.json   # all 13-crossing knots, about an hour on two cores
+python3 check.py --tries 3 results/{3,4,5,6,7,8,9,10,11,12}/*.json   # all knots of at most 12 crossings, a few minutes
+python3 check_tables.py                        # every chain of certificates ends at the unknot (3 minutes)
 ```
 
 `check.py` prints, for every step, the method that decided it. In all certificates of this repository every step is
@@ -54,6 +57,22 @@ The rest of this file describes the programs in the order in which they were wri
   3856, the unknot for 131. Passes: `p1` (width 12, depth 6, 60 s; 9850 solved), `p2` for the 37 knots left (width 24,
   depth 8, 300 s; 36 solved), `p3s29` for K13a3428 (width 48, depth 10, 1200 s, seed 29); the pilot pass covered the first
   101 knots.
+
+## Knots of at most 12 crossings
+- `table_search.py --crossings c --target-max c-1` (for c = 3, ..., 12) ends only at the unknot or at a prime knot of
+  fewer crossings, recorded by its Hoste-Thistlethwaite name. Certificates `results/<c>/<knot>.json`, logs
+  `results/<c>/log.tsv`. Status: all 2977 prime knots of at most 12 crossings are solved (pass `s1`: width 12, depth 6,
+  60 s; pass `s2` for K12a976, K12a1019, K12a1152, K12n815: width 30, depth 10, 240 s). Number of 4-moves: 1 move for
+  2663 knots, 2 for 241, 3 for 32, 4 for 27, 5 for 10, 6 for 4. Every diagram of these sequences has at most 19 crossings.
+  Check of 2026-12-22 (`check.py --tries 3`): 2977 certificates OK; of the 6400 comparisons, 5139 are decided by
+  spherogram's Reidemeister simplification and 1261 by Regina's rewriting (7 of them at intermediate steps, with the
+  mirror image excluded by the Jones polynomial). One step (K12a590) needed `add_witnesses.py --height 3`.
+- `check_tables.py`: the structure of the induction. Every certificate of `results/3/`, ..., `results/12/` ends at the
+  unknot or at a table knot of fewer crossings, and every other certificate under `results/` ends at the unknot, the
+  Hopf link or a knot with a certificate. The 13-crossing certificates name their ends of at most 10 crossings by
+  Rolfsen names; the program connects each of the 234 Rolfsen diagrams used to a diagram of the Hoste-Thistlethwaite
+  table (or its mirror image) by Reidemeister moves and writes the list to `results/rolfsen_ht.json`.
+  With these certificates, the results of this repository no longer rely on Dabkowski-Jablan-Khan-Sahi.
 - Every step of every certificate is decided by Reidemeister moves: either by spherogram's simplification
   (`Reidemeister`) or by Regina's exhaustive Reidemeister rewriting (`Regina`, see below). The last step, which
   reaches a reduced diagram of the table knot, typically needs flype-like moves that do not decrease the number of

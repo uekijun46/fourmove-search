@@ -1,0 +1,1172 @@
+{
+"10_1": {
+"ht": "K10a75",
+"method": "Regina",
+"mirror": false
+},
+"10_10": {
+"ht": "K10a64",
+"method": "Regina",
+"mirror": false
+},
+"10_100": {
+"ht": "K10a104",
+"method": "Reidemeister",
+"mirror": false
+},
+"10_101": {
+"ht": "K10a45",
+"method": "Regina",
+"mirror": false
+},
+"10_102": {
+"ht": "K10a97",
+"method": "Reidemeister",
+"mirror": false
+},
+"10_103": {
+"ht": "K10a105",
+"method": "Reidemeister",
+"mirror": false
+},
+"10_104": {
+"ht": "K10a118",
+"method": "Reidemeister",
+"mirror": false
+},
+"10_105": {
+"ht": "K10a72",
+"method": "Regina",
+"mirror": false
+},
+"10_106": {
+"ht": "K10a95",
+"method": "Reidemeister",
+"mirror": false
+},
+"10_107": {
+"ht": "K10a66",
+"method": "Regina",
+"mirror": false
+},
+"10_108": {
+"ht": "K10a119",
+"method": "Reidemeister",
+"mirror": false
+},
+"10_109": {
+"ht": "K10a93",
+"method": "Reidemeister",
+"mirror": false
+},
+"10_11": {
+"ht": "K10a116",
+"method": "Regina",
+"mirror": false
+},
+"10_110": {
+"ht": "K10a100",
+"method": "Regina",
+"mirror": false
+},
+"10_111": {
+"ht": "K10a98",
+"method": "Reidemeister",
+"mirror": false
+},
+"10_112": {
+"ht": "K10a76",
+"method": "Reidemeister",
+"mirror": false
+},
+"10_113": {
+"ht": "K10a36",
+"method": "Reidemeister",
+"mirror": false
+},
+"10_114": {
+"ht": "K10a77",
+"method": "Reidemeister",
+"mirror": false
+},
+"10_115": {
+"ht": "K10a94",
+"method": "Regina",
+"mirror": false
+},
+"10_116": {
+"ht": "K10a120",
+"method": "Reidemeister",
+"mirror": false
+},
+"10_117": {
+"ht": "K10a99",
+"method": "Regina",
+"mirror": false
+},
+"10_118": {
+"ht": "K10a88",
+"method": "Regina",
+"mirror": false
+},
+"10_119": {
+"ht": "K10a85",
+"method": "Regina",
+"mirror": false
+},
+"10_12": {
+"ht": "K10a43",
+"method": "Regina",
+"mirror": false
+},
+"10_120": {
+"ht": "K10a102",
+"method": "Regina",
+"mirror": false
+},
+"10_121": {
+"ht": "K10a90",
+"method": "Regina",
+"mirror": false
+},
+"10_122": {
+"ht": "K10a89",
+"method": "Regina",
+"mirror": false
+},
+"10_123": {
+"ht": "K10a121",
+"method": "Reidemeister",
+"mirror": false
+},
+"10_125": {
+"ht": "K10n15",
+"method": "Regina",
+"mirror": false
+},
+"10_126": {
+"ht": "K10n17",
+"method": "Reidemeister",
+"mirror": false
+},
+"10_127": {
+"ht": "K10n16",
+"method": "Regina",
+"mirror": false
+},
+"10_128": {
+"ht": "K10n22",
+"method": "Regina",
+"mirror": false
+},
+"10_129": {
+"ht": "K10n18",
+"method": "Regina",
+"mirror": false
+},
+"10_13": {
+"ht": "K10a54",
+"method": "Regina",
+"mirror": false
+},
+"10_130": {
+"ht": "K10n20",
+"method": "Regina",
+"mirror": false
+},
+"10_131": {
+"ht": "K10n19",
+"method": "Regina",
+"mirror": false
+},
+"10_132": {
+"ht": "K10n13",
+"method": "Regina",
+"mirror": false
+},
+"10_133": {
+"ht": "K10n4",
+"method": "Regina",
+"mirror": false
+},
+"10_134": {
+"ht": "K10n6",
+"method": "Regina",
+"mirror": false
+},
+"10_135": {
+"ht": "K10n5",
+"method": "Regina",
+"mirror": false
+},
+"10_136": {
+"ht": "K10n3",
+"method": "Regina",
+"mirror": false
+},
+"10_137": {
+"ht": "K10n2",
+"method": "Regina",
+"mirror": false
+},
+"10_138": {
+"ht": "K10n1",
+"method": "Regina",
+"mirror": false
+},
+"10_139": {
+"ht": "K10n27",
+"method": "Reidemeister",
+"mirror": false
+},
+"10_14": {
+"ht": "K10a33",
+"method": "Regina",
+"mirror": false
+},
+"10_140": {
+"ht": "K10n29",
+"method": "Regina",
+"mirror": false
+},
+"10_141": {
+"ht": "K10n25",
+"method": "Regina",
+"mirror": false
+},
+"10_142": {
+"ht": "K10n30",
+"method": "Regina",
+"mirror": false
+},
+"10_143": {
+"ht": "K10n26",
+"method": "Regina",
+"mirror": false
+},
+"10_144": {
+"ht": "K10n28",
+"method": "Regina",
+"mirror": false
+},
+"10_145": {
+"ht": "K10n14",
+"method": "Regina",
+"mirror": false
+},
+"10_146": {
+"ht": "K10n23",
+"method": "Regina",
+"mirror": false
+},
+"10_147": {
+"ht": "K10n24",
+"method": "Regina",
+"mirror": false
+},
+"10_148": {
+"ht": "K10n12",
+"method": "Regina",
+"mirror": false
+},
+"10_149": {
+"ht": "K10n11",
+"method": "Regina",
+"mirror": false
+},
+"10_15": {
+"ht": "K10a68",
+"method": "Regina",
+"mirror": false
+},
+"10_150": {
+"ht": "K10n9",
+"method": "Regina",
+"mirror": false
+},
+"10_151": {
+"ht": "K10n8",
+"method": "Regina",
+"mirror": false
+},
+"10_152": {
+"ht": "K10n36",
+"method": "Regina",
+"mirror": false
+},
+"10_153": {
+"ht": "K10n10",
+"method": "Regina",
+"mirror": false
+},
+"10_154": {
+"ht": "K10n7",
+"method": "Regina",
+"mirror": false
+},
+"10_155": {
+"ht": "K10n39",
+"method": "Regina",
+"mirror": false
+},
+"10_156": {
+"ht": "K10n32",
+"method": "Regina",
+"mirror": false
+},
+"10_157": {
+"ht": "K10n42",
+"method": "Regina",
+"mirror": false
+},
+"10_158": {
+"ht": "K10n41",
+"method": "Regina",
+"mirror": false
+},
+"10_159": {
+"ht": "K10n34",
+"method": "Regina",
+"mirror": false
+},
+"10_16": {
+"ht": "K10a115",
+"method": "Regina",
+"mirror": false
+},
+"10_160": {
+"ht": "K10n33",
+"method": "Regina",
+"mirror": false
+},
+"10_161": {
+"ht": "K10n31",
+"method": "Regina",
+"mirror": false
+},
+"10_163": {
+"ht": "K10n40",
+"method": "Regina",
+"mirror": false
+},
+"10_164": {
+"ht": "K10n35",
+"method": "Reidemeister",
+"mirror": false
+},
+"10_165": {
+"ht": "K10n38",
+"method": "Reidemeister",
+"mirror": false
+},
+"10_166": {
+"ht": "K10n37",
+"method": "Regina",
+"mirror": false
+},
+"10_18": {
+"ht": "K10a63",
+"method": "Regina",
+"mirror": false
+},
+"10_19": {
+"ht": "K10a108",
+"method": "Reidemeister",
+"mirror": false
+},
+"10_2": {
+"ht": "K10a59",
+"method": "Regina",
+"mirror": false
+},
+"10_20": {
+"ht": "K10a74",
+"method": "Regina",
+"mirror": false
+},
+"10_21": {
+"ht": "K10a60",
+"method": "Regina",
+"mirror": false
+},
+"10_22": {
+"ht": "K10a112",
+"method": "Regina",
+"mirror": false
+},
+"10_23": {
+"ht": "K10a57",
+"method": "Regina",
+"mirror": false
+},
+"10_24": {
+"ht": "K10a71",
+"method": "Regina",
+"mirror": false
+},
+"10_25": {
+"ht": "K10a61",
+"method": "Regina",
+"mirror": false
+},
+"10_26": {
+"ht": "K10a111",
+"method": "Regina",
+"mirror": false
+},
+"10_27": {
+"ht": "K10a58",
+"method": "Regina",
+"mirror": false
+},
+"10_28": {
+"ht": "K10a44",
+"method": "Regina",
+"mirror": false
+},
+"10_29": {
+"ht": "K10a53",
+"method": "Regina",
+"mirror": false
+},
+"10_3": {
+"ht": "K10a117",
+"method": "Regina",
+"mirror": false
+},
+"10_30": {
+"ht": "K10a34",
+"method": "Regina",
+"mirror": false
+},
+"10_31": {
+"ht": "K10a69",
+"method": "Regina",
+"mirror": false
+},
+"10_32": {
+"ht": "K10a55",
+"method": "Regina",
+"mirror": false
+},
+"10_33": {
+"ht": "K10a109",
+"method": "Regina",
+"mirror": false
+},
+"10_34": {
+"ht": "K10a19",
+"method": "Regina",
+"mirror": false
+},
+"10_35": {
+"ht": "K10a23",
+"method": "Regina",
+"mirror": false
+},
+"10_36": {
+"ht": "K10a5",
+"method": "Regina",
+"mirror": false
+},
+"10_37": {
+"ht": "K10a49",
+"method": "Regina",
+"mirror": false
+},
+"10_38": {
+"ht": "K10a29",
+"method": "Regina",
+"mirror": false
+},
+"10_39": {
+"ht": "K10a26",
+"method": "Regina",
+"mirror": false
+},
+"10_4": {
+"ht": "K10a113",
+"method": "Reidemeister",
+"mirror": false
+},
+"10_40": {
+"ht": "K10a30",
+"method": "Regina",
+"mirror": false
+},
+"10_41": {
+"ht": "K10a35",
+"method": "Regina",
+"mirror": false
+},
+"10_42": {
+"ht": "K10a31",
+"method": "Regina",
+"mirror": false
+},
+"10_43": {
+"ht": "K10a52",
+"method": "Reidemeister",
+"mirror": false
+},
+"10_44": {
+"ht": "K10a32",
+"method": "Regina",
+"mirror": false
+},
+"10_46": {
+"ht": "K10a81",
+"method": "Reidemeister",
+"mirror": false
+},
+"10_47": {
+"ht": "K10a15",
+"method": "Regina",
+"mirror": false
+},
+"10_48": {
+"ht": "K10a79",
+"method": "Reidemeister",
+"mirror": false
+},
+"10_49": {
+"ht": "K10a13",
+"method": "Regina",
+"mirror": false
+},
+"10_5": {
+"ht": "K10a56",
+"method": "Regina",
+"mirror": false
+},
+"10_50": {
+"ht": "K10a82",
+"method": "Regina",
+"mirror": false
+},
+"10_51": {
+"ht": "K10a16",
+"method": "Regina",
+"mirror": false
+},
+"10_52": {
+"ht": "K10a80",
+"method": "Reidemeister",
+"mirror": false
+},
+"10_53": {
+"ht": "K10a14",
+"method": "Regina",
+"mirror": false
+},
+"10_54": {
+"ht": "K10a48",
+"method": "Regina",
+"mirror": false
+},
+"10_55": {
+"ht": "K10a9",
+"method": "Regina",
+"mirror": false
+},
+"10_56": {
+"ht": "K10a28",
+"method": "Regina",
+"mirror": false
+},
+"10_57": {
+"ht": "K10a6",
+"method": "Regina",
+"mirror": false
+},
+"10_58": {
+"ht": "K10a20",
+"method": "Regina",
+"mirror": false
+},
+"10_59": {
+"ht": "K10a2",
+"method": "Regina",
+"mirror": false
+},
+"10_6": {
+"ht": "K10a70",
+"method": "Regina",
+"mirror": false
+},
+"10_62": {
+"ht": "K10a41",
+"method": "Regina",
+"mirror": false
+},
+"10_63": {
+"ht": "K10a51",
+"method": "Regina",
+"mirror": false
+},
+"10_64": {
+"ht": "K10a122",
+"method": "Reidemeister",
+"mirror": false
+},
+"10_65": {
+"ht": "K10a42",
+"method": "Regina",
+"mirror": false
+},
+"10_66": {
+"ht": "K10a40",
+"method": "Regina",
+"mirror": false
+},
+"10_67": {
+"ht": "K10a37",
+"method": "Regina",
+"mirror": false
+},
+"10_69": {
+"ht": "K10a38",
+"method": "Regina",
+"mirror": false
+},
+"10_7": {
+"ht": "K10a65",
+"method": "Regina",
+"mirror": false
+},
+"10_70": {
+"ht": "K10a22",
+"method": "Regina",
+"mirror": false
+},
+"10_71": {
+"ht": "K10a10",
+"method": "Regina",
+"mirror": false
+},
+"10_72": {
+"ht": "K10a4",
+"method": "Regina",
+"mirror": false
+},
+"10_73": {
+"ht": "K10a3",
+"method": "Regina",
+"mirror": false
+},
+"10_76": {
+"ht": "K10a73",
+"method": "Regina",
+"mirror": false
+},
+"10_77": {
+"ht": "K10a18",
+"method": "Regina",
+"mirror": false
+},
+"10_78": {
+"ht": "K10a17",
+"method": "Regina",
+"mirror": false
+},
+"10_79": {
+"ht": "K10a78",
+"method": "Regina",
+"mirror": false
+},
+"10_8": {
+"ht": "K10a114",
+"method": "Regina",
+"mirror": false
+},
+"10_80": {
+"ht": "K10a8",
+"method": "Regina",
+"mirror": false
+},
+"10_81": {
+"ht": "K10a7",
+"method": "Regina",
+"mirror": false
+},
+"10_82": {
+"ht": "K10a83",
+"method": "Regina",
+"mirror": false
+},
+"10_83": {
+"ht": "K10a84",
+"method": "Regina",
+"mirror": false
+},
+"10_84": {
+"ht": "K10a50",
+"method": "Regina",
+"mirror": false
+},
+"10_85": {
+"ht": "K10a86",
+"method": "Reidemeister",
+"mirror": false
+},
+"10_86": {
+"ht": "K10a87",
+"method": "Regina",
+"mirror": false
+},
+"10_87": {
+"ht": "K10a39",
+"method": "Regina",
+"mirror": false
+},
+"10_88": {
+"ht": "K10a11",
+"method": "Regina",
+"mirror": false
+},
+"10_89": {
+"ht": "K10a21",
+"method": "Reidemeister",
+"mirror": false
+},
+"10_90": {
+"ht": "K10a92",
+"method": "Regina",
+"mirror": false
+},
+"10_91": {
+"ht": "K10a106",
+"method": "Regina",
+"mirror": false
+},
+"10_93": {
+"ht": "K10a101",
+"method": "Regina",
+"mirror": false
+},
+"10_94": {
+"ht": "K10a91",
+"method": "Reidemeister",
+"mirror": false
+},
+"10_95": {
+"ht": "K10a47",
+"method": "Regina",
+"mirror": false
+},
+"10_96": {
+"ht": "K10a24",
+"method": "Regina",
+"mirror": false
+},
+"10_97": {
+"ht": "K10a12",
+"method": "Reidemeister",
+"mirror": false
+},
+"10_98": {
+"ht": "K10a96",
+"method": "Regina",
+"mirror": false
+},
+"10_99": {
+"ht": "K10a103",
+"method": "Reidemeister",
+"mirror": false
+},
+"4_1": {
+"ht": "K4a1",
+"method": "Reidemeister",
+"mirror": false
+},
+"5_2": {
+"ht": "K5a1",
+"method": "Reidemeister",
+"mirror": false
+},
+"6_1": {
+"ht": "K6a3",
+"method": "Reidemeister",
+"mirror": false
+},
+"6_2": {
+"ht": "K6a2",
+"method": "Reidemeister",
+"mirror": false
+},
+"6_3": {
+"ht": "K6a1",
+"method": "Regina",
+"mirror": false
+},
+"7_2": {
+"ht": "K7a4",
+"method": "Regina",
+"mirror": false
+},
+"7_3": {
+"ht": "K7a5",
+"method": "Regina",
+"mirror": false
+},
+"7_4": {
+"ht": "K7a6",
+"method": "Reidemeister",
+"mirror": false
+},
+"7_5": {
+"ht": "K7a3",
+"method": "Regina",
+"mirror": false
+},
+"7_6": {
+"ht": "K7a2",
+"method": "Regina",
+"mirror": false
+},
+"7_7": {
+"ht": "K7a1",
+"method": "Reidemeister",
+"mirror": false
+},
+"8_1": {
+"ht": "K8a11",
+"method": "Reidemeister",
+"mirror": false
+},
+"8_10": {
+"ht": "K8a3",
+"method": "Regina",
+"mirror": false
+},
+"8_11": {
+"ht": "K8a9",
+"method": "Regina",
+"mirror": false
+},
+"8_12": {
+"ht": "K8a5",
+"method": "Regina",
+"mirror": false
+},
+"8_13": {
+"ht": "K8a7",
+"method": "Regina",
+"mirror": false
+},
+"8_14": {
+"ht": "K8a1",
+"method": "Reidemeister",
+"mirror": false
+},
+"8_15": {
+"ht": "K8a2",
+"method": "Regina",
+"mirror": false
+},
+"8_16": {
+"ht": "K8a15",
+"method": "Regina",
+"mirror": false
+},
+"8_17": {
+"ht": "K8a14",
+"method": "Regina",
+"mirror": false
+},
+"8_18": {
+"ht": "K8a12",
+"method": "Reidemeister",
+"mirror": false
+},
+"8_2": {
+"ht": "K8a8",
+"method": "Regina",
+"mirror": false
+},
+"8_20": {
+"ht": "K8n1",
+"method": "Reidemeister",
+"mirror": false
+},
+"8_21": {
+"ht": "K8n2",
+"method": "Regina",
+"mirror": false
+},
+"8_3": {
+"ht": "K8a18",
+"method": "Reidemeister",
+"mirror": false
+},
+"8_4": {
+"ht": "K8a17",
+"method": "Regina",
+"mirror": false
+},
+"8_5": {
+"ht": "K8a13",
+"method": "Reidemeister",
+"mirror": false
+},
+"8_6": {
+"ht": "K8a10",
+"method": "Regina",
+"mirror": false
+},
+"8_7": {
+"ht": "K8a6",
+"method": "Regina",
+"mirror": false
+},
+"8_8": {
+"ht": "K8a4",
+"method": "Regina",
+"mirror": false
+},
+"8_9": {
+"ht": "K8a16",
+"method": "Regina",
+"mirror": false
+},
+"9_10": {
+"ht": "K9a39",
+"method": "Regina",
+"mirror": false
+},
+"9_11": {
+"ht": "K9a20",
+"method": "Regina",
+"mirror": false
+},
+"9_12": {
+"ht": "K9a22",
+"method": "Regina",
+"mirror": false
+},
+"9_13": {
+"ht": "K9a34",
+"method": "Regina",
+"mirror": false
+},
+"9_14": {
+"ht": "K9a17",
+"method": "Regina",
+"mirror": false
+},
+"9_15": {
+"ht": "K9a10",
+"method": "Regina",
+"mirror": false
+},
+"9_16": {
+"ht": "K9a25",
+"method": "Regina",
+"mirror": false
+},
+"9_17": {
+"ht": "K9a14",
+"method": "Regina",
+"mirror": false
+},
+"9_18": {
+"ht": "K9a24",
+"method": "Regina",
+"mirror": false
+},
+"9_19": {
+"ht": "K9a3",
+"method": "Regina",
+"mirror": false
+},
+"9_2": {
+"ht": "K9a27",
+"method": "Regina",
+"mirror": false
+},
+"9_20": {
+"ht": "K9a19",
+"method": "Regina",
+"mirror": false
+},
+"9_21": {
+"ht": "K9a21",
+"method": "Regina",
+"mirror": false
+},
+"9_22": {
+"ht": "K9a2",
+"method": "Reidemeister",
+"mirror": false
+},
+"9_23": {
+"ht": "K9a16",
+"method": "Regina",
+"mirror": false
+},
+"9_24": {
+"ht": "K9a7",
+"method": "Regina",
+"mirror": false
+},
+"9_25": {
+"ht": "K9a4",
+"method": "Regina",
+"mirror": false
+},
+"9_26": {
+"ht": "K9a15",
+"method": "Reidemeister",
+"mirror": false
+},
+"9_27": {
+"ht": "K9a12",
+"method": "Regina",
+"mirror": false
+},
+"9_28": {
+"ht": "K9a5",
+"method": "Regina",
+"mirror": false
+},
+"9_29": {
+"ht": "K9a31",
+"method": "Reidemeister",
+"mirror": false
+},
+"9_3": {
+"ht": "K9a38",
+"method": "Reidemeister",
+"mirror": false
+},
+"9_30": {
+"ht": "K9a1",
+"method": "Regina",
+"mirror": false
+},
+"9_31": {
+"ht": "K9a13",
+"method": "Regina",
+"mirror": false
+},
+"9_32": {
+"ht": "K9a6",
+"method": "Regina",
+"mirror": false
+},
+"9_33": {
+"ht": "K9a11",
+"method": "Regina",
+"mirror": false
+},
+"9_34": {
+"ht": "K9a28",
+"method": "Reidemeister",
+"mirror": false
+},
+"9_35": {
+"ht": "K9a40",
+"method": "Reidemeister",
+"mirror": false
+},
+"9_36": {
+"ht": "K9a9",
+"method": "Regina",
+"mirror": false
+},
+"9_37": {
+"ht": "K9a18",
+"method": "Regina",
+"mirror": false
+},
+"9_38": {
+"ht": "K9a30",
+"method": "Regina",
+"mirror": false
+},
+"9_39": {
+"ht": "K9a32",
+"method": "Regina",
+"mirror": false
+},
+"9_4": {
+"ht": "K9a35",
+"method": "Reidemeister",
+"mirror": false
+},
+"9_40": {
+"ht": "K9a37",
+"method": "Regina",
+"mirror": false
+},
+"9_41": {
+"ht": "K9a29",
+"method": "Reidemeister",
+"mirror": false
+},
+"9_42": {
+"ht": "K9n4",
+"method": "Regina",
+"mirror": false
+},
+"9_43": {
+"ht": "K9n3",
+"method": "Regina",
+"mirror": false
+},
+"9_44": {
+"ht": "K9n1",
+"method": "Regina",
+"mirror": false
+},
+"9_45": {
+"ht": "K9n2",
+"method": "Regina",
+"mirror": false
+},
+"9_46": {
+"ht": "K9n5",
+"method": "Regina",
+"mirror": false
+},
+"9_47": {
+"ht": "K9n7",
+"method": "Reidemeister",
+"mirror": false
+},
+"9_48": {
+"ht": "K9n6",
+"method": "Regina",
+"mirror": false
+},
+"9_49": {
+"ht": "K9n8",
+"method": "Regina",
+"mirror": false
+},
+"9_5": {
+"ht": "K9a36",
+"method": "Reidemeister",
+"mirror": false
+},
+"9_6": {
+"ht": "K9a23",
+"method": "Regina",
+"mirror": false
+},
+"9_7": {
+"ht": "K9a26",
+"method": "Regina",
+"mirror": false
+},
+"9_8": {
+"ht": "K9a8",
+"method": "Regina",
+"mirror": false
+},
+"9_9": {
+"ht": "K9a33",
+"method": "Regina",
+"mirror": false
+}
+}
