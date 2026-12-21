@@ -232,7 +232,7 @@ Since every odd integer is congruent to $1$ or $-1$ modulo $4$, the claim follow
 The sequence of 27 moves was found by a computer search (\cref{sec:search}).
 The proof of \cref{thm:main} is the sequence itself (\cref{sec:sequence}) together with its verification (\cref{sec:verification}): for each step, the diagram produced by the 4-move is changed into the next diagram of the sequence by Reidemeister moves, and a short program replays these moves.
 This verification is combinatorial and does not use numerical computation.
-As a second check, we compare the hyperbolic structures of the knot exteriors with SnapPy \cite{SnapPy}.
+As a second check, we compare the hyperbolic structures of the knot exteriors with SnapPy \cite{SnapPy} (\cref{rem:geometric}).
 The certificate, the programs, and an animation of the whole sequence are publicly available (\cref{sec:files}).
 
 We do not have a conceptual explanation of the sequence.
@@ -313,7 +313,7 @@ The two kinds of moves are called the $t_4$-move and the $\bar t_4$-move in \cit
 In terms of the darts, the distinction is as follows.
 If we orient the knot, then for each dart $d$, the knot either leaves the crossing along the edge that starts at $d$, or it enters the crossing along this edge.
 The two arcs of a 4-move are antiparallel if and only if $d_1$ and $d_2$ are of the same kind.
-This distinction is not a part of the move, but it is useful for a consistency check (\cref{subsec:deltai}) and for the search (\cref{sec:search}).
+This distinction is not a part of the move, but it is useful for a test of the moves (\cref{rem:deltai}) and for the search (\cref{sec:search}).
 
 \section{The sequence of moves}\label{sec:sequence}
 
@@ -367,7 +367,7 @@ $i$ & $n_i$ & $\varepsilon_i$ & type & $\Delta(i)$ & vol & knot \\
 
 The remaining columns of \cref{tab:moves} are not needed for the proof.
 The column ``type'' gives the type of the move in the sense of \cref{subsec:types}.
-The column ``$\Delta(i)$'' gives the value at $t=i=\sqrt{-1}$ of the Alexander polynomial of $D_i$, normalized so that $\Delta(t^{-1})=\Delta(t)$ and $\Delta(1)=1$; this value is an odd integer (\cref{subsec:deltai}).
+The column ``$\Delta(i)$'' gives the value at $t=i=\sqrt{-1}$ of the Alexander polynomial of $D_i$, normalized so that $\Delta(t^{-1})=\Delta(t)$ and $\Delta(1)=1$; this value is an odd integer (\cref{rem:deltai}).
 The column ``vol'' gives the hyperbolic volume of the exterior computed by SnapPy.
 For each $i\in\{2,\dots,26\}$, SnapPy finds a triangulation of the exterior of $D_i$ with a numerical solution of the gluing equations in which all tetrahedra are positively oriented; in this sense we call these 25 knots hyperbolic.
 The last column gives the name of the knot in the tables when SnapPy identifies it (its tables contain the knots with at most 14 crossings); the entry ``hyperbolic'' means that SnapPy found no such identification.
@@ -437,55 +437,43 @@ Among the 27 recorded runs, 5 use only Reidemeister~I and~II moves (among them t
 The verification relies on the function \texttt{insert\_twist} (about 30 lines, which the reader can inspect), on the Reidemeister moves of \texttt{spherogram}, and on the isomorphism test for diagrams.
 The package also contains the whole sequence written out as 135 elementary steps: the 27 four-moves and 108 moves between them (43 Reidemeister~II moves, 34 Reidemeister~III moves, one Reidemeister~I move, and 30 moves of an arc), together with pictures and an animation of all steps.
 
-\subsection{A second check by hyperbolic geometry}\label{subsec:geometric}
-The following check does not use the simplification routine for the comparison of knots.
-It is performed by the program \texttt{check\_cert.py}.
-\begin{enumerate}
-\item For each $i\in\{1,\dots,25\}$, SnapPy finds an isometry between the hyperbolic exteriors of $D_i'$ and $D_{i+1}$ whose action on the cusp has determinant $+1$.
-By the theorem of Gordon and Luecke \cite{GordonLuecke}, if the exteriors of two knots in $S^3$ are homeomorphic by an orientation-preserving homeomorphism, then the two knots are equivalent up to reversal of the orientation of the knot, which does not matter for 4-moves.
-\item For $i=26$, the knot $D_{27}$ is $T(2,5)$, which is not hyperbolic.
-Here the program compares the knot Floer homologies of $D_{26}'$ and $D_{27}$, computed by the program of Szab\'o that is included in SnapPy.
-Knot Floer homology detects $T(2,5)$ by the work of Farber, Reinoso, and Wang \cite{FRW}, which builds on work of Baldwin, Hu, and Sivek.
-Hence, if both knot Floer homologies are equal to that of $T(2,5)$, then both knots are $T(2,5)$.
-\item After the 27th move, the fundamental group of the exterior of $D_{27}'$ simplifies to a presentation with one generator and no relator.
-By Dehn's lemma \cite{Papa}, a knot whose group is $\Z$ is trivial.
-\end{enumerate}
-These checks also pass.
+\subsection{Remarks on the verification}\label{subsec:remarks-verification}
+
+\begin{remark}[Checking by eye]\label{rem:video}
+The animation (\cref{sec:files}) shows the 135 elementary steps one after another.
+Each 4-move is performed inside a marked disk, and each step between two 4-moves moves one arc of the diagram.
+Hence a reader can follow the proof of \cref{thm:main} step by step without a program.
+\end{remark}
+
+\begin{remark}[A second check by hyperbolic geometry]\label{rem:geometric}
+The comparisons (1), (3), and (4) of \cref{subsec:reidemeister} depend on the correctness of the Reidemeister moves of \texttt{spherogram}.
+To guard against an error in them, the program \texttt{check\_cert.py} makes the same comparisons without the simplification routine.
+For each $i\in\{1,\dots,25\}$, SnapPy finds an isometry between the hyperbolic exteriors of $D_i'$ and $D_{i+1}$ whose action on the cusp has determinant $+1$; by the theorem of Gordon and Luecke \cite{GordonLuecke}, the two knots are then equivalent up to reversal of the orientation of the knot.
+For $i=26$, where $D_{27}$ is the knot $T(2,5)$, the program compares knot Floer homologies, which detect $T(2,5)$ \cite{FRW}.
+After the 27th move, the fundamental group of the exterior of $D_{27}'$ simplifies to a presentation with one generator and no relator, so $D_{27}'$ is a diagram of the trivial knot by Dehn's lemma \cite{Papa}.
+All these checks pass.
 The isometry test of SnapPy is numerical, so we regard this as a confirmation and not as a part of the proof.
+\end{remark}
 
-\subsection{A consistency check through \texorpdfstring{$\Delta(i)$}{Delta(i)}}\label{subsec:deltai}
-The following observation gives an independent check of the types of the moves in \cref{tab:moves}, and it also explains a feature of the search (\cref{sec:search}).
-Let $\nabla_K(z)$ be the Conway polynomial of a knot $K$, so that $\Delta_K(t)=\nabla_K(t^{1/2}-t^{-1/2})$; at $t=i$ we have $z^2=-2$.
+\begin{remark}[A test of the 4-moves by the Alexander polynomial]\label{rem:deltai}
+The 4-moves themselves are performed by the function \texttt{insert\_twist}, in the verification of \cref{subsec:reidemeister} and also in the second check of \cref{rem:geometric}.
+Besides reading this function and watching the animation, one can test it as follows.
+Let $K$ and $K'$ be oriented knots that differ by one 4-move, and let $K''$ be the knot with two half twists in the place of the four half twists.
+Let $\nabla$ denote the Conway polynomial.
+If the move is parallel, then $\nabla_{K}+\nabla_{K'}=(2+z^2)\nabla_{K''}$ \cite[Corollary~3.3]{KT}.
+If the move is antiparallel, then $\nabla_{K}+\nabla_{K'}=2\nabla_{K''}$; this is the first identity of \cite[Proposition~3.4]{KT} at $t=1$.
+For each $i\in\{1,\dots,27\}$, we computed the three polynomials for the $i$-th move from knot Floer homology, with $K''$ also produced by \texttt{insert\_twist}.
+In each case exactly one of the two identities holds, and it is the one of the type listed in \cref{tab:moves}.
 
-\begin{lemma}\label{lem:deltai}
-Let $K_0$ be an oriented knot and let $K_4$ be a knot that is obtained from $K_0$ by a 4-move.
-\begin{enumerate}
-\item If the two arcs of the move are parallel, then $\Delta_{K_4}(i)=-\Delta_{K_0}(i)$.
-\item If the two arcs of the move are antiparallel, then $\Delta_{K_4}(i)\equiv\Delta_{K_0}(i)\pmod 4$.
-\end{enumerate}
-\end{lemma}
+At $t=i$ we have $z^2=-2$, and the value $\Delta_K(i)=\nabla_K(z)|_{z^2=-2}$ is an odd integer, since $\nabla_K(z)\equiv1$ modulo $z^2$.
+Hence the two identities give the following rules: a parallel move changes the sign of $\Delta(i)$ (see also \cite[Theorem~2.1]{Przytycki88}), and an antiparallel move changes $\Delta(i)$ by a multiple of $4$.
+The column ``$\Delta(i)$'' of \cref{tab:moves} shows this.
 
-\begin{proof}
-For each integer $m\ge0$, let $T_m$ denote the knot or link that is obtained from $K_0$ by inserting $m$ half twists of the sign of the move between the two arcs, so that $T_0=K_0$ and $T_4=K_4$.
-There is a sign $\eta\in\{+1,-1\}$, the same for all $m$, such that the following holds.
-In the parallel case, the skein relation at a crossing of the twist region gives $\nabla(T_{m+2})-\nabla(T_m)=\eta z\,\nabla(T_{m+1})$.
-Applying this relation three times, we obtain $\nabla(T_4)=(1+z^2)\nabla(T_0)+\eta z(2+z^2)\nabla(T_1)$, and at $z^2=-2$ the right-hand side is $-\nabla(T_0)$.
-In the antiparallel case, the smoothing at a crossing of the twist region is a link $L_\infty$ with two components that does not depend on $m$, and for every even integer $m\ge0$ the skein relation gives $\nabla(T_{m+2})-\nabla(T_m)=\eta z\,\nabla(L_\infty)$.
-Since $L_\infty$ has two components, we have $\nabla(L_\infty)=z\,p(z^2)$ for a polynomial $p$ with integer coefficients.
-Hence $\nabla(T_4)-\nabla(T_0)=2\eta z^2p(z^2)$, which is $-4\eta\,p(-2)\in 4\Z$ at $z^2=-2$.
-\end{proof}
-
-Part (1) is \cite[Corollary~3.3]{KT}.
-Let $a_2(K)$ be the coefficient of $z^2$ in $\nabla_K(z)$.
-Since $\Delta_K(i)\equiv 1-2a_2(K) \pmod 4$ and $\Arf(K)\equiv a_2(K)\pmod 2$, \cref{lem:deltai} contains the fact that a parallel 4-move changes the Arf invariant and an antiparallel 4-move preserves it \cite[Lemma~2.2]{KT}.
-
-The values of $\Delta(i)$ in \cref{tab:moves} were computed as the Euler characteristic of knot Floer homology.
-Reading down the table, every parallel move changes the sign of $\Delta(i)$ and keeps its absolute value, and every antiparallel move changes $\Delta(i)$ by a multiple of $4$, in agreement with \cref{lem:deltai}.
-For example, the moves $1$ to $4$ take $\Delta(i)$ through $5,1,13,25,37$, and move $11$ takes $-65$ to $-1$.
-
+The two rules also explain a feature of the search (\cref{sec:search}).
 Since $\Delta_{\cab{2}{q}(K)}(t)=\Delta_K(t^2)\Delta_{T(2,q)}(t)$ and $|\Delta_{T(2,q)}(i)|=1$ for every odd integer $q$, every 2-cable of $4_1$ has $|\Delta(i)|=|\Delta_{4_1}(-1)|=5$.
-By \cref{lem:deltai}, a sequence of 4-moves that changes such a cable into the trivial knot must contain antiparallel moves.
+Hence a sequence of 4-moves that changes such a cable into the trivial knot must contain antiparallel moves.
 The sequence of \cref{tab:moves} consists of 15 antiparallel moves and 12 parallel moves.
+\end{remark}
 
 \section{How the sequence was found}\label{sec:search}
 
@@ -502,7 +490,7 @@ A search that keeps the best diagrams never left 17 crossings for $\cab{2}{-1}(4
 We instead put two diagrams in the same \emph{class} if they have the same values of $|\Delta(\zeta)|$ for nine roots of unity $\zeta$ (of orders $3,4,5,6,7,8$), and we keep for each class only the diagram with the fewest crossings.
 With this change, the search found the sequence in about 36 minutes on two processor cores, after it had visited about 67{,}000 classes.
 \item \emph{Antiparallel moves on the cable.}
-By \cref{lem:deltai}, a sequence that changes a 2-cable of $4_1$ into the trivial knot must change $|\Delta(i)|$, so it must contain antiparallel moves.
+By \cref{rem:deltai}, a sequence that changes a 2-cable of $4_1$ into the trivial knot must change $|\Delta(i)|$, so it must contain antiparallel moves.
 Such moves do not stay inside the braid-closure picture of the cable, and the sequence found indeed passes through 17- and 18-crossing hyperbolic knots that have no apparent relation to the cable structure (\cref{tab:moves}).
 \end{enumerate}
 In the search, the diagrams stayed for a long time in a narrow range of numbers of crossings, here 17 and 18; we call such a range a \emph{plateau}.
@@ -688,7 +676,7 @@ It runs by the following two commands.
 \texttt{pip install snappy regina networkx}\\
 \texttt{python3 check.py results/fig8\_2cable.json}
 \end{center}
-\item \texttt{check\_cert.py}: the second check of \cref{subsec:geometric}.
+\item \texttt{check\_cert.py}: the second check of \cref{rem:geometric}; \texttt{kt\_identity.py}: the test of \cref{rem:deltai}.
 \item \texttt{kbeam.py}: the search program of \cref{sec:search}.
 \item The programs that produced the figures, the 135 elementary steps, and the animation.
 \end{itemize}

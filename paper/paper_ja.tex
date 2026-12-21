@@ -220,7 +220,7 @@ $(2,q)$-ケーブルの 2 本の紐の間に 4-move を施すと，$(2,q+4)$-ケ
 27 手の列は計算機による探索で見つけた（\cref{sec:search}）．
 \cref{thm:main} の証明は，列そのもの（\cref{sec:sequence}）とその検証（\cref{sec:verification}）からなる．すなわち，各ステップについて，4-move で得られた図式は Reidemeister 移動によって列の次の図式に移り，短いプログラムがその移動を再現する．
 この検証は組合せ的であり，数値計算を使わない．
-第二の確認として，結び目の外部空間の双曲構造を SnapPy \cite{SnapPy} で比較する．
+第二の確認として，結び目の外部空間の双曲構造を SnapPy \cite{SnapPy} で比較する（\cref{rem:geometric}）．
 証明書，プログラム，および列全体のアニメーションは公開されている（\cref{sec:files}）．
 
 この列の概念的な説明は得られていない．
@@ -302,7 +302,7 @@ $d_1$ と $d_2$ から出る 2 本の辺は，その面の境界上の弧であ�
 ダートの言葉では，この区別は次のようになる．
 結び目に向きを付けると，各ダート $d$ について，結び目は $d$ から出る辺に沿って交点から出ていくか，この辺に沿って交点に入ってくるかのどちらかである．
 4-move の 2 本の弧が反平行であるのは，$d_1$ と $d_2$ が同じ種類のときであり，そのときに限る．
-この区別は 4-move の定義には含まれないが，整合性の確認（\cref{subsec:deltai}）と探索（\cref{sec:search}）に役立つ．
+この区別は 4-move の定義には含まれないが，4-move の検査（\cref{rem:deltai}）と探索（\cref{sec:search}）に役立つ．
 
 \section{4-move の列}\label{sec:sequence}
 
@@ -356,7 +356,7 @@ $i$ & $n_i$ & $\varepsilon_i$ & 型 & $\Delta(i)$ & 体積 & 結び目 \\
 
 \cref{tab:moves} の残りの列は証明には必要ない．
 「型」の列は，\cref{subsec:types} の意味での手の型である．
-「$\Delta(i)$」の列は，$D_i$ の Alexander 多項式の $t=i=\sqrt{-1}$ での値である．ここで Alexander 多項式は $\Delta(t^{-1})=\Delta(t)$，$\Delta(1)=1$ となるように正規化する．この値は奇数である（\cref{subsec:deltai}）．
+「$\Delta(i)$」の列は，$D_i$ の Alexander 多項式の $t=i=\sqrt{-1}$ での値である．ここで Alexander 多項式は $\Delta(t^{-1})=\Delta(t)$，$\Delta(1)=1$ となるように正規化する．この値は奇数である（\cref{rem:deltai}）．
 「体積」の列は，SnapPy で計算した外部空間の双曲体積である．
 各 $i\in\{2,\dots,26\}$ について，SnapPy は $D_i$ の外部空間の三角形分割と，すべての四面体が正の向きをもつような貼り合わせ方程式の数値解を見つける．この意味で，これら 25 個の結び目を双曲的とよぶ．
 最後の列は，SnapPy が同定した場合の表での結び目の名前である（SnapPy の表は 14 交点以下の結び目を含む）．「双曲」は，SnapPy がそのような同定を見つけなかったことを表す．
@@ -426,55 +426,43 @@ Askitas \cite{Askitas26} は結び目の 4-move 高さを次のように定義�
 この検証が依拠しているのは，関数 \texttt{insert\_twist}（約 30 行で，読者が自分で読める），\texttt{spherogram} の Reidemeister 移動，および図式の同型判定である．
 パッケージには，列全体を 135 個の基本ステップに書き下したものも含まれている．内訳は，27 回の 4-move とその間の 108 回の操作（Reidemeister II 移動 43 回，Reidemeister III 移動 34 回，Reidemeister I 移動 1 回，弧を置き直す操作 30 回）である．全ステップの図とアニメーションも含まれている．
 
-\subsection{双曲幾何による第二の確認}\label{subsec:geometric}
-次の確認は，結び目の比較に簡約ルーチンを使わない．
-これはプログラム \texttt{check\_cert.py} が行う．
-\begin{enumerate}
-\item 各 $i\in\{1,\dots,25\}$ について，SnapPy は $D_i'$ と $D_{i+1}$ の双曲的な外部空間の間の等長写像で，カスプへの作用の行列式が $+1$ であるものを見つける．
-Gordon と Luecke の定理 \cite{GordonLuecke} により，$S^3$ の 2 つの結び目の外部空間が向きを保つ同相写像で同相ならば，2 つの結び目は結び目の向きの反転を除いて同値である．結び目の向きの反転は 4-move には影響しない．
-\item $i=26$ のとき，結び目 $D_{27}$ は $T(2,5)$ であり，双曲的でない．
-ここではプログラムは $D_{26}'$ と $D_{27}$ の結び目 Floer ホモロジーを比較する．計算には SnapPy に含まれている Szab\'o のプログラムを用いる．
-Farber，Reinoso，Wang の仕事 \cite{FRW} により，結び目 Floer ホモロジーは $T(2,5)$ を検出する．これは Baldwin，Hu，Sivek の仕事の上に成り立っている．
-したがって，両方の結び目 Floer ホモロジーが $T(2,5)$ のものに等しければ，両方の結び目は $T(2,5)$ である．
-\item 第 27 手の後，$D_{27}'$ の外部空間の基本群は，生成元が 1 個で関係子のない表示に簡約される．
-Dehn の補題 \cite{Papa} により，結び目群が $\Z$ である結び目は自明である．
-\end{enumerate}
-これらの確認も通る．
+\subsection{検証についての注意}\label{subsec:remarks-verification}
+
+\begin{remark}[目で確かめること]\label{rem:video}
+アニメーション（\cref{sec:files}）は，135 個の基本ステップを順に見せる．
+各 4-move は印を付けた円板の中で行われ，4-move の間の各ステップは図式の弧を 1 本動かす．
+したがって読者は，プログラムを使わずに \cref{thm:main} の証明を 1 ステップずつ追うことができる．
+\end{remark}
+
+\begin{remark}[双曲幾何による第二の確認]\label{rem:geometric}
+\cref{subsec:reidemeister} の比較 (1)，(3)，(4) は，\texttt{spherogram} の Reidemeister 移動が正しいことに依拠している．
+その誤りに備えて，プログラム \texttt{check\_cert.py} は，同じ比較を簡約ルーチンを使わずに行う．
+各 $i\in\{1,\dots,25\}$ について，SnapPy は $D_i'$ と $D_{i+1}$ の双曲的な外部空間の間の等長写像で，カスプへの作用の行列式が $+1$ であるものを見つける．このとき Gordon と Luecke の定理 \cite{GordonLuecke} により，2 つの結び目は結び目の向きの反転を除いて同値である．
+$i=26$ のとき，$D_{27}$ は結び目 $T(2,5)$ である．ここではプログラムは結び目 Floer ホモロジーを比較する．結び目 Floer ホモロジーは $T(2,5)$ を検出する \cite{FRW}．
+第 27 手の後，$D_{27}'$ の外部空間の基本群は，生成元が 1 個で関係子のない表示に簡約される．したがって Dehn の補題 \cite{Papa} により，$D_{27}'$ は自明な結び目の図式である．
+これらの確認はすべて通る．
 SnapPy の等長判定は数値的であるから，これは確認であって証明の一部ではないと考える．
+\end{remark}
 
-\subsection{\texorpdfstring{$\Delta(i)$}{Delta(i)} による整合性の確認}\label{subsec:deltai}
-次の観察は，\cref{tab:moves} の手の型の独立な確認を与え，探索の特徴の一つ（\cref{sec:search}）も説明する．
-結び目 $K$ の Conway 多項式を $\nabla_K(z)$ とする．すなわち $\Delta_K(t)=\nabla_K(t^{1/2}-t^{-1/2})$ である．$t=i$ では $z^2=-2$ となる．
+\begin{remark}[Alexander 多項式による 4-move の検査]\label{rem:deltai}
+4-move そのものは，\cref{subsec:reidemeister} の検証でも \cref{rem:geometric} の第二の確認でも，関数 \texttt{insert\_twist} が行う．
+この関数を読むこと，アニメーションを見ることのほかに，次のようにして検査できる．
+$K$ と $K'$ を 1 回の 4-move で移り合う向き付けられた結び目とし，$K''$ を，4 個の半ひねりの場所に 2 個の半ひねりを入れた結び目とする．
+$\nabla$ で Conway 多項式を表す．
+4-move が平行ならば $\nabla_{K}+\nabla_{K'}=(2+z^2)\nabla_{K''}$ である \cite[Corollary~3.3]{KT}．
+4-move が反平行ならば $\nabla_{K}+\nabla_{K'}=2\nabla_{K''}$ である．これは \cite[Proposition~3.4]{KT} の 1 つ目の等式で $t=1$ とおいたものである．
+各 $i\in\{1,\dots,27\}$ について，第 $i$ 手に対する 3 つの多項式を結び目 Floer ホモロジーから計算した．$K''$ も \texttt{insert\_twist} で作った．
+どの場合も 2 つの等式のうちちょうど一方が成り立ち，それは \cref{tab:moves} に挙げた型のほうである．
 
-\begin{lemma}\label{lem:deltai}
-$K_0$ を向き付けられた結び目とし，$K_4$ を $K_0$ から 1 回の 4-move で得られる結び目とする．
-\begin{enumerate}
-\item 4-move の 2 本の弧が平行ならば，$\Delta_{K_4}(i)=-\Delta_{K_0}(i)$ である．
-\item 4-move の 2 本の弧が反平行ならば，$\Delta_{K_4}(i)\equiv\Delta_{K_0}(i)\pmod 4$ である．
-\end{enumerate}
-\end{lemma}
+$t=i$ では $z^2=-2$ である．また $z^2$ を法として $\nabla_K(z)\equiv1$ であるから，値 $\Delta_K(i)=\nabla_K(z)|_{z^2=-2}$ は奇数である．
+したがって，2 つの等式から次の規則が得られる．平行な手は $\Delta(i)$ の符号を変え（\cite[Theorem~2.1]{Przytycki88} も参照），反平行な手は $\Delta(i)$ を $4$ の倍数だけ変える．
+\cref{tab:moves} の「$\Delta(i)$」の列はこのことを示している．
 
-\begin{proof}
-各整数 $m\ge0$ に対して，$K_0$ の 2 本の弧の間に，4-move と同じ符号の半ひねりを $m$ 個入れて得られる結び目または絡み目を $T_m$ で表す．したがって $T_0=K_0$，$T_4=K_4$ である．
-すべての $m$ に共通の符号 $\eta\in\{+1,-1\}$ があって，次が成り立つ．
-平行な場合，ひねり領域の交点でのスケイン関係式から $\nabla(T_{m+2})-\nabla(T_m)=\eta z\,\nabla(T_{m+1})$ が得られる．
-この関係式を 3 回使うと $\nabla(T_4)=(1+z^2)\nabla(T_0)+\eta z(2+z^2)\nabla(T_1)$ となり，$z^2=-2$ では右辺は $-\nabla(T_0)$ である．
-反平行な場合，ひねり領域の交点での平滑化は $m$ によらない 2 成分絡み目 $L_\infty$ であり，任意の偶数 $m\ge0$ に対して，スケイン関係式から $\nabla(T_{m+2})-\nabla(T_m)=\eta z\,\nabla(L_\infty)$ が得られる．
-$L_\infty$ は 2 成分であるから，整数係数の多項式 $p$ によって $\nabla(L_\infty)=z\,p(z^2)$ と書ける．
-したがって $\nabla(T_4)-\nabla(T_0)=2\eta z^2p(z^2)$ であり，これは $z^2=-2$ で $-4\eta\,p(-2)\in 4\Z$ となる．
-\end{proof}
-
-(1) は \cite[Corollary~3.3]{KT} である．
-$\nabla_K(z)$ の $z^2$ の係数を $a_2(K)$ とする．
-$\Delta_K(i)\equiv 1-2a_2(K) \pmod 4$ かつ $\Arf(K)\equiv a_2(K)\pmod 2$ であるから，\cref{lem:deltai} は，平行な 4-move が Arf 不変量を変え，反平行な 4-move が Arf 不変量を保つという事実 \cite[Lemma~2.2]{KT} を含んでいる．
-
-\cref{tab:moves} の $\Delta(i)$ の値は，結び目 Floer ホモロジーの Euler 標数として計算した．
-表を上から順に見ると，平行な手はどれも $\Delta(i)$ の符号を変えて絶対値を保ち，反平行な手はどれも $\Delta(i)$ を $4$ の倍数だけ変える．これは \cref{lem:deltai} と合っている．
-例えば，第 1 手から第 4 手で $\Delta(i)$ は $5,1,13,25,37$ と動き，第 11 手で $-65$ が $-1$ になる．
-
+この 2 つの規則は，探索の特徴の一つ（\cref{sec:search}）も説明する．
 任意の奇数 $q$ に対して $\Delta_{\cab{2}{q}(K)}(t)=\Delta_K(t^2)\Delta_{T(2,q)}(t)$ かつ $|\Delta_{T(2,q)}(i)|=1$ であるから，$4_1$ のどの 2-ケーブルも $|\Delta(i)|=|\Delta_{4_1}(-1)|=5$ をみたす．
-\cref{lem:deltai} により，このようなケーブルを自明な結び目に移す 4-move の列は，反平行な手を含まなければならない．
+したがって，このようなケーブルを自明な結び目に移す 4-move の列は，反平行な手を含まなければならない．
 \cref{tab:moves} の列は，反平行な手 15 回と平行な手 12 回からなる．
+\end{remark}
 
 \section{列の見つけ方}\label{sec:search}
 
@@ -491,7 +479,7 @@ $n$ 交点の図式に対して，共通の面の上にある 2 本の辺の組�
 そこで，1 の冪根 $\zeta$ 9 個（位数は $3,4,5,6,7,8$）での $|\Delta(\zeta)|$ の値が一致する 2 つの図式を同じ\emph{類}に入れ，各類について交点の最も少ない図式だけを残すことにした．
 この変更の後，探索は約 67{,}000 個の類を訪れ，2 コアで約 36 分かけて列を見つけた．
 \item \emph{ケーブルに対する反平行な手．}
-\cref{lem:deltai} により，$4_1$ の 2-ケーブルを自明な結び目に移す列は $|\Delta(i)|$ を変えなければならない．したがって，その列は反平行な手を含まなければならない．
+\cref{rem:deltai} により，$4_1$ の 2-ケーブルを自明な結び目に移す列は $|\Delta(i)|$ を変えなければならない．したがって，その列は反平行な手を含まなければならない．
 このような手は，ケーブルのブレイド閉包の形の中にはとどまらない．実際，見つかった列は，ケーブルの構造との関係が見て取れない 17 交点と 18 交点の双曲結び目を通る（\cref{tab:moves}）．
 \end{enumerate}
 探索の間，図式の交点の個数は長い間狭い範囲（ここでは 17 と 18）にとどまった．このような範囲を\emph{台地}とよぶ．
@@ -677,7 +665,7 @@ $\cab{2}{1}(4_1)$ の 4-move 結び目解消数はいくつか．\cref{rem:u4} �
 \texttt{pip install snappy regina networkx}\\
 \texttt{python3 check.py results/fig8\_2cable.json}
 \end{center}
-\item \texttt{check\_cert.py}：\cref{subsec:geometric} の第二の確認．
+\item \texttt{check\_cert.py}：\cref{rem:geometric} の第二の確認．\texttt{kt\_identity.py}：\cref{rem:deltai} の検査．
 \item \texttt{kbeam.py}：\cref{sec:search} の探索プログラム．
 \item 図，135 個の基本ステップ，およびアニメーションを作ったプログラム．
 \end{itemize}
