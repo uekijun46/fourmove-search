@@ -1,3 +1,45 @@
+# fourmove-search
+
+Certificates and programs for the paper
+
+> J. Ueki, *Unknotting the 2-cable of the figure-eight knot by 4-moves* (2026).
+
+A 4-move inserts four half twists between two arcs of a knot diagram. Nakanishi's 4-move conjecture (1979) says that
+every knot can be changed into the trivial knot by 4-moves. This repository contains
+
+- a sequence of 27 four-moves that changes the (2,-1)-cable of the figure-eight knot (17 crossings) into the trivial knot
+  (`results/fig8_2cable.json`), with a checker that replays every step by Reidemeister moves;
+- certificates for all 9988 prime knots with 13 crossings (`results/13/`), for 2-cables of T(2,3) and T(2,5)
+  (`results/*.json`, `results/cables/`), and for six torus knots (`results/torus/`);
+- the search programs, and the notes on the searches for the 2-cables of 5_2, which did not succeed
+  (`notes_5_2_retry.md`, `notes/5_2_cable_night_2026-12.md`);
+- the programs that produced the figures of the paper and the animation of the 27 moves.
+
+## Quick check
+
+```
+pip install snappy regina networkx
+python3 check.py results/fig8_2cable.json      # the main certificate, a few seconds
+python3 check.py results/*.json                # the certificates of the first rows of Table 2 of the paper
+python3 check.py --tries 3 results/cables/*.json results/torus/*.json
+python3 check.py --tries 3 results/13/*.json   # all 13-crossing knots, about an hour on two cores
+```
+
+`check.py` prints, for every step, the method that decided it. In all certificates of this repository every step is
+decided by Reidemeister moves (spherogram's simplification routine, or Regina's exhaustive rewriting).
+`check_cert.py` is the second, geometric check of the main certificate (SnapPy isometries, knot Floer homology).
+
+## Files of the paper
+
+- `paper/`: the LaTeX source `paper.tex`, a Japanese translation `paper_ja.tex` (LuaLaTeX), and the two figure files;
+  `paper_geoms.py`, `paper_fig.py`, `paper_atlas_tex.py` (with `move_types.json`) produce the diagrams of Figures 3 and 4
+  from the certificate.
+- `video_en/`: the two modules of the animation pipeline with English captions (see `video_en/README.md`).
+
+The rest of this file describes the programs in the order in which they were written.
+
+---
+
 # 4-move search engine (SnapPy/spherogram)
 
 ## Search over the 13-crossing knot table
