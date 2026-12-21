@@ -3,17 +3,19 @@
 usage: python3 frontier_search.py JOB [JOB ...] [--budget 3600] [--width 24] [--extra 12] [--noise 2.5]
                                   [--workers W] [--pass NAME] [--tries 200] [--out results/torus]
 
-JOB is P_Q:PASS:I:SEED, e.g. 4_13:t3:0:5000: start from entry I of <out>/progress/T_P_Q_PASS_frontier.pkl (written
-by torus_search.py --progress) and run table_search.search from that diagram (polish_start=False, witness=True,
+JOB is P_Q:SRC:I:SEED, e.g. 4_13:t3:0:5000: start from entry I of <out>/progress/T_P_Q_SRC_frontier.pkl (written
+by torus_search.py --progress, or by this script) and run table_search.search from that diagram (polish_start=False, witness=True,
 known=known13, kmax=13, kpol=20) with the given seed.
 
 The frontier entry carries the chain of 4-moves from the polished closed braid to the frontier diagram and the seed of
-every polishing simplification.  The seed of the first polishing is the first draw of random.Random(seed of the
-earlier run), which is read from the header of <out>/progress/T_P_Q_PASS.log.  The script replays the whole earlier
+every polishing simplification.  For a file written by torus_search.py the seed of the first polishing is the first
+draw of random.Random(seed of the earlier run), which is read from the header of <out>/progress/T_P_Q_SRC.log; a file
+written by this script is a dict {'s0': seed of the first polishing, 'entries': [...]}.  The script replays the whole earlier
 chain before it starts, and if the new search succeeds, it joins the two chains into one fourmove-cert/2 certificate
 from the closed braid, writes <out>/T_P_Q.json after check() passes, and appends a line to
 <out>/frontier_log.tsv (job, pass, status, end, moves, frontier crossings, depth, seen, seconds, fewest crossings
-reached).  Jobs already in frontier_log.tsv for this pass are skipped, so a run is resumed by repeating the command.
+reached, settings).  An unsolved job writes its own 5 smallest diagrams, with the chains joined to the closed braid, to
+<out>/progress/T_P_Q_PASS-SEED_frontier.pkl, so that the next job can be P_Q:PASS-SEED:I:SEED2.  Jobs already in frontier_log.tsv for this pass are skipped, so a run is resumed by repeating the command.
 Per-depth progress goes to <out>/progress/<job>_<pass>.log.
 """
 import argparse, os, pickle, random, re, time, warnings
@@ -36,6 +38,8 @@ def load_job(out, job):
     p, q = map(int, pq.split('_'))
     base = os.path.join(out, 'progress', f'T_{p}_{q}_{opass}')
     fr = pickle.load(open(base + '_frontier.pkl', 'rb'))
+    if isinstance(fr, dict):
+        return p, q, fr['entries'][int(i)], ('s0', fr['s0']), int(seed)
     head = open(base + '.log').readline()
     oseed = int(re.search(r'seed (\d+)', head).group(1))
     return p, q, fr[int(i)], oseed, int(seed)
@@ -45,7 +49,7 @@ def replay(p, q, entry, oseed):
     """Check the stored chain from the closed braid to the frontier diagram; return the start witness."""
     k, F, chain, seeds = entry
     D = link_to_diag(spherogram.Link(braid_closure=word(p, q)))
-    s0 = random.Random(oseed).randrange(10 ** 9)
+    s0 = oseed[1] if isinstance(oseed, tuple) else random.Random(oseed).randrange(10 ** 9)
     assert same(_simplified(D, 'global', s0), chain[0][0]), 'start polishing does not replay'
     for j, ((A, mv), sd) in enumerate(zip(chain, seeds)):
         nxt = chain[j + 1][0] if j + 1 < len(chain) else F
@@ -71,11 +75,17 @@ def work(args):
         logf.flush()
     chain, end, st = search(F, opts['width'], 100000, opts['budget'], opts['extra'], seed, known=known13, kmax=13,
                             kpol=20, level=False, witness=True, polish_start=False, noise=opts['noise'],
-                            log=plog, frontier=1)
+                            log=plog, frontier=5)
     st['sec'] = time.time() - t0
     fr = st.pop('frontier', None)
-    st['fewest'] = fr[0][0] if fr else k
+    st['fewest'] = min(k, fr[0][0]) if fr else k
     st['k'] = k
+    if chain is None and fr:
+        joined = [(c, Dg, fchain + ch, list(fseeds) + list(sd)) for c, Dg, ch, sd in fr]
+        with open(os.path.join(opts['out'], 'progress', f"T_{p}_{q}_{opts['passname']}-{seed}_frontier.pkl"),
+                  'wb') as f:
+            pickle.dump(dict(s0=R0['seed'], entries=joined), f)
+        plog(f"# frontier {[(c, len(ch)) for c, _, ch, _ in joined]} saved as {opts['passname']}-{seed}")
     if chain is None:
         plog(f"# end: unsolved, fewest crossings reached {st['fewest']}")
         logf.close()
@@ -138,7 +148,8 @@ def main():
                 save(r['cert'], path)
             with open(logp, 'a') as f:
                 f.write('\t'.join(map(str, [r['job'], a.passname, r['status'], r.get('end', ''), r.get('moves', ''),
-                                            r['k'], r['depth'], r['seen'], f"{r['sec']:.1f}", r['fewest']])) + '\n')
+                                            r['k'], r['depth'], r['seen'], f"{r['sec']:.1f}", r['fewest'],
+                                            f'width={a.width},extra={a.extra},noise={a.noise}'])) + '\n')
             print(f"{r['job']}: {r['status']} {r.get('end', '')} {r.get('moves', '')} moves, fewest {r['fewest']} "
                   f"({r['sec']:.0f}s)", flush=True)
             if r['status'] == 'check_failed':
