@@ -55,9 +55,15 @@
   13-crossing knot; certificates `results/torus/T_p_q.json`, log `results/torus/log.tsv`. It calls
   `table_search.search(..., witness=True)`, which records the seed of every polishing simplification, so the checker
   replays each step instead of searching (without this, checking diagrams of more than 25 crossings took hours).
+  `--only 4_13,5_8` restricts the run to the given knots; `--progress` writes a per-depth log
+  `results/torus/progress/T_p_q_PASS.log` and, for an unsolved knot, the 5 smallest polished diagrams with their chains
+  (`T_p_q_PASS_frontier.pkl`). Snapshots of the logs are committed as `T_p_q_PASS.txt`.
 - Status (November 2026): solved, every step decided by Reidemeister moves (spherogram or Regina):
   T(4,5) (1 move, to K12n591), T(4,7) (2, K13n604), T(4,9) (6, K13n4085), T(4,11) (6, K12n528), T(5,6) (8, K13n5027),
   T(5,7) (11, K13n4339). Unsolved with width 24 and 600 s: T(5,8), T(6,7), T(5,9), T(4,13).
+- Pass t3 (December 2026, width 24, 7200 s each, seeds 3000-3003): still unsolved. Fewest crossings reached (polished
+  diagrams): T(5,8) 32 -> 18, T(6,7) 35 -> 25, T(5,9) 36 -> 19, T(4,13) 39 -> 17. In each case the minimum was reached
+  within the first 30 minutes (T(4,13) after 8 moves, T(5,8) after 7 moves) and the beam then stayed 1-3 crossings above it.
 
 ## Regina witnesses
 - `certlib.regina_rewrite(A, B)`: simplify A by spherogram (mode `global`, recorded seed), then let Regina
