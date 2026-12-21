@@ -17,6 +17,11 @@
   reaches a reduced diagram of the table knot, typically needs flype-like moves that do not decrease the number of
   crossings; spherogram's simplification does not find them, but Regina's rewriting with at most 2 (in five cases 3)
   extra crossings does.
+- `refind.py`: `python3 refind.py NAME OUTDIR` searches again for a knot whose certificate has a step that `check.py`
+  decides only by SnapPy's isometry test (`[isometry` in its output). The end knots of `--avoid` are rejected, and only a
+  certificate decided by Reidemeister moves (`Reidemeister` or `Regina`) at every step is saved. In shard 2/4 of the
+  14-crossing table it gave the certificates of K14a13107, K14n3395, K14n5783 and K14n26651 (pass `fix1` in
+  `results/14/log.shard2.tsv`); the fifth `fix1` knot, K14a1543, was solved by `table_search.py` with `--seed 5000`.
 
 ## (2,±1)-cables of the knots of at most 10 crossings
 - `cablelib.py`: `cable_diagram(K, q)` is C_{2,q}(K) as the blackboard double of spherogram's diagram of K (writhe w)
