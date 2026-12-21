@@ -6,3 +6,7 @@
 4_13:t3:3:6001	f2	unsolved			17	241	695007	3601.3	17	width=24,extra=12,noise=6.0
 5_8:t3:3:6002	f3	unsolved			18	102	699791	3604.2	16	width=64,extra=12,noise=2.5
 5_8:t3:3:6000	f2	unsolved			18	250	699316	3602.9	16	width=24,extra=12,noise=6.0
+5_8:f3-6002:2:7002	g1	unsolved			16	265	691151	3601.4	16	width=24,extra=12,noise=2.5
+5_8:f3-6002:0:7000	g1	unsolved			16	260	682073	3601.5	16	width=24,extra=12,noise=2.5
+5_8:f2-6000:0:7003	g1	unsolved			16	264	687989	3602.0	16	width=24,extra=12,noise=2.5
+5_8:f3-6002:1:7001	g1	unsolved			16	263	687437	3602.0	16	width=24,extra=12,noise=2.5

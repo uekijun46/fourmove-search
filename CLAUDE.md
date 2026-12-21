@@ -28,7 +28,8 @@ and every claim of 4-move triviality must come with a certificate that passes an
 - Torus knots T(p,q) with p >= 4 (not covered by known results): `torus_search.py`, results in `results/torus/`.
   Solved: T(4,5), T(4,7), T(4,9), T(4,11), T(5,6), T(5,7). Unsolved (600 s, and 7200 s in pass t3): T(5,8), T(6,7), T(5,9), T(4,13);
   t3 reached 18, 25, 19, 17 crossings (`results/torus/progress/`); continuing from those diagrams with
-  `frontier_search.py` (pass f1, 3600 s) reached 16 for T(5,8) and 17 for T(4,13).
+  `frontier_search.py` (passes f1, f2 noise 6, f3 width 64, then g1 from the 16-crossing diagrams; 3600 s each)
+  reached 16 for T(5,8) and 17 for T(4,13); the plain beam search seems to plateau there.
 - `table_search.search(..., witness=True)` records the seeds of the polishing simplifications; use it for diagrams of
   more than about 25 crossings, otherwise check.py spends hours searching for Reidemeister witnesses.
 

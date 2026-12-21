@@ -68,6 +68,9 @@
   replaying the stored chain from the closed braid, and joins the two chains into one certificate; log
   `results/torus/frontier_log.tsv`. Pass f1 (3600 s each, from the 17- and 18-crossing t3 frontier diagrams of T(4,13)
   and T(5,8), seeds 5000-5003): unsolved; fewest crossings reached T(4,13) 17, T(5,8) 16.
+  An unsolved job saves its own frontier (`T_P_Q_PASS-SEED_frontier.pkl`, chains joined to the closed braid), so
+  rounds can be stacked. f2 (noise 6) and f3 (width 64), 3600 s from the same t3 diagrams: again T(4,13) 17, T(5,8) 16.
+  g1 (3600 s from four 16-crossing T(5,8) diagrams of f2/f3, original settings): no diagram below 16 crossings.
 
 ## Regina witnesses
 - `certlib.regina_rewrite(A, B)`: simplify A by spherogram (mode `global`, recorded seed), then let Regina
