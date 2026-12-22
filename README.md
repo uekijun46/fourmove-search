@@ -9,8 +9,8 @@ every knot can be changed into the trivial knot by 4-moves. This repository cont
 
 - a sequence of 27 four-moves that changes the (2,-1)-cable of the figure-eight knot (17 crossings) into the trivial knot
   (`results/fig8_2cable.json`), with a checker that replays every step by Reidemeister moves;
-- certificates for all 2977 prime knots with at most 12 crossings (`results/3/`, ..., `results/12/`) and for all 9988
-  prime knots with 13 crossings (`results/13/`), for 2-cables of T(2,3) and T(2,5) (`results/*.json`,
+- certificates for all 59937 prime knots with at most 14 crossings: 2977 with at most 12 crossings (`results/3/`, ...,
+  `results/12/`), 9988 with 13 crossings (`results/13/`) and 46972 with 14 crossings (`results/14/`), for 2-cables of T(2,3) and T(2,5) (`results/*.json`,
   `results/cables/`), and for six torus knots (`results/torus/`);
 - the search programs, and the notes on the searches for the 2-cables of 5_2, which did not succeed
   (`notes_5_2_retry.md`, `notes/5_2_cable_night_2026-12.md`);
@@ -25,8 +25,12 @@ python3 check.py results/*.json                # the certificates of the first r
 python3 check.py --tries 3 results/cables/*.json results/torus/*.json
 python3 check.py --tries 3 results/13/*.json   # all 13-crossing knots, about an hour on two cores
 python3 check.py --tries 3 results/{3,4,5,6,7,8,9,10,11,12}/*.json   # all knots of at most 12 crossings, a few minutes
-python3 check_tables.py                        # every chain of certificates ends at the unknot (3 minutes)
+python3 check.py --tries 3 results/14/*.json   # all 14-crossing knots, about 100 minutes on two cores
+python3 check_tables.py                        # every chain of certificates ends at the unknot (6 minutes)
 ```
+All checks reported here were run with SnapPy 3.3.2 (spherogram 2.4.1) and Regina 7.4.1; `requirements.txt` pins these
+versions, because the recorded seeds of the Reidemeister witnesses refer to spherogram's simplification routine. With
+another version, `check.py` searches for new witnesses where a replay fails.
 
 `check.py` prints, for every step, the method that decided it. In all certificates of this repository every step is
 decided by Reidemeister moves (spherogram's simplification routine, or Regina's exhaustive rewriting).
@@ -58,6 +62,22 @@ The rest of this file describes the programs in the order in which they were wri
   depth 8, 300 s; 36 solved), `p3s29` for K13a3428 (width 48, depth 10, 1200 s, seed 29); the pilot pass covered the first
   101 knots.
 
+## Knots of 14 crossings
+- All 46972 prime knots of 14 crossings are solved: `results/14/<knot>.json`. The table was split into four shards by
+  the index modulo 4 (`--shard I/4`), run in four sessions; the logs are `results/14/log.shardI.tsv` (count knots, not
+  `solved` lines: a few knots have several), and `results/14/notes.shard0.md` describes the passes of shard 0.
+  About 99% of the knots are solved by the first pass (width 12, depth 6, 60 s); the others needed wider and deeper
+  passes, up to width 96 and one hour.
+- Number of 4-moves: 1 move for 29745 knots, 2 for 12856, 3 for 2645, 4 for 826, 5 for 510, 6 for 194, 7 for 83,
+  8 for 61, 9 for 15, 10 for 14, 11 for 7, 12 for 11, 14 for 3, 15 for 1 (K14n21998), 16 for 1 (K14a13774). Every
+  certificate ends at the unknot (582) or at a prime knot of at most 12 crossings; every diagram has at most 22 crossings.
+- Check of 2026-12-22 (`check.py --tries 3`, this environment): 46972 certificates OK. Of the 119008 comparisons,
+  87817 are decided by spherogram's Reidemeister simplification and 31191 by Regina's rewriting; 324 of the latter are
+  at intermediate steps, and in 323 of them the mirror image is excluded by the Jones polynomial (the exception is
+  move 1 of K14n6992). A comparison up to mirror image is enough for 4-move triviality, because the mirror image of a
+  sequence of 4-moves is a sequence of 4-moves. The same run for 13 crossings: 9988 OK, 15496 and 5852 comparisons,
+  13 at intermediate steps, all with the mirror image excluded.
+
 ## Knots of at most 12 crossings
 - `table_search.py --crossings c --target-max c-1` (for c = 3, ..., 12) ends only at the unknot or at a prime knot of
   fewer crossings, recorded by its Hoste-Thistlethwaite name. Certificates `results/<c>/<knot>.json`, logs
@@ -71,7 +91,8 @@ The rest of this file describes the programs in the order in which they were wri
   unknot or at a table knot of fewer crossings, and every other certificate under `results/` ends at the unknot, the
   Hopf link or a knot with a certificate. The 13-crossing certificates name their ends of at most 10 crossings by
   Rolfsen names; the program connects each of the 234 Rolfsen diagrams used to a diagram of the Hoste-Thistlethwaite
-  table (or its mirror image) by Reidemeister moves and writes the list to `results/rolfsen_ht.json`.
+  table (or its mirror image) by Reidemeister moves and writes the list to `results/tables/rolfsen_ht.json`.
+  With `results/14/` the program covers 59937 knots and 243 Rolfsen names (0 problems, 2026-12-22).
   With these certificates, the results of this repository no longer rely on Dabkowski-Jablan-Khan-Sahi.
 - Every step of every certificate is decided by Reidemeister moves: either by spherogram's simplification
   (`Reidemeister`) or by Regina's exhaustive Reidemeister rewriting (`Regina`, see below). The last step, which

@@ -364,6 +364,11 @@
 "method": "Regina",
 "mirror": false
 },
+"10_17": {
+"ht": "K10a107",
+"method": "Regina",
+"mirror": false
+},
 "10_18": {
 "ht": "K10a63",
 "method": "Regina",
@@ -514,6 +519,11 @@
 "method": "Regina",
 "mirror": false
 },
+"10_45": {
+"ht": "K10a25",
+"method": "Reidemeister",
+"mirror": false
+},
 "10_46": {
 "ht": "K10a81",
 "method": "Reidemeister",
@@ -594,6 +604,16 @@
 "method": "Regina",
 "mirror": false
 },
+"10_60": {
+"ht": "K10a1",
+"method": "Regina",
+"mirror": false
+},
+"10_61": {
+"ht": "K10a123",
+"method": "Reidemeister",
+"mirror": false
+},
 "10_62": {
 "ht": "K10a41",
 "method": "Regina",
@@ -624,6 +644,11 @@
 "method": "Regina",
 "mirror": false
 },
+"10_68": {
+"ht": "K10a67",
+"method": "Regina",
+"mirror": false
+},
 "10_69": {
 "ht": "K10a38",
 "method": "Regina",
@@ -651,6 +676,16 @@
 },
 "10_73": {
 "ht": "K10a3",
+"method": "Regina",
+"mirror": false
+},
+"10_74": {
+"ht": "K10a62",
+"method": "Regina",
+"mirror": false
+},
+"10_75": {
+"ht": "K10a27",
 "method": "Regina",
 "mirror": false
 },
@@ -729,6 +764,11 @@
 "method": "Reidemeister",
 "mirror": false
 },
+"10_9": {
+"ht": "K10a110",
+"method": "Regina",
+"mirror": false
+},
 "10_90": {
 "ht": "K10a92",
 "method": "Regina",
@@ -736,6 +776,11 @@
 },
 "10_91": {
 "ht": "K10a106",
+"method": "Regina",
+"mirror": false
+},
+"10_92": {
+"ht": "K10a46",
 "method": "Regina",
 "mirror": false
 },

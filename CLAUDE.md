@@ -20,6 +20,11 @@ and every claim of 4-move triviality must come with a certificate that passes an
   (`--crossings`, `--pass`, `--seed`, `--only`, `--out work` with `sync_results.sh` for long runs). Checking all of
   them: `python3 check.py --tries 3 results/13/*.json` (about an hour on two cores; split the list to parallelize).
 
+- 14-crossing table: all 46972 prime knots of 14 crossings are 4-move trivial; `results/14/<knot>.json`, logs
+  `results/14/log.shard{0,1,2,3}.tsv` (four shards, `--shard I/4`). `refind.py` replaces a certificate that has a
+  step decided only by the isometry test. Check: `python3 check.py --tries 3 results/14/*.json` (100 minutes on two
+  cores; split the list into parts and keep the outputs, so that the run can be resumed).
+
 - Knots of at most 12 crossings: `results/<c>/<knot>.json` for c = 3, ..., 12 (2977 certificates; each ends at the
   unknot or at a table knot of fewer crossings, found by `table_search.py --crossings c --target-max c-1`).
   `python3 check_tables.py` checks that every chain of certificates under `results/` ends at the unknot (or the Hopf
@@ -79,5 +84,8 @@ The animation packages (scipy and below in `requirements.txt`) are needed only f
   and the method string says so. Regina's implementation of the moves and of `fromPD` is trusted. The PD code passed
   to Regina is spherogram's `PD_code()`; a convention mismatch would mirror both sides alike.
 - The old `check_cert.py` and `verify.py` are kept for reference; use `check.py` for everything.
-- All certificates in `results/` and `results/13/` are decided by Reidemeister moves (spherogram or Regina) at every
-  step, so no step depends on SnapPy's numerical isometry test or on HFK.
+- All certificates under `results/` are decided by Reidemeister moves (spherogram or Regina) at every step, so no
+  step depends on SnapPy's numerical isometry test or on HFK (full check of 2026-12-22 with SnapPy 3.3.2,
+  spherogram 2.4.1, Regina 7.4.1; `requirements.txt` pins these versions because the witness seeds depend on them).
+- `results/*.json` must contain only certificates (`python3 check.py results/*.json` is the quick check); other
+  result files go to subfolders, for example `results/tables/rolfsen_ht.json`.

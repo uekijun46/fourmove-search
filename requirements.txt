@@ -1,8 +1,9 @@
 # Search engine, certificates and checkers
-snappy          # includes spherogram (knot diagrams, Reidemeister simplification, HFK)
+snappy==3.3.2       # with spherogram 2.4.1 (knot diagrams, Reidemeister simplification, HFK); the witness seeds
+spherogram==2.4.1   # recorded in the certificates refer to this version of the simplification routine
 numpy
 networkx
-regina          # independent Reidemeister rewriting (certlib.regina_rewrite) and Jones polynomials
+regina==7.4.1   # independent Reidemeister rewriting (certlib.regina_rewrite) and Jones polynomials
 
 # Figures and animation only (render*.py, anim_build*.py, geom.py, move*.py, odraw.py)
 scipy
