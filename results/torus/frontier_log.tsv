@@ -1,0 +1,12 @@
+4_13:t3:0:5001	f1	unsolved			17	238	638154	3601.4	17
+4_13:t3:3:5000	f1	unsolved			17	239	640090	3601.5	17
+5_8:t3:3:5002	f1	unsolved			18	244	636219	3602.6	16
+5_8:t3:1:5003	f1	unsolved			18	246	640880	3602.7	16
+4_13:t3:3:6003	f3	unsolved			17	99	686214	3601.4	17	width=64,extra=12,noise=2.5
+4_13:t3:3:6001	f2	unsolved			17	241	695007	3601.3	17	width=24,extra=12,noise=6.0
+5_8:t3:3:6002	f3	unsolved			18	102	699791	3604.2	16	width=64,extra=12,noise=2.5
+5_8:t3:3:6000	f2	unsolved			18	250	699316	3602.9	16	width=24,extra=12,noise=6.0
+5_8:f3-6002:2:7002	g1	unsolved			16	265	691151	3601.4	16	width=24,extra=12,noise=2.5
+5_8:f3-6002:0:7000	g1	unsolved			16	260	682073	3601.5	16	width=24,extra=12,noise=2.5
+5_8:f2-6000:0:7003	g1	unsolved			16	264	687989	3602.0	16	width=24,extra=12,noise=2.5
+5_8:f3-6002:1:7001	g1	unsolved			16	263	687437	3602.0	16	width=24,extra=12,noise=2.5
