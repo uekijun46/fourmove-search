@@ -24,6 +24,7 @@
 \crefformat{figure}{Figure~#2#1#3}
 \crefformat{table}{Table~#2#1#3}
 \crefformat{equation}{(#2#1#3)}
+\crefmultiformat{proposition}{Propositions~#2#1#3}{ and~#2#1#3}{, #2#1#3}{, and~#2#1#3}
 \Crefformat{theorem}{Theorem~#2#1#3}
 \Crefformat{proposition}{Proposition~#2#1#3}
 \Crefformat{lemma}{Lemma~#2#1#3}
@@ -115,7 +116,7 @@
 \newcommand{\C}{\mathbb{C}}
 \newcommand{\unknot}{U}
 \newcommand{\cab}[2]{C_{#1,#2}}
-\newcommand{\nSph}{15496}\newcommand{\nReg}{5852}\newcommand{\nRegMid}{13}
+\newcommand{\nSph}{108452}\newcommand{\nReg}{38304}\newcommand{\nRegMid}{344}
 \newcommand{\fillin}[1]{\textcolor{red}{[#1]}}
 \newcommand{\fmove}{\overset{4}{\longleftrightarrow}}
 \DeclareMathOperator{\vol}{vol}
@@ -125,7 +126,7 @@
 \author{Jun Ueki}
 \address{Department of Mathematics, Ochanomizu University, 2-1-1 Otsuka, Bunkyo-ku, Tokyo 112-8610, Japan}
 \email{uekijun46@gmail.com}
-\date{December 21, 2026}
+\date{December 22, 2026}
 \subjclass[2020]{Primary 57K10; Secondary 57K14, 57-08}
 \keywords{4-move, Nakanishi's conjecture, cable knot, figure-eight knot, computer search}
 
@@ -137,7 +138,7 @@ In 1979, Nakanishi conjectured that every knot can be changed into the trivial k
 The 2-cable of the figure-eight knot, a knot with 17 crossings, has been regarded as the smallest potential counterexample.
 We show that this knot is changed into the trivial knot by an explicit sequence of 27 four-moves.
 The sequence was found by a computer search, and each step is certified by Reidemeister moves that a short program replays.
-With the same method, we verify the conjecture for all prime knots with 13 crossings and for all 2-cables of the torus knot $T(2,5)$.
+With the same method, we verify the conjecture for all prime knots with at most 14 crossings and for all 2-cables of the torus knot $T(2,5)$.
 We also record that our searches did not succeed for the 2-cables of the knot $5_2$, and we describe how this case differs.
 \end{abstract}
 
@@ -194,22 +195,25 @@ The analogous moves with fewer half twists are well understood.
 A 2-move is a crossing change, so every knot is changed into the trivial knot by 2-moves.
 The corresponding conjecture for 3-moves, due to Montesinos and Nakanishi, concerns links, and it was disproved by D\k{a}bkowski and Przytycki \cite{DP3move}.
 
-\begin{conjecture}[Nakanishi, 1979; see {\cite{Nakanishi84,Kirby,Przytycki16}}]\label{conj:nakanishi}
+\begin{conjecture}[Nakanishi, 1979; see {\cite[Conjecture~A]{Nakanishi84}, \cite[Conjecture~A]{NakanishiSuzuki}, \cite[Problem~1.59(3)]{Kirby}, \cite{Przytycki16}}]\label{conj:nakanishi}
 Every knot is 4-move trivial.
 \end{conjecture}
 
 The conjecture is known for all knots with at most 12 crossings \cite{DJKS}, for 2-algebraic knots (the algebraic knots in the sense of Conway), and for knots that are closures of 3-braids \cite[\S3]{Przytycki16}.
 For links, Kawauchi asked whether two link-homotopic links are always 4-move equivalent.
-D\k{a}bkowski and Przytycki answered this question in the negative: using Burnside groups, they showed that the Borromean rings, and also a 3-component link that is link-homotopic to the trivial link, are not 4-move equivalent to the trivial link with three components \cite{DabkowskiPrzytycki}.
+D\k{a}bkowski and Przytycki answered this question in the negative: using Burnside groups, they showed that a certain link with three components that is link-homotopic to the trivial link is not 4-move equivalent to a trivial link \cite{DabkowskiPrzytycki}.
 No obstruction is known for knots.
 Guerville-Ball\'e and Viu-Sos showed that every invariant of knots that factors through the fundamental group of the complement and is preserved by 4-moves takes the same value on all knots \cite{GuervilleViuSos}.
 
 \subsection{The main result}
 Cables of small knots have served as test cases.
-In 1994, Nakanishi suspected that a 2-cable of the trefoil could not be simplified by 4-moves \cite{Kirby,Przytycki16}.
-Askitas showed in 1999 that this knot is 4-move trivial \cite{Askitas99}, and then that every 2-cable of the trefoil is 4-move equivalent to a trivial link or to the Hopf link \cite{Askitas99b,Przytycki16}.
-After that, Askitas named the $(2,1)$-cable of the figure-eight knot as the simplest potential counterexample \cite[\S3]{Przytycki16}, and it is still described as the smallest open case in \cite{Askitas26}.
-This knot has a diagram with 17 crossings, and 17 is its crossing number, since every satellite knot with at most 16 crossings is a satellite of the trefoil \cite{HTW}.
+In the problem list of Kirby, a 2-cable of the trefoil is recorded as the smallest known unsolved case of the conjecture, with the attribution ``Nakanishi 1994'' \cite[Problem~1.59(3)]{Kirby}.
+According to \cite[\S3]{Przytycki16}, Nakanishi suspected at that time that this knot could not be simplified by 4-moves.
+Askitas showed in 1999 that this knot is 4-move trivial \cite{Askitas99}.
+He then gave a version of his reduction for tangles, which shows that every 2-cable of a connected sum of trefoils is 4-move trivial \cite[Corollary~1.2]{Askitas99b}.
+In \cite{Askitas99}, he also proposed the 2-cables of the figure-eight knot as the most likely simplest counterexamples.
+The $(2,1)$-cable is named as this example in \cite[\S3]{Przytycki16}, and the 2-cable of the figure-eight knot is still described as the smallest open case in \cite{Askitas26}.
+The $(2,1)$-cable has a diagram with 17 crossings, and 17 is its crossing number: every satellite knot with at most 16 crossings is a satellite of the trefoil \cite[p.~43]{HTW}, whereas the only companion of this cable is $4_1$.
 The purpose of this paper is to prove the following.
 
 \begin{theorem}\label{thm:main}
@@ -244,13 +248,17 @@ The same programs give certificates for other knots (\cref{sec:further}).
 The following two statements are proved in this way.
 
 \begin{proposition}\label{prop:thirteen}
-Every prime knot with 13 crossings is 4-move trivial.
-Hence every connected sum of prime knots with at most 13 crossings is 4-move trivial.
+Every prime knot with at most 14 crossings is 4-move trivial.
+Hence every connected sum of such knots is 4-move trivial.
 \end{proposition}
 
 \begin{proposition}\label{prop:T25}
 For every odd integer $q$, the $(2,q)$-cable of the torus knot $T(2,5)$ is 4-move trivial.
 \end{proposition}
+
+For the knots with at most 12 crossings, the statement of \cref{prop:thirteen} is known \cite{Przytycki16,DJKS}.
+We include these knots so that every certificate of this paper leads to the trivial knot through certificates that the same program checks.
+For the 2-cables of $T(2,5)$, Askitas reported in \cite{Askitas99} that he had unknotted them by 4-moves; the moves are not given there (\cref{subsec:cables-torus}).
 
 Among the twist knots, the one that follows $4_1$ is $5_2$.
 We were not able to decide whether the 2-cables of $5_2$ are 4-move trivial: several searches, with different scores and with larger sets of targets, did not find a sequence.
@@ -449,8 +457,11 @@ Hence a reader can follow the proof of \cref{thm:main} step by step without a pr
 The comparisons (1), (3), and (4) of \cref{subsec:reidemeister} depend on the correctness of the Reidemeister moves of \texttt{spherogram}.
 To guard against an error in them, the program \texttt{check\_cert.py} makes the same comparisons without the simplification routine.
 For each $i\in\{1,\dots,25\}$, SnapPy finds an isometry between the hyperbolic exteriors of $D_i'$ and $D_{i+1}$ whose action on the cusp has determinant $+1$; by the theorem of Gordon and Luecke \cite{GordonLuecke}, the two knots are then equivalent up to reversal of the orientation of the knot.
-For $i=26$, where $D_{27}$ is the knot $T(2,5)$, the program compares knot Floer homologies, which detect $T(2,5)$ \cite{FRW}.
-After the 27th move, the fundamental group of the exterior of $D_{27}'$ simplifies to a presentation with one generator and no relator, so $D_{27}'$ is a diagram of the trivial knot by Dehn's lemma \cite{Papa}.
+For $i=26$, where $D_{27}$ is the knot $T(2,5)$, the program compares the bigraded ranks of knot Floer homology with coefficients in $\mathbb{F}_2$.
+For both diagrams, the rank is $1$ in each of the same five bigradings.
+In each bigrading, the rank with coefficients in $\mathbb{Q}$ is at most the rank with coefficients in $\mathbb{F}_2$, and the Euler characteristics agree, so the same holds with coefficients in $\mathbb{Q}$.
+Knot Floer homology with coefficients in $\mathbb{Q}$ detects $T(2,5)$ \cite[Theorem~A]{FRW}.
+After the 27th move, the fundamental group of the exterior of $D_{27}'$ simplifies to a presentation with one generator and no relator, so $D_{27}'$ is a diagram of the trivial knot by a consequence of Dehn's lemma \cite[Theorem~(28.1)]{Papa}.
 All these checks pass.
 The isometry test of SnapPy is numerical, so we regard this as a confirmation and not as a part of the proof.
 \end{remark}
@@ -502,31 +513,38 @@ The programs and the format of the certificates are not special to the cable of 
 In this section, we prove \cref{prop:thirteen,prop:T25} and we list the other certificates of the package.
 All of them are checked by the program \texttt{check.py} of \cref{subsec:reidemeister}.
 
-\subsection{Knots with 13 crossings}\label{subsec:thirteen}
+\subsection{Knots with at most 14 crossings}\label{subsec:thirteen}
 
 \begin{proof}[Proof of \cref{prop:thirteen}]
-Up to mirror image, there are 9988 prime knots with 13 crossings, of which 4878 are alternating and 5110 are non-alternating \cite{HTW}.
-We use their diagrams from the table of SnapPy.
-For each of these knots, the package contains a certificate: a sequence of 4-moves, each followed by Reidemeister moves, that starts at the 13-crossing diagram of the table and ends at the diagram without crossings or at the table diagram of a prime knot with at most 12 crossings.
-The program \texttt{check.py} confirms all 9988 certificates.
-Every knot with at most 12 crossings is 4-move trivial \cite{DJKS}, and the mirror image of a 4-move is a 4-move.
-This proves the first statement.
+We use the diagrams of the table of Hoste and Thistlethwaite in SnapPy, which contains one knot of each pair of mirror images.
+The table contains 2977 prime knots with at most 12 crossings, 9988 with 13 crossings, and 46972 with 14 crossings; these are the numbers of \cite[Table~A1]{HTW}.
+For each of these 59937 knots, the package contains a certificate: a sequence of 4-moves, each followed by Reidemeister moves, that starts at the diagram of the table and ends at the diagram without crossings or at a diagram of a prime knot with fewer crossings.
+The program \texttt{check.py} confirms all 59937 certificates.
+The mirror image of a 4-move is a 4-move, so the first statement follows by induction on the number of crossings.
 The second statement follows, since a 4-move on a summand of a connected sum is a 4-move on the connected sum.
 \end{proof}
 
-Of the 9988 sequences, 9053 consist of one 4-move, 675 of two, 143 of three, 74 of four, 29 of five, 11 of six, and 3 of seven (for the knots K13a3428, K13a4696, and K13n3983).
-The last diagram is the diagram without crossings in 131 cases, and it has 12 crossings in 4617 cases.
-Every diagram that appears in these sequences has at most 21 crossings.
+The certificates for the knots with at most 12 crossings end at the diagram without crossings or at a diagram of the same table.
+The certificates for 13 and 14 crossings were found earlier; they end at the diagram without crossings or at a diagram of a prime knot with at most 12 crossings, and 25967 of them end at a knot with at most 10 crossings in its diagram of the Rolfsen table.
+The program \texttt{check\_tables.py} changes each of the 243 Rolfsen diagrams that occur into a diagram of the table of Hoste and Thistlethwaite, or into its mirror image, by Reidemeister moves.
+It also confirms that every certificate ends at the trivial knot or at a knot with fewer crossings.
+
+Of the 2977 sequences for the knots with at most 12 crossings, 2663 consist of one 4-move, 241 of two, 32 of three, 27 of four, 10 of five, and 4 of six, and every diagram that appears in them has at most 19 crossings.
+Of the 9988 sequences for 13 crossings, 9053 consist of one 4-move, 675 of two, 143 of three, 74 of four, 29 of five, 11 of six, and 3 of seven (for the knots K13a3428, K13a4696, and K13n3983).
+For 13 crossings, the last diagram is the diagram without crossings in 131 cases, and it has 12 crossings in 4617 cases; every diagram that appears in these sequences has at most 21 crossings.
+Of the 46972 sequences for 14 crossings, 29745 consist of one 4-move, 12856 of two, 2645 of three, 826 of four, and 900 of five or more; the longest sequence, for the knot K14a13774, consists of 16 four-moves.
+For 14 crossings, the last diagram is the diagram without crossings in 582 cases, and every diagram that appears in these sequences has at most 22 crossings.
 
 The comparisons of diagrams in these certificates are decided in one of two ways.
 The first way is the simplification routine of \texttt{spherogram}, as in \cref{subsec:reidemeister}.
 The second way uses Regina \cite{Regina}: after one run of that routine, the function \texttt{rewrite} of Regina enumerates all diagrams that are reached by Reidemeister moves through diagrams with at most $h$ additional crossings, for $h\le3$, until a diagram with the signature of the target appears.
 This signature determines a diagram up to mirror image and up to reversal of the orientation.
-For the comparison with the last diagram of a certificate, this is sufficient, since a knot with at most 12 crossings and its mirror image are both 4-move trivial.
-For a comparison at an intermediate step, the program excludes the mirror image by the Jones polynomial.
-In the run of \texttt{check.py} that we report here, \nSph{} comparisons were decided in the first way and \nReg{} in the second way; \nRegMid{} of the latter were at intermediate steps.
+This is sufficient for our purpose.
+Indeed, the mirror image of a sequence of 4-moves and Reidemeister moves is again such a sequence, so a comparison up to mirror image at any step still shows that the first knot of the certificate is 4-move equivalent to the last knot or to its mirror image.
+At an intermediate step, the program in addition excludes the mirror image by the Jones polynomial if the two Jones polynomials differ.
+In the runs of \texttt{check.py} that we report here, \nSph{} comparisons were decided in the first way and \nReg{} in the second way; \nRegMid{} of the latter were at intermediate steps, and the mirror image was excluded in all of these except one.
 No comparison uses numerical computation.
-Besides the two programs, the proof relies on the completeness of the table and on the result of \cite{DJKS}.
+Besides the two programs, the proof relies on the completeness of the table \cite{HTW}; it does not use the result of \cite{DJKS}.
 
 \subsection{Cables and torus knots}\label{subsec:cables-torus}
 
@@ -537,17 +555,18 @@ The package contains a certificate for each of the two knots: 11 four-moves chan
 These two knots are 4-move trivial by \cref{prop:thirteen}.
 \end{proof}
 
-According to \cite[footnote~8]{Przytycki16}, Askitas had drawn reductions of 2-cables of $T(2,5)$; we do not know of a published account.
+Askitas states in \cite{Askitas99} that, by ideas similar to those for the trefoil, he unknotted the 2-cables of the torus knots $T(2,5)$, $T(2,7)$, $T(2,9)$, and $T(2,11)$, and that every 2-cable of $T(2,2n+1)$ seems to be 4-move trivial; the note does not contain these sequences of moves (see also \cite[p.~89]{Askitas99b} and \cite[footnote~8]{Przytycki16}).
+The two certificates above give a proof for $T(2,5)$ that can be checked.
 
 \Cref{tab:others} lists the certificates of the package other than those of \cref{subsec:thirteen}.
 In the first five rows, the sequence ends at the trivial knot or at the Hopf link.
 The two trefoil cables are cases of the results of Askitas \cite{Askitas99,Askitas99b}.
-In his reduction, the first step raises the number of crossings from 12 to 19 \cite{Przytycki16}; the diagrams of our two sequences for the trefoil cables also have at most 19 crossings.
-In the other rows, the sequence ends at a prime knot with at most 13 crossings, which is 4-move trivial by \cite{DJKS} or by \cref{prop:thirteen}.
+In his reduction, the first step raises the number of crossings from 12 to 19 \cite[\S6]{Przytycki16}; the diagrams of our two sequences for the trefoil cables also have at most 19 crossings.
+In the other rows, the sequence ends at a prime knot with at most 13 crossings, which is 4-move trivial by \cref{prop:thirteen}.
 
 The torus knot $T(3,q)$ is the closure of a 3-braid, and hence it is 4-move trivial \cite{Przytycki16}.
 \Cref{tab:others} contains six torus knots that are closures of braids with four or five strands.
-For the torus knots $T(4,13)$, $T(5,8)$, $T(5,9)$, and $T(6,7)$, the same search did not succeed in runs of ten minutes.
+For the torus knots $T(4,13)$, $T(5,8)$, $T(5,9)$, and $T(6,7)$, the same search did not succeed in runs of two hours, also when it was continued from the smallest diagrams reached; these diagrams have 17, 16, 19, and 25 crossings, respectively.
 
 \begin{table}[ht]
 \centering
@@ -636,12 +655,12 @@ Therefore $\sigma_B^4$ does not lie in the subgroup of $B_4$ generated by $\sigm
 \end{remark}
 
 \begin{remark}\label{rem:reduction}
-If every $C_3$-move (clasp-pass move) between knots could be realized by 4-moves, then \cref{conj:nakanishi} would follow.
+If every $C_3$-move between knots could be realized by 4-moves, then \cref{conj:nakanishi} would follow.
 Indeed, the trefoil and the figure-eight knot are 4-move trivial, so a knot $K$ is 4-move equivalent to the connected sum of $K$ with several trefoils or with several figure-eight knots.
 The coefficient $a_2$ of $z^2$ in the Conway polynomial is additive under connected sum and takes the values $1$ and $-1$ on these two knots, so we may assume that $a_2(K)=0$.
-By the theorem of Habiro \cite{Habiro}, a knot with $a_2=0$ is $C_3$-equivalent to the trivial knot.
+By a theorem of Habiro \cite[Proposition~7.1]{Habiro}, two knots are $C_3$-equivalent if and only if they have the same value of $a_2$; hence a knot with $a_2=0$ is $C_3$-equivalent to the trivial knot.
 On the other hand, a $\Delta$-move ($C_2$-move) cannot be realized by 4-moves.
-Otherwise, by the theorem of Murakami and Nakanishi \cite{MurakamiNakanishi}, all links with the same number of components and the same pairwise linking numbers would be 4-move equivalent, contrary to the examples of \cite{DabkowskiPrzytycki}, whose pairwise linking numbers are all $0$.
+Otherwise, by the theorem of Murakami and Nakanishi \cite{MurakamiNakanishi}, all links with the same number of components and the same pairwise linking numbers would be 4-move equivalent, contrary to the example of \cite{DabkowskiPrzytycki}, whose pairwise linking numbers are all $0$.
 \end{remark}
 
 \begin{question}\label{q:next}
@@ -676,13 +695,16 @@ It runs by the following two commands.
 \texttt{pip install snappy regina networkx}\\
 \texttt{python3 check.py results/fig8\_2cable.json}
 \end{center}
+We ran all checks of this paper with SnapPy~3.3.2, which includes \texttt{spherogram}~2.4.1, and with Regina~7.4.1.
+The recorded seeds refer to this version of \texttt{spherogram}; if another version runs differently, then \texttt{check.py} searches for a new witness.
 \item \texttt{check\_cert.py}: the second check of \cref{rem:geometric}; \texttt{kt\_identity.py}: the test of \cref{rem:deltai}.
 \item \texttt{kbeam.py}: the search program of \cref{sec:search}.
 \item The programs that produced the figures, the 135 elementary steps, and the animation.
 \end{itemize}
 The following files concern \cref{sec:further,rem:five-two}.
 \begin{itemize}
-\item The directory \texttt{results/13/}: the 9988 certificates of \cref{prop:thirteen}. They were found by the program \texttt{table\_search.py}.
+\item The directories \texttt{results/3/}, \dots, \texttt{results/14/}: the 59937 certificates of \cref{prop:thirteen}. They were found by the program \texttt{table\_search.py}.
+\item \texttt{check\_tables.py}: the program that checks that every certificate ends at the trivial knot or at a knot with a certificate.
 \item The certificates of \cref{tab:others}: \texttt{results/*.json}, and the directories \texttt{results/cables/} and \texttt{results/torus/}.
 \item The search programs and the notes on the 2-cables of $5_2$.
 \end{itemize}
@@ -696,50 +718,7 @@ The author takes full responsibility for the content of the paper.
 The author is grateful to Hideo Takioka for his comments on this work, for sharing the paper \cite{KT} and the slides of his talk, and for suggesting the 2-cables of twist knots as the next problem.
 The author also thanks Teruhisa Kadokami for valuable discussions.
 
-\begin{thebibliography}{99}
-
-\bibitem{Askitas99} N.~Askitas, A note on 4-equivalence, J. Knot Theory Ramifications \textbf{8} (1999), no.~3, 261--263.
-
-\bibitem{Askitas99b} N.~Askitas, On 4-equivalent tangles, Kobe J. Math. \textbf{16} (1999), no.~1, 87--91.
-
-\bibitem{Askitas26} N.~Askitas, The 4-move kills the Alexander polynomial, arXiv:2606.24268 (2026).
-
-\bibitem{Regina} B.~A. Burton, R.~Budney, W.~Pettersson, et al., Regina: Software for low-dimensional topology, \url{https://regina-normal.github.io}.
-
-\bibitem{SnapPy} M.~Culler, N.~M. Dunfield, M.~Goerner, and J.~R. Weeks, SnapPy, a computer program for studying the geometry and topology of 3-manifolds, \url{https://snappy.computop.org}.
-
-\bibitem{DJKS} M.~K. D\k{a}bkowski, S.~Jablan, N.~A. Khan, and R.~K. Sahi, On 4-move equivalence classes of knots and links of two components, J. Knot Theory Ramifications \textbf{20} (2011), no.~1, 47--90.
-
-\bibitem{DP3move} M.~K. D\k{a}bkowski and J.~H. Przytycki, Burnside obstructions to the Montesinos--Nakanishi 3-move conjecture, Geom. Topol. \textbf{6} (2002), 355--360.
-
-\bibitem{DabkowskiPrzytycki} M.~K. D\k{a}bkowski and J.~H. Przytycki, Unexpected connections between Burnside groups and knot theory, Proc. Natl. Acad. Sci. USA \textbf{101} (2004), no.~50, 17357--17360.
-
-\bibitem{FRW} E.~Farber, B.~Reinoso, and L.~Wang, Fixed-point-free pseudo-Anosov homeomorphisms, knot Floer homology and the cinquefoil, Geom. Topol. \textbf{28} (2024), no.~9, 4337--4381.
-
-\bibitem{GordonLuecke} C.~McA. Gordon and J.~Luecke, Knots are determined by their complements, J. Amer. Math. Soc. \textbf{2} (1989), 371--415.
-
-\bibitem{GuervilleViuSos} B.~Guerville-Ball\'e and J.~Viu-Sos, Ineffectiveness of homotopical invariants on Nakanishi's 4-move conjecture, arXiv:1808.05518 (2018).
-
-\bibitem{Habiro} K.~Habiro, Claspers and finite type invariants of links, Geom. Topol. \textbf{4} (2000), 1--83.
-
-\bibitem{HTW} J.~Hoste, M.~Thistlethwaite, and J.~Weeks, The first 1,701,936 knots, Math. Intelligencer \textbf{20} (1998), no.~4, 33--48.
-
-\bibitem{KT} T.~Kanenobu and H.~Takioka, 4-Move distance of knots, J. Knot Theory Ramifications \textbf{31} (2022), no.~9, 2250049.
-
-\bibitem{Kirby} R.~Kirby (ed.), Problems in low-dimensional topology, in: Geometric Topology (Athens, GA, 1993), AMS/IP Stud. Adv. Math. 2.2, Amer. Math. Soc., 1997, pp.~35--473; Problem 1.59(3).
-
-\bibitem{MurakamiNakanishi} H.~Murakami and Y.~Nakanishi, On a certain move generating link-homology, Math. Ann. \textbf{284} (1989), 75--89.
-
-\bibitem{Nakanishi84} Y.~Nakanishi, Fox's congruence modulo $(2,1)$, S\=urikaisekikenky\=usho K\=oky\=uroku \textbf{518} (1984), 96--101.
-
-\bibitem{Papa} C.~D. Papakyriakopoulos, On Dehn's lemma and the asphericity of knots, Ann. of Math. (2) \textbf{66} (1957), 1--26.
-
-\bibitem{Przytycki88} J.~H. Przytycki, $t_k$ moves on links, in: Braids (Santa Cruz, CA, 1986), Contemp. Math. \textbf{78}, Amer. Math. Soc., 1988, pp.~615--656.
-
-\bibitem{Przytycki16} J.~H. Przytycki, On Slavik Jablan's work on 4-moves, J. Knot Theory Ramifications \textbf{25} (2016), no.~9, 1641014; arXiv:1512.09162.
-
-\bibitem{Yamada} S.~Yamada, The minimal number of Seifert circles equals the braid index of a link, Invent. Math. \textbf{89} (1987), no.~2, 347--356.
-
-\end{thebibliography}
+\bibliographystyle{amsalpha}
+\bibliography{refs}
 
 \end{document}

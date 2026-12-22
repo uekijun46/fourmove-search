@@ -106,7 +106,7 @@
 \newcommand{\C}{\mathbb{C}}
 \newcommand{\unknot}{U}
 \newcommand{\cab}[2]{C_{#1,#2}}
-\newcommand{\nSph}{15496}\newcommand{\nReg}{5852}\newcommand{\nRegMid}{13}
+\newcommand{\nSph}{108452}\newcommand{\nReg}{38304}\newcommand{\nRegMid}{344}
 \newcommand{\fillin}[1]{\textcolor{red}{［#1］}}
 \newcommand{\fmove}{\overset{4}{\longleftrightarrow}}
 \DeclareMathOperator{\vol}{vol}
@@ -115,7 +115,7 @@
 \title{8 の字結び目の 2-ケーブルを 4-move でほどく\\[4pt]
 \large（``Unknotting the 2-cable of the figure-eight knot by 4-moves'' の日本語訳）}
 \author{植木 潤（お茶の水女子大学）}
-\date{2026 年 12 月 21 日}
+\date{2026 年 12 月 22 日}
 
 \begin{document}
 \maketitle
@@ -126,7 +126,7 @@
 8 の字結び目の 2-ケーブルは 17 交点の結び目で，最小の反例候補とみなされてきた．
 本稿では，この結び目が 27 回の 4-move からなる具体的な列によって自明な結び目に移ることを示す．
 列は計算機による探索で見つけた．各ステップは Reidemeister 移動によって保証されており，短いプログラムがその移動を再現する．
-同じ方法で，13 交点の素な結び目すべてと，トーラス結び目 $T(2,5)$ の 2-ケーブルすべてについて，予想を確かめる．
+同じ方法で，14 交点以下の素な結び目すべてと，トーラス結び目 $T(2,5)$ の 2-ケーブルすべてについて，予想を確かめる．
 また，結び目 $5_2$ の 2-ケーブルについては探索が成功しなかったことを記録し，この場合がどう違うかを述べる．
 \end{abstract}
 
@@ -182,22 +182,25 @@ $D$ への \emph{4-move} とは，この 2 本の弧を 4 個の半ひねりに�
 2-move は交差交換であるから，すべての結び目は 2-move によって自明な結び目に移る．
 3-move についての対応する予想は Montesinos と中西によるもので，絡み目に関する予想である．これは D\k{a}bkowski と Przytycki によって否定された \cite{DP3move}．
 
-\begin{conjecture}[中西，1979 年．{\cite{Nakanishi84,Kirby,Przytycki16}} を参照]\label{conj:nakanishi}
+\begin{conjecture}[中西，1979 年．{\cite[予想~A]{Nakanishi84}, \cite[Conjecture~A]{NakanishiSuzuki}, \cite[Problem~1.59(3)]{Kirby}, \cite{Przytycki16}} を参照]\label{conj:nakanishi}
 すべての結び目は 4-move 自明である．
 \end{conjecture}
 
 この予想は，12 交点以下のすべての結び目 \cite{DJKS}，2-代数的結び目（Conway の意味の代数的結び目），および 3-ブレイドの閉包である結び目 \cite[\S3]{Przytycki16} について知られている．
 絡み目については，河内が「リンクホモトピックな 2 つの絡み目はつねに 4-move 同値か」と問うた．
-D\k{a}bkowski と Przytycki はこの問いに否定的に答えた．彼らは Burnside 群を用いて，Borromean 環と，自明な絡み目にリンクホモトピックなある 3 成分絡み目が，3 成分の自明な絡み目と 4-move 同値でないことを示した \cite{DabkowskiPrzytycki}．
+D\k{a}bkowski と Przytycki はこの問いに否定的に答えた．彼らは Burnside 群を用いて，自明な絡み目にリンクホモトピックなある 3 成分絡み目が，自明な絡み目と 4-move 同値でないことを示した \cite{DabkowskiPrzytycki}．
 結び目については，障害は知られていない．
 Guerville-Ball\'e と Viu-Sos は，補空間の基本群を経由して定まり 4-move で保たれる結び目の不変量は，すべての結び目で同じ値をとることを示した \cite{GuervilleViuSos}．
 
 \subsection{主結果}
 小さな結び目のケーブルは，試金石の役割を果たしてきた．
-1994 年に中西は，三葉結び目のある 2-ケーブルは 4-move では簡単にできないのではないかと考えた \cite{Kirby,Przytycki16}．
-Askitas は 1999 年にこの結び目が 4-move 自明であることを示し \cite{Askitas99}，続いて，三葉結び目の任意の 2-ケーブルは自明な絡み目または Hopf 絡み目と 4-move 同値であることを示した \cite{Askitas99b,Przytycki16}．
-その後 Askitas は，8 の字結び目の $(2,1)$-ケーブルを最も簡単な反例候補として挙げた \cite[\S3]{Przytycki16}．この結び目は \cite{Askitas26} でも，未解決の最小の場合として述べられている．
-この結び目は 17 交点の図式をもつ．また，16 交点以下のサテライト結び目はすべて三葉結び目のサテライトであるから \cite{HTW}，その交点数は 17 である．
+Kirby の問題集では，三葉結び目のある 2-ケーブルが，この予想の知られている最小の未解決の場合として，「Nakanishi 1994」という注記とともに挙げられている \cite[Problem~1.59(3)]{Kirby}．
+\cite[\S3]{Przytycki16} によれば，中西は当時，この結び目は 4-move では簡単にできないのではないかと考えていた．
+Askitas は 1999 年にこの結び目が 4-move 自明であることを示した \cite{Askitas99}．
+続いて彼はその簡約のタングル版を与えた．これにより，いくつかの三葉結び目の連結和の任意の 2-ケーブルは 4-move 自明である \cite[Corollary~1.2]{Askitas99b}．
+彼は \cite{Askitas99} で，8 の字結び目の 2-ケーブルを，最も簡単な反例である可能性が高いものとしても挙げている．
+\cite[\S3]{Przytycki16} では $(2,1)$-ケーブルがその例として挙げられており，\cite{Askitas26} でも 8 の字結び目の 2-ケーブルが未解決の最小の場合として述べられている．
+$(2,1)$-ケーブルは 17 交点の図式をもち，その交点数は 17 である．実際，16 交点以下のサテライト結び目はすべて三葉結び目のサテライトであるが \cite[p.~43]{HTW}，このケーブルのコンパニオンは $4_1$ だけである．
 本稿の目的は次を証明することである．
 
 \begin{theorem}\label{thm:main}
@@ -232,13 +235,17 @@ $(2,q)$-ケーブルの 2 本の紐の間に 4-move を施すと，$(2,q+4)$-ケ
 次の 2 つの主張はこの方法で証明される．
 
 \begin{proposition}\label{prop:thirteen}
-13 交点の素な結び目はすべて 4-move 自明である．
-したがって，13 交点以下の素な結び目の連結和はすべて 4-move 自明である．
+14 交点以下の素な結び目はすべて 4-move 自明である．
+したがって，それらの連結和もすべて 4-move 自明である．
 \end{proposition}
 
 \begin{proposition}\label{prop:T25}
 任意の奇数 $q$ に対して，トーラス結び目 $T(2,5)$ の $(2,q)$-ケーブルは 4-move 自明である．
 \end{proposition}
+
+12 交点以下の結び目については，\cref{prop:thirteen} の主張は知られている \cite{Przytycki16,DJKS}．
+これらの結び目も含めたのは，本稿のどの証明書も，同じプログラムで確認される証明書をたどって自明な結び目に行き着くようにするためである．
+$T(2,5)$ の 2-ケーブルについては，Askitas が \cite{Askitas99} で，4-move でほどいたと報告している．ただし，その手順はそこには与えられていない（\cref{subsec:cables-torus}）．
 
 ツイスト結び目のうち $4_1$ の次のものは $5_2$ である．
 $5_2$ の 2-ケーブルが 4-move 自明かどうかは決定できなかった．評価値を変えたり目標の集合を広げたりしていくつもの探索を行ったが，列は見つからなかった．
@@ -438,8 +445,11 @@ Askitas \cite{Askitas26} は結び目の 4-move 高さを次のように定義�
 \cref{subsec:reidemeister} の比較 (1)，(3)，(4) は，\texttt{spherogram} の Reidemeister 移動が正しいことに依拠している．
 その誤りに備えて，プログラム \texttt{check\_cert.py} は，同じ比較を簡約ルーチンを使わずに行う．
 各 $i\in\{1,\dots,25\}$ について，SnapPy は $D_i'$ と $D_{i+1}$ の双曲的な外部空間の間の等長写像で，カスプへの作用の行列式が $+1$ であるものを見つける．このとき Gordon と Luecke の定理 \cite{GordonLuecke} により，2 つの結び目は結び目の向きの反転を除いて同値である．
-$i=26$ のとき，$D_{27}$ は結び目 $T(2,5)$ である．ここではプログラムは結び目 Floer ホモロジーを比較する．結び目 Floer ホモロジーは $T(2,5)$ を検出する \cite{FRW}．
-第 27 手の後，$D_{27}'$ の外部空間の基本群は，生成元が 1 個で関係子のない表示に簡約される．したがって Dehn の補題 \cite{Papa} により，$D_{27}'$ は自明な結び目の図式である．
+$i=26$ のとき，$D_{27}$ は結び目 $T(2,5)$ である．ここではプログラムは，$\mathbb{F}_2$ 係数の結び目 Floer ホモロジーの 2 重次数ごとの階数を比較する．
+どちらの図式についても，階数は同じ 5 つの 2 重次数でそれぞれ $1$ である．
+各 2 重次数で $\mathbb{Q}$ 係数の階数は $\mathbb{F}_2$ 係数の階数以下であり，Euler 標数は一致するから，$\mathbb{Q}$ 係数でも同じことが成り立つ．
+$\mathbb{Q}$ 係数の結び目 Floer ホモロジーは $T(2,5)$ を検出する \cite[Theorem~A]{FRW}．
+第 27 手の後，$D_{27}'$ の外部空間の基本群は，生成元が 1 個で関係子のない表示に簡約される．したがって Dehn の補題の帰結 \cite[Theorem~(28.1)]{Papa} により，$D_{27}'$ は自明な結び目の図式である．
 これらの確認はすべて通る．
 SnapPy の等長判定は数値的であるから，これは確認であって証明の一部ではないと考える．
 \end{remark}
@@ -491,31 +501,38 @@ $n$ 交点の図式に対して，共通の面の上にある 2 本の辺の組�
 この節では，\cref{prop:thirteen} と \cref{prop:T25} を証明し，パッケージに含まれる他の証明書を挙げる．
 これらはすべて，\cref{subsec:reidemeister} のプログラム \texttt{check.py} で確認される．
 
-\subsection{13 交点の結び目}\label{subsec:thirteen}
+\subsection{14 交点以下の結び目}\label{subsec:thirteen}
 
 \begin{proof}[\cref{prop:thirteen} の証明]
-13 交点の素な結び目は，鏡像を同一視して 9988 個あり，そのうち 4878 個が交代的，5110 個が非交代的である \cite{HTW}．
-これらの図式は SnapPy の表のものを用いる．
-これらの結び目のそれぞれについて，パッケージは証明書を含んでいる．証明書は，表の 13 交点の図式から始まり，交点のない図式，または 12 交点以下の素な結び目の表の図式で終わる列であり，4-move とそれに続く Reidemeister 移動からなる．
-プログラム \texttt{check.py} は 9988 個の証明書すべてを確認する．
-12 交点以下の結び目はすべて 4-move 自明であり \cite{DJKS}，4-move の鏡像は 4-move である．
-これで 1 つ目の主張が示された．
+図式は，SnapPy に収められた Hoste と Thistlethwaite の表のものを用いる．この表は，鏡像の対ごとに 1 つの結び目を含む．
+この表は，12 交点以下の素な結び目を 2977 個，13 交点のものを 9988 個，14 交点のものを 46972 個含む．これらは \cite[Table~A1]{HTW} の個数である．
+これら 59937 個の結び目のそれぞれについて，パッケージは証明書を含んでいる．証明書は，表の図式から始まり，交点のない図式，または交点数がより小さい素な結び目の図式で終わる列であり，4-move とそれに続く Reidemeister 移動からなる．
+プログラム \texttt{check.py} は 59937 個の証明書すべてを確認する．
+4-move の鏡像は 4-move であるから，交点数に関する帰納法によって 1 つ目の主張が従う．
 連結和の一方の成分への 4-move は連結和への 4-move であるから，2 つ目の主張が従う．
 \end{proof}
 
-9988 個の列のうち，1 回の 4-move からなるものが 9053 個，2 回が 675 個，3 回が 143 個，4 回が 74 個，5 回が 29 個，6 回が 11 個，7 回が 3 個（結び目 K13a3428，K13a4696，K13n3983）である．
-最後の図式は，131 個の場合に交点のない図式であり，4617 個の場合に 12 交点である．
-これらの列に現れる図式はすべて 21 交点以下である．
+12 交点以下の結び目の証明書は，交点のない図式，または同じ表の図式で終わる．
+13 交点と 14 交点の証明書は先に見つけたもので，交点のない図式，または 12 交点以下の素な結び目の図式で終わる．そのうち 25967 個は，10 交点以下の結び目の，Rolfsen の表の図式で終わる．
+プログラム \texttt{check\_tables.py} は，そこに現れる 243 個の Rolfsen の図式のそれぞれを，Reidemeister 移動によって Hoste と Thistlethwaite の表の図式またはその鏡像に移す．
+このプログラムは，どの証明書も自明な結び目または交点数がより小さい結び目で終わることも確認する．
+
+12 交点以下の結び目に対する 2977 個の列のうち，1 回の 4-move からなるものが 2663 個，2 回が 241 個，3 回が 32 個，4 回が 27 個，5 回が 10 個，6 回が 4 個であり，これらの列に現れる図式はすべて 19 交点以下である．
+13 交点に対する 9988 個の列のうち，1 回の 4-move からなるものが 9053 個，2 回が 675 個，3 回が 143 個，4 回が 74 個，5 回が 29 個，6 回が 11 個，7 回が 3 個（結び目 K13a3428，K13a4696，K13n3983）である．
+13 交点の場合，最後の図式は，131 個の場合に交点のない図式であり，4617 個の場合に 12 交点である．これらの列に現れる図式はすべて 21 交点以下である．
+14 交点に対する 46972 個の列のうち，1 回の 4-move からなるものが 29745 個，2 回が 12856 個，3 回が 2645 個，4 回が 826 個，5 回以上が 900 個である．最も長い列は結び目 K14a13774 のもので，16 回の 4-move からなる．
+14 交点の場合，最後の図式は 582 個の場合に交点のない図式であり，これらの列に現れる図式はすべて 22 交点以下である．
 
 これらの証明書における図式の比較は，次の 2 通りの方法のどちらかで決まる．
 1 つ目の方法は，\cref{subsec:reidemeister} と同じく \texttt{spherogram} の簡約ルーチンである．
 2 つ目の方法は Regina \cite{Regina} を使う．簡約ルーチンを 1 回実行した後，Regina の関数 \texttt{rewrite} が，交点の増加が高々 $h$ 個の図式を経由して Reidemeister 移動で到達できる図式をすべて列挙する（$h\le3$）．これを，目標と同じシグネチャをもつ図式が現れるまで続ける．
 このシグネチャは，鏡像と向きの反転を除いて図式を決める．
-証明書の最後の図式との比較では，これで十分である．12 交点以下の結び目とその鏡像はどちらも 4-move 自明だからである．
-途中のステップでの比較では，プログラムは Jones 多項式によって鏡像の場合を排除する．
-ここで報告する \texttt{check.py} の実行では，\nSph{} 回の比較が 1 つ目の方法で，\nReg{} 回が 2 つ目の方法で決まった．後者のうち \nRegMid{} 回が途中のステップである．
+我々の目的にはこれで十分である．
+実際，4-move と Reidemeister 移動の列の鏡像は再びそのような列であるから，どのステップの比較が鏡像を除いたものであっても，証明書の最初の結び目は，最後の結び目またはその鏡像と 4-move 同値である．
+途中のステップでは，2 つの Jones 多項式が異なるとき，プログラムはさらに Jones 多項式によって鏡像の場合を排除する．
+ここで報告する \texttt{check.py} の実行では，\nSph{} 回の比較が 1 つ目の方法で，\nReg{} 回が 2 つ目の方法で決まった．後者のうち \nRegMid{} 回が途中のステップであり，そのうち 1 回を除くすべてで鏡像の場合が排除された．
 数値計算を使う比較はない．
-この証明は，2 つのプログラムのほかに，表の完全性と \cite{DJKS} の結果に依拠している．
+この証明は，2 つのプログラムのほかに，表の完全性 \cite{HTW} に依拠している．\cite{DJKS} の結果は使わない．
 
 \subsection{ケーブルとトーラス結び目}\label{subsec:cables-torus}
 
@@ -526,17 +543,18 @@ $K=T(2,-5)$ を $T(2,5)$ の鏡像とする．
 この 2 つの結び目は \cref{prop:thirteen} により 4-move 自明である．
 \end{proof}
 
-\cite[脚注 8]{Przytycki16} によれば，Askitas は $T(2,5)$ の 2-ケーブルの簡約を描いていたという．出版された記述は見当たらない．
+Askitas は \cite{Askitas99} で，三葉結び目の場合と同様の考え方でトーラス結び目 $T(2,5)$，$T(2,7)$，$T(2,9)$，$T(2,11)$ の 2-ケーブルをほどいたこと，また $T(2,2n+1)$ の任意の 2-ケーブルは 4-move 自明であるように思われることを述べている．ただし，そのノートにはこれらの手順は書かれていない（\cite[p.~89]{Askitas99b} と \cite[脚注 8]{Przytycki16} も参照）．
+上の 2 つの証明書は，$T(2,5)$ の場合に，確認できる証明を与える．
 
 \cref{tab:others} に，パッケージの証明書のうち \cref{subsec:thirteen} のもの以外を挙げる．
 最初の 5 行では，列は自明な結び目または Hopf 絡み目で終わる．
 三葉結び目の 2 つのケーブルは，Askitas の結果 \cite{Askitas99,Askitas99b} の場合である．
-彼の簡約では，最初のステップで交点の個数が 12 から 19 に増える \cite{Przytycki16}．我々の 2 つの列でも，図式は 19 交点以下である．
-残りの行では，列は 13 交点以下の素な結び目で終わる．その結び目は \cite{DJKS} または \cref{prop:thirteen} により 4-move 自明である．
+彼の簡約では，最初のステップで交点の個数が 12 から 19 に増える \cite[\S6]{Przytycki16}．我々の 2 つの列でも，図式は 19 交点以下である．
+残りの行では，列は 13 交点以下の素な結び目で終わる．その結び目は \cref{prop:thirteen} により 4-move 自明である．
 
 トーラス結び目 $T(3,q)$ は 3-ブレイドの閉包であるから，4-move 自明である \cite{Przytycki16}．
 \cref{tab:others} は，4 本または 5 本の紐のブレイドの閉包であるトーラス結び目を 6 個含んでいる．
-トーラス結び目 $T(4,13)$，$T(5,8)$，$T(5,9)$，$T(6,7)$ については，同じ探索を 10 分間実行しても成功しなかった．
+トーラス結び目 $T(4,13)$，$T(5,8)$，$T(5,9)$，$T(6,7)$ については，同じ探索を 2 時間実行しても，また到達した最小の図式から続けても，成功しなかった．到達した最小の図式は，順に 17，16，19，25 交点である．
 
 \begin{table}[ht]
 \centering
@@ -625,12 +643,12 @@ $\sigma_B=\sigma_2\sigma_1\sigma_3\sigma_2$ とおく．これは，紐の組 $\
 \end{remark}
 
 \begin{remark}\label{rem:reduction}
-もし結び目の間のすべての $C_3$-move（クラスプ・パス移動）が 4-move で実現できるならば，\cref{conj:nakanishi} が従う．
+もし結び目の間のすべての $C_3$-move が 4-move で実現できるならば，\cref{conj:nakanishi} が従う．
 実際，三葉結び目と 8 の字結び目は 4-move 自明であるから，結び目 $K$ は，$K$ といくつかの三葉結び目，または $K$ といくつかの 8 の字結び目の連結和と 4-move 同値である．
 Conway 多項式の $z^2$ の係数 $a_2$ は連結和について加法的で，この 2 つの結び目での値は $1$ と $-1$ であるから，$a_2(K)=0$ と仮定してよい．
-葉廣の定理 \cite{Habiro} により，$a_2=0$ の結び目は自明な結び目と $C_3$-同値である．
+葉廣の定理 \cite[Proposition~7.1]{Habiro} により，2 つの結び目が $C_3$-同値であるためには，$a_2$ の値が等しいことが必要十分である．したがって，$a_2=0$ の結び目は自明な結び目と $C_3$-同値である．
 一方，$\Delta$-move（$C_2$-move）は 4-move では実現できない．
-もし実現できるならば，村上と中西の定理 \cite{MurakamiNakanishi} により，成分数が等しく，成分の対ごとの絡み数が等しい絡み目はすべて 4-move 同値になる．これは \cite{DabkowskiPrzytycki} の例に反する．それらの例では，絡み数はすべて $0$ である．
+もし実現できるならば，村上と中西の定理 \cite{MurakamiNakanishi} により，成分数が等しく，成分の対ごとの絡み数が等しい絡み目はすべて 4-move 同値になる．これは \cite{DabkowskiPrzytycki} の例に反する．その例では，絡み数はすべて $0$ である．
 \end{remark}
 
 \begin{question}\label{q:next}
@@ -665,13 +683,16 @@ $\cab{2}{1}(4_1)$ の 4-move 結び目解消数はいくつか．\cref{rem:u4} �
 \texttt{pip install snappy regina networkx}\\
 \texttt{python3 check.py results/fig8\_2cable.json}
 \end{center}
+本稿の確認はすべて，SnapPy~3.3.2（\texttt{spherogram}~2.4.1 を含む）と Regina~7.4.1 で実行した．
+記録された乱数の種は，この版の \texttt{spherogram} に対するものである．別の版で動作が異なるならば，\texttt{check.py} は新しい証拠データを探索する．
 \item \texttt{check\_cert.py}：\cref{rem:geometric} の第二の確認．\texttt{kt\_identity.py}：\cref{rem:deltai} の検査．
 \item \texttt{kbeam.py}：\cref{sec:search} の探索プログラム．
 \item 図，135 個の基本ステップ，およびアニメーションを作ったプログラム．
 \end{itemize}
 次のファイルが \cref{sec:further} と \cref{rem:five-two} に関係する．
 \begin{itemize}
-\item ディレクトリ \texttt{results/13/}：\cref{prop:thirteen} の 9988 個の証明書．これらはプログラム \texttt{table\_search.py} で見つけた．
+\item ディレクトリ \texttt{results/3/}，\dots，\texttt{results/14/}：\cref{prop:thirteen} の 59937 個の証明書．これらはプログラム \texttt{table\_search.py} で見つけた．
+\item \texttt{check\_tables.py}：どの証明書も自明な結び目または証明書のある結び目で終わることを確認するプログラム．
 \item \cref{tab:others} の証明書：ファイル \texttt{results/*.json} と，2 つのディレクトリ \texttt{results/cables/}，\texttt{results/torus/}．
 \item $5_2$ の 2-ケーブルについての探索プログラムとノート．
 \end{itemize}
@@ -685,50 +706,8 @@ $\cab{2}{1}(4_1)$ の 4-move 結び目解消数はいくつか．\cref{rem:u4} �
 滝岡英雄氏には，本研究についてご意見をいただき，論文 \cite{KT} と講演のスライドを共有していただき，次の問題としてツイスト結び目の 2-ケーブルを示唆していただいた．ここに感謝する．
 門上晃久氏にも，有益な議論に感謝する．
 
-\begin{thebibliography}{99}
 
-\bibitem{Askitas99} N.~Askitas, A note on 4-equivalence, J. Knot Theory Ramifications \textbf{8} (1999), no.~3, 261--263.
-
-\bibitem{Askitas99b} N.~Askitas, On 4-equivalent tangles, Kobe J. Math. \textbf{16} (1999), no.~1, 87--91.
-
-\bibitem{Askitas26} N.~Askitas, The 4-move kills the Alexander polynomial, arXiv:2606.24268 (2026).
-
-\bibitem{Regina} B.~A. Burton, R.~Budney, W.~Pettersson, et al., Regina: Software for low-dimensional topology, \url{https://regina-normal.github.io}.
-
-\bibitem{SnapPy} M.~Culler, N.~M. Dunfield, M.~Goerner, and J.~R. Weeks, SnapPy, a computer program for studying the geometry and topology of 3-manifolds, \url{https://snappy.computop.org}.
-
-\bibitem{DJKS} M.~K. D\k{a}bkowski, S.~Jablan, N.~A. Khan, and R.~K. Sahi, On 4-move equivalence classes of knots and links of two components, J. Knot Theory Ramifications \textbf{20} (2011), no.~1, 47--90.
-
-\bibitem{DP3move} M.~K. D\k{a}bkowski and J.~H. Przytycki, Burnside obstructions to the Montesinos--Nakanishi 3-move conjecture, Geom. Topol. \textbf{6} (2002), 355--360.
-
-\bibitem{DabkowskiPrzytycki} M.~K. D\k{a}bkowski and J.~H. Przytycki, Unexpected connections between Burnside groups and knot theory, Proc. Natl. Acad. Sci. USA \textbf{101} (2004), no.~50, 17357--17360.
-
-\bibitem{FRW} E.~Farber, B.~Reinoso, and L.~Wang, Fixed-point-free pseudo-Anosov homeomorphisms, knot Floer homology and the cinquefoil, Geom. Topol. \textbf{28} (2024), no.~9, 4337--4381.
-
-\bibitem{GordonLuecke} C.~McA. Gordon and J.~Luecke, Knots are determined by their complements, J. Amer. Math. Soc. \textbf{2} (1989), 371--415.
-
-\bibitem{GuervilleViuSos} B.~Guerville-Ball\'e and J.~Viu-Sos, Ineffectiveness of homotopical invariants on Nakanishi's 4-move conjecture, arXiv:1808.05518 (2018).
-
-\bibitem{Habiro} K.~Habiro, Claspers and finite type invariants of links, Geom. Topol. \textbf{4} (2000), 1--83.
-
-\bibitem{HTW} J.~Hoste, M.~Thistlethwaite, and J.~Weeks, The first 1,701,936 knots, Math. Intelligencer \textbf{20} (1998), no.~4, 33--48.
-
-\bibitem{KT} T.~Kanenobu and H.~Takioka, 4-Move distance of knots, J. Knot Theory Ramifications \textbf{31} (2022), no.~9, 2250049.
-
-\bibitem{Kirby} R.~Kirby (ed.), Problems in low-dimensional topology, in: Geometric Topology (Athens, GA, 1993), AMS/IP Stud. Adv. Math. 2.2, Amer. Math. Soc., 1997, pp.~35--473; Problem 1.59(3).
-
-\bibitem{MurakamiNakanishi} H.~Murakami and Y.~Nakanishi, On a certain move generating link-homology, Math. Ann. \textbf{284} (1989), 75--89.
-
-\bibitem{Nakanishi84} Y.~Nakanishi, Fox's congruence modulo $(2,1)$, S\=urikaisekikenky\=usho K\=oky\=uroku \textbf{518} (1984), 96--101.
-
-\bibitem{Papa} C.~D. Papakyriakopoulos, On Dehn's lemma and the asphericity of knots, Ann. of Math. (2) \textbf{66} (1957), 1--26.
-
-\bibitem{Przytycki88} J.~H. Przytycki, $t_k$ moves on links, in: Braids (Santa Cruz, CA, 1986), Contemp. Math. \textbf{78}, Amer. Math. Soc., 1988, pp.~615--656.
-
-\bibitem{Przytycki16} J.~H. Przytycki, On Slavik Jablan's work on 4-moves, J. Knot Theory Ramifications \textbf{25} (2016), no.~9, 1641014; arXiv:1512.09162.
-
-\bibitem{Yamada} S.~Yamada, The minimal number of Seifert circles equals the braid index of a link, Invent. Math. \textbf{89} (1987), no.~2, 347--356.
-
-\end{thebibliography}
+\bibliographystyle{amsalpha}
+\bibliography{refs}
 
 \end{document}

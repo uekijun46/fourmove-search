@@ -38,7 +38,8 @@ decided by Reidemeister moves (spherogram's simplification routine, or Regina's 
 
 ## Files of the paper
 
-- `paper/`: the LaTeX source `paper.tex`, a Japanese translation `paper_ja.tex` (LuaLaTeX), and the two figure files;
+- `paper/`: the LaTeX source `paper.tex`, a Japanese translation `paper_ja.tex` (LuaLaTeX), the bibliography
+  `refs.bib` (style `amsalpha`; `paper.bbl` and `paper_ja.bbl` are included), and the two figure files;
   `paper_geoms.py`, `paper_fig.py`, `paper_atlas_tex.py` (with `move_types.json`) produce the diagrams of Figures 3 and 4
   from the certificate.
 - `video_en/`: the two modules of the animation pipeline with English captions (see `video_en/README.md`).
