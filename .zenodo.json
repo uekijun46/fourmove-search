@@ -1,11 +1,21 @@
 {
   "title": "fourmove-search: certificates and programs for 4-move trivializations of knots",
   "upload_type": "software",
-  "description": "<p>Certificates and programs for the paper \"Unknotting the 2-cable of the figure-eight knot by 4-moves\" (J. Ueki).</p><p>The main certificate <code>results/fig8_2cable.json</code> is a sequence of 27 four-moves, each followed by Reidemeister moves, that changes the (2,-1)-cable of the figure-eight knot (17 crossings) into the trivial knot. The checker <code>check.py</code> replays every step. The archive also contains certificates for all 9988 prime knots with 13 crossings, for the 2-cables of T(2,3) and T(2,5), and for six torus knots, the search programs, the notes on the unsuccessful searches for the 2-cables of 5_2, and the programs that produced the figures and the animation.</p>",
+  "description": "<p>Certificates and programs for the paper \"Unknotting the 2-cable of the figure-eight knot by 4-moves\" (J. Ueki).</p><p>The main certificate <code>results/fig8_2cable.json</code> is a sequence of 27 four-moves, each followed by Reidemeister moves, that changes the (2,-1)-cable of the figure-eight knot (17 crossings) into the trivial knot. The checker <code>check.py</code> replays every step.</p><p>The archive also contains certificates for all 59937 prime knots with at most 14 crossings, for the 2-cables of T(2,3) and T(2,5), and for six torus knots, the search programs, the notes on the unsuccessful searches for the 2-cables of 5_2, and the programs that produced the figures and the animation. Every step of every certificate is decided by Reidemeister moves (checked with SnapPy 3.3.2, spherogram 2.4.1 and Regina 7.4.1).</p>",
   "creators": [
-    {"name": "Ueki, Jun", "affiliation": "Ochanomizu University"}
+    {
+      "name": "Ueki, Jun",
+      "affiliation": "Ochanomizu University"
+    }
   ],
   "license": "MIT",
-  "keywords": ["knot theory", "4-move", "Nakanishi's conjecture", "cable knot", "figure-eight knot", "computer search"],
+  "keywords": [
+    "knot theory",
+    "4-move",
+    "Nakanishi's conjecture",
+    "cable knot",
+    "figure-eight knot",
+    "computer search"
+  ],
   "access_right": "open"
 }
