@@ -6,6 +6,19 @@ and every claim of 4-move triviality must come with a certificate that passes an
 
 ## Main result and files
 
+- `results/moves/fig8_2cable.txt`: 21 four-moves and 29 arc moves (after one arc move from the braid closure) taking the
+  (2,-1)-cable of 4_1 (17 crossings) to the diagram without crossings. This is the sequence of the paper and of the animation.
+- `results/moves/*.txt` and `results/moves/table/*.xz`: the other sequences of the paper, among them all 59937 prime knots with at
+  most 14 crossings. `python3 check_moves.py results/moves/*.txt` checks them (standard library only, seconds; the tables with
+  `--table` after `xz -dk`, 3 minutes). Run this first in a new session.
+- `search21/`: the current search (4-moves on twist regions with k >= 2, arc moves, best-first with a weight on the class of the
+  Alexander polynomial). `animation21/`: the current animation. `paper/`: the current paper (English and Japanese).
+- Unsolved, fewest crossings reached: T(4,13) 15, T(5,8) 16, T(5,9) 18, T(6,7) 25, 2-cables of 5_2 17 and 19, of 6_1 21,
+  of 6_2 22; see `notes/night_2026-12-26.md`.
+- A new sequence goes to `results/moves/` in the format of `check_moves.py` and counts only if that program prints OK.
+
+## The first version (27 moves, format `fourmove-cert/2`)
+
 - `cert_fig8_2cable.json`: 27 four-moves taking the (2,-1)-cable of 4_1 (17 crossings) to the unknot.
   The same certificate in the current format is `results/fig8_2cable.json`; `python3 check.py results/*.json`
   re-checks all certificates in a few seconds. Run this first in a new session to confirm that the environment works.
@@ -62,7 +75,7 @@ The animation packages (scipy and below in `requirements.txt`) are needed only f
 ## Rules
 
 1. Never edit an existing `cert_*.json`. New results go to `results/`, one certificate per knot.
-2. A new certificate must be in the format `fourmove-cert/2` (see `certlib.py` and `results/fig8_2cable.json`):
+2. A new sequence should be in the format of `check_moves.py` (see above). A certificate of the first version must be in the format `fourmove-cert/2` (see `certlib.py` and `results/fig8_2cable.json`):
    for every step the slot adjacency `D`, the PD code and the move, with `start` (a braid word or a name) and `end`.
    Run `python3 add_witnesses.py CERT` to record Reidemeister witnesses, then `python3 check.py CERT` must print OK.
    Report, for every step, the method that decided it (`Reidemeister`, `Regina`, `isometry` or `HFK`); a step decided only by

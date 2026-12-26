@@ -46,24 +46,10 @@ Mieczys{\l}aw~K. D{\k{a}}bkowski and J{\'o}zef~H. Przytycki, \emph{Burnside
   theory}, Proc. Natl. Acad. Sci. USA \textbf{101} (2004), no.~50,
   17357--17360. \MR{2110443}
 
-\bibitem[FRW24]{FRW}
-Ethan Farber, Braeden Reinoso, and Luya Wang, \emph{Fixed-point-free
-  pseudo-{A}nosov homeomorphisms, knot {F}loer homology and the cinquefoil},
-  Geom. Topol. \textbf{28} (2024), no.~9, 4337--4381. \MR{4845456}
-
 \bibitem[GBVS18]{GuervilleViuSos}
 Beno{\^\i}t Guerville-Ball{\'e} and Juan Viu-Sos, \emph{Ineffectiveness of
   homotopical invariants on {N}akanishi's 4-move conjecture}, 2018, Preprint,
   \href{https://arxiv.org/abs/1808.05518}{arXiv:1808.05518}.
-
-\bibitem[GL89]{GordonLuecke}
-Cameron~McA. Gordon and John Luecke, \emph{Knots are determined by their
-  complements}, J. Amer. Math. Soc. \textbf{2} (1989), no.~2, 371--415.
-  \MR{965210}
-
-\bibitem[Hab00]{Habiro}
-Kazuo Habiro, \emph{Claspers and finite type invariants of links}, Geom. Topol.
-  \textbf{4} (2000), 1--83. \MR{1735632}
 
 \bibitem[HTW98]{HTW}
 Jim Hoste, Morwen Thistlethwaite, and Jeff Weeks, \emph{The first 1,701,936
@@ -79,10 +65,6 @@ Taizo Kanenobu and Hideo Takioka, \emph{4-move distance of knots}, J. Knot
   Theory Ramifications \textbf{31} (2022), no.~9, Paper No. 2250049, 14 pp.
   \MR{4475491}
 
-\bibitem[MN89]{MurakamiNakanishi}
-Hitoshi Murakami and Yasutaka Nakanishi, \emph{On a certain move generating
-  link-homology}, Math. Ann. \textbf{284} (1989), no.~1, 75--89. \MR{995383}
-
 \bibitem[Nak84]{Nakanishi84}
 Yasutaka Nakanishi, \emph{Fox's congruence modulo {$(2,1)$}},
   S\=urikaisekikenky\=usho K\=oky\=uroku (1984), no.~518, 96--101, In Japanese.
@@ -90,10 +72,6 @@ Yasutaka Nakanishi, \emph{Fox's congruence modulo {$(2,1)$}},
 \bibitem[NS87]{NakanishiSuzuki}
 Yasutaka Nakanishi and Shin'ichi Suzuki, \emph{On {F}ox's congruence classes of
   knots}, Osaka J. Math. \textbf{24} (1987), no.~1, 217--225. \MR{881755}
-
-\bibitem[Pap57]{Papa}
-Christos~D. Papakyriakopoulos, \emph{On {D}ehn's lemma and the asphericity of
-  knots}, Ann. of Math. (2) \textbf{66} (1957), 1--26. \MR{90053}
 
 \bibitem[Prz88]{Przytycki88}
 J{\'o}zef~H. Przytycki, \emph{{$t_k$} moves on links}, Braids ({S}anta {C}ruz,
@@ -104,6 +82,15 @@ J{\'o}zef~H. Przytycki, \emph{{$t_k$} moves on links}, Braids ({S}anta {C}ruz,
 \bysame, \emph{On {S}lavik {J}ablan's work on 4-moves}, J. Knot Theory
   Ramifications \textbf{25} (2016), no.~9, Paper No. 1641014, 26 pp.,
   \href{https://arxiv.org/abs/1512.09162}{arXiv:1512.09162}. \MR{3544442}
+
+\bibitem[Uek26a]{UekiCode}
+Jun Ueki, \emph{fourmove-search: programs and data for ``{U}nknotting the
+  2-cable of the figure-eight knot by 4-moves''}, 2026, Zenodo, \codedoi.
+
+\bibitem[Uek26b]{UekiVideo}
+\bysame, \emph{Unknotting the 2-cable of the figure-eight knot by 4-moves:
+  animation of the 21 moves}, 2026, Zenodo, \videodoi; also available at
+  \videourl.
 
 \bibitem[Yam87]{Yamada}
 Shuji Yamada, \emph{The minimal number of {S}eifert circles equals the braid

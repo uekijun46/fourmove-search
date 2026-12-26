@@ -1,12 +1,12 @@
 cff-version: 1.2.0
 message: "If you use these programs or certificates, please cite the paper below."
-title: "fourmove-search: certificates and programs for 4-move trivializations of knots"
+title: "fourmove-search: programs and data for \"Unknotting the 2-cable of the figure-eight knot by 4-moves\""
 authors:
   - family-names: Ueki
     given-names: Jun
     affiliation: Ochanomizu University
-version: "1.0.0"
-date-released: "2026-12-22"
+version: "2.0.0"
+date-released: "2026-12-26"
 license: MIT
 repository-code: "https://github.com/uekijun46/fourmove-search"
 keywords:

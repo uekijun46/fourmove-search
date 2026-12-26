@@ -1,50 +1,79 @@
 # fourmove-search
 
-Certificates and programs for the paper
+Sequences of 4-moves, a checking program, and the search programs for the paper
 
 > J. Ueki, *Unknotting the 2-cable of the figure-eight knot by 4-moves* (2026).
 
 A 4-move inserts four half twists between two arcs of a knot diagram. Nakanishi's 4-move conjecture (1979) says that
 every knot can be changed into the trivial knot by 4-moves. This repository contains
 
-- a sequence of 27 four-moves that changes the (2,-1)-cable of the figure-eight knot (17 crossings) into the trivial knot
-  (`results/fig8_2cable.json`), with a checker that replays every step by Reidemeister moves;
-- certificates for all 59937 prime knots with at most 14 crossings: 2977 with at most 12 crossings (`results/3/`, ...,
-  `results/12/`), 9988 with 13 crossings (`results/13/`) and 46972 with 14 crossings (`results/14/`), for 2-cables of T(2,3) and T(2,5) (`results/*.json`,
-  `results/cables/`), and for six torus knots (`results/torus/`);
-- the search programs, and the notes on the searches for the 2-cables of 5_2, which did not succeed
-  (`notes_5_2_retry.md`, `notes/5_2_cable_night_2026-12.md`);
-- the programs that produced the figures of the paper and the animation of the 27 moves.
+- a sequence of 21 four-moves and 29 arc moves that changes the (2,-1)-cable of the figure-eight knot (17 crossings)
+  into the trivial knot: `results/moves/fig8_2cable.txt`; no 4-move of it raises the number of crossings;
+- such sequences for all 59937 prime knots with at most 14 crossings (`results/moves/table/`), for the 2-cables of
+  T(2,3), T(2,5), T(2,7) and for six torus knots (`results/moves/*.txt`);
+- `check_moves.py`, one program of about 200 lines that checks all of these sequences from the first diagram to the
+  diagram without crossings, with the standard library of Python only;
+- the search programs (`search21/`, and the older ones in the root directory), and notes on the searches that did not
+  succeed (`notes/`, `notes_5_2_retry.md`);
+- the programs that produced the figures of the paper (`paper/figure_programs/`) and the animation (`animation21/`).
 
 ## Quick check
 
 ```
+python3 check_moves.py results/moves/*.txt            # the main sequence, the sequence of 20 four-moves, and Table 3; seconds
+xz -dk results/moves/table/*.xz                       # two files of about 80 MB
+python3 check_moves.py --table results/moves/table/knots_a.txt results/moves/table/knots_b.txt    # 59937 knots, 3 minutes
+python3 burau_check.py                                # the finite computation of the remark on T(4,n)
+```
+These programs need only Python 3. The next two need SnapPy (`pip install snappy`; we used version 3.3.2):
+```
+python3 check_table_start.py results/moves/table/knots_a.txt results/moves/table/knots_b.txt
+                                                      # the first diagrams are those of the Hoste-Thistlethwaite table; 1 minute
+python3 geom_check21.py animation21/chain21.pkl       # a further, numerical comparison of the knots before and after each step
+```
+What `check_moves.py` verifies, and the format of the files, is described at the beginning of the program and in Section 4
+of the paper.
+
+| file in `results/moves/` | knot | 4-moves | arc moves |
+|---|---|---|---|
+| `fig8_2cable.txt` | C(2,-1) of 4_1 | 21 | 30 (the first one leads from the braid closure to D_1) |
+| `fig8_2cable_20moves.txt` | C(2,-1) of 4_1 | 20 | 59 |
+| `cable_T2_3_5.txt`, `cable_T2_3_7.txt` | C(2,5), C(2,7) of T(2,3) | 6, 9 | 37, 31 |
+| `cable_T2_5_9.txt`, `cable_T2_5_11.txt` | C(2,9), C(2,11) of T(2,5) | 13, 12 | 33, 38 |
+| `cable_T2_7_13.txt`, `cable_T2_7_15.txt` | C(2,13), C(2,15) of T(2,7) | 27, 23 | 54, 72 |
+| `T4_5.txt`, `T4_7.txt`, `T4_9.txt`, `T4_11.txt` | T(4,5), T(4,7), T(4,9), T(4,11) | 5, 5, 11, 16 | 12, 10, 33, 35 |
+| `T5_6.txt`, `T5_7.txt` | T(5,6), T(5,7) | 12, 14 | 21, 87 |
+
+## Folders
+
+- `paper/`: the LaTeX source `paper.tex`, a Japanese translation `paper_ja.tex` (LuaLaTeX), `refs.bib` (style `amsalpha`;
+  the `.bbl` files are included) and the figures. `paper/figure_programs/`: the programs for the figures
+  (`FRAMES=<folder of the motion> python3 paper_figs21.py`).
+- `animation21/`: the programs of the animation of the 21 moves (see its README).
+- `search21/`: the second stage of the search, with 4-moves on twist regions and arc moves (see its README).
+- `notes/night_2026-12-26.md`: the last searches for T(4,13), T(5,8), T(5,9), T(6,7) and the 2-cables of knots with 5 to 8
+  crossings (no new solution), and the numbers of diagrams quoted in Sections 6 and 7 of the paper.
+
+## The first version (27 moves)
+
+The first stage of the search gave a sequence of 27 four-moves and certificates in another format (`fourmove-cert/2`),
+which are checked with SnapPy, spherogram and Regina. They are kept here, but the paper no longer depends on them:
+`results/fig8_2cable.json`, `results/{3,...,14}/`, `results/cables/`, `results/torus/`, checked by `check.py` and
+`check_tables.py`. The files `cert_trefoil_parallel_2cable_to_Hopf.json` and `video_en/` also belong to this version.
+
+```
 pip install snappy regina networkx
-python3 check.py results/fig8_2cable.json      # the main certificate, a few seconds
-python3 check.py results/*.json                # the certificates of the first rows of Table 2 of the paper
+python3 check.py results/*.json                # a few seconds
 python3 check.py --tries 3 results/cables/*.json results/torus/*.json
-python3 check.py --tries 3 results/13/*.json   # all 13-crossing knots, about an hour on two cores
-python3 check.py --tries 3 results/{3,4,5,6,7,8,9,10,11,12}/*.json   # all knots of at most 12 crossings, a few minutes
-python3 check.py --tries 3 results/14/*.json   # all 14-crossing knots, about 100 minutes on two cores
+python3 check.py --tries 3 results/{3,4,5,6,7,8,9,10,11,12}/*.json   # a few minutes
+python3 check.py --tries 3 results/13/*.json   # about an hour on two cores
+python3 check.py --tries 3 results/14/*.json   # about 100 minutes on two cores
 python3 check_tables.py                        # every chain of certificates ends at the unknot (6 minutes)
 ```
-All checks reported here were run with SnapPy 3.3.2 (spherogram 2.4.1) and Regina 7.4.1; `requirements.txt` pins these
-versions, because the recorded seeds of the Reidemeister witnesses refer to spherogram's simplification routine. With
-another version, `check.py` searches for new witnesses where a replay fails.
+All checks of this version were run with SnapPy 3.3.2 (spherogram 2.4.1) and Regina 7.4.1; `requirements.txt` pins these
+versions, because the recorded seeds of the Reidemeister witnesses refer to spherogram's simplification routine.
 
-`check.py` prints, for every step, the method that decided it. In all certificates of this repository every step is
-decided by Reidemeister moves (spherogram's simplification routine, or Regina's exhaustive rewriting).
-`check_cert.py` is the second, geometric check of the main certificate (SnapPy isometries, knot Floer homology).
-
-## Files of the paper
-
-- `paper/`: the LaTeX source `paper.tex`, a Japanese translation `paper_ja.tex` (LuaLaTeX), the bibliography
-  `refs.bib` (style `amsalpha`; `paper.bbl` and `paper_ja.bbl` are included), and the two figure files;
-  `paper_geoms.py`, `paper_fig.py`, `paper_atlas_tex.py` (with `move_types.json`) produce the diagrams of Figures 3 and 4
-  from the certificate.
-- `video_en/`: the two modules of the animation pipeline with English captions (see `video_en/README.md`).
-
-The rest of this file describes the programs in the order in which they were written.
+The rest of this file describes the programs of the first version in the order in which they were written.
 
 ---
 

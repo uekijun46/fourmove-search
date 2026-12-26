@@ -4,7 +4,7 @@
 \usepackage{booktabs,array,graphicx,tikz}
 \usetikzlibrary{calc}
 \usepackage[T1]{fontenc}
-\usepackage{enumitem}
+\usepackage{enumitem,needspace}
 \usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black,linktoc=page]{hyperref}
 \usepackage[capitalize,nameinlink]{cleveref}
 
@@ -104,20 +104,23 @@
   \draw[kn] (0.25,\yt) .. controls (0.25,\yt+0.6) and (1.1,\yt+0.6) .. (1.1,\ym)
             .. controls (1.1,-0.6) and (0.25,-0.6) .. (0.25,0);}
 
-% one cell of the atlas (\cref{fig:atlas}): #1 = i, #2 = number of crossings, #3 = name of the knot, #4 = type and sign of the move
+% one cell of the atlas (\cref{fig:atlas}): #1 = i, #2 = number of crossings, #3 = name of the knot, #4 = half twists and type of the move
 \newcommand{\atlascell}[4]{%
-  \begin{minipage}[t]{0.185\textwidth}\centering\fontsize{7}{8.4}\selectfont
-  $D_{#1}$ (#2 cr.)#3\\[1.5pt]
+  \begin{minipage}[t]{0.158\textwidth}\centering\fontsize{7.5}{9}\selectfont
+  $E_{#1}$ (#2 cr.)\\[1pt]
   \includegraphics[width=\linewidth,page=#1]{atlas_cells.pdf}\\[0.5pt]
-  move #1: #4
+  #4\\ #3\strut
   \end{minipage}}
 
 \newcommand{\Z}{\mathbb{Z}}
 \newcommand{\C}{\mathbb{C}}
 \newcommand{\unknot}{U}
 \newcommand{\cab}[2]{C_{#1,#2}}
-\newcommand{\nSph}{108452}\newcommand{\nReg}{38304}\newcommand{\nRegMid}{344}
 \newcommand{\fillin}[1]{\textcolor{red}{[#1]}}
+% the three addresses to be filled in before submission
+\newcommand{\codedoi}{\fillin{Zenodo DOI}}
+\newcommand{\videodoi}{\fillin{Zenodo DOI of the video}}
+\newcommand{\videourl}{\fillin{URL of the video}}
 \newcommand{\fmove}{\overset{4}{\longleftrightarrow}}
 \DeclareMathOperator{\vol}{vol}
 \DeclareMathOperator{\Arf}{Arf}
@@ -126,41 +129,39 @@
 \author{Jun Ueki}
 \address{Department of Mathematics, Ochanomizu University, 2-1-1 Otsuka, Bunkyo-ku, Tokyo 112-8610, Japan}
 \email{uekijun46@gmail.com}
-\date{December 22, 2026}
+\date{December 26, 2026}
 \subjclass[2020]{Primary 57K10; Secondary 57K14, 57-08}
 \keywords{4-move, Nakanishi's conjecture, cable knot, figure-eight knot, computer search}
 
+\renewcommand{\floatpagefraction}{0.6}\renewcommand{\topfraction}{0.9}\renewcommand{\textfraction}{0.08}
 \begin{document}
 
 \begin{abstract}
 A 4-move inserts four half twists between two arcs of a knot diagram that run side by side.
 In 1979, Nakanishi conjectured that every knot can be changed into the trivial knot by 4-moves.
 The 2-cable of the figure-eight knot, a knot with 17 crossings, has been regarded as the smallest potential counterexample.
-We show that this knot is changed into the trivial knot by an explicit sequence of 27 four-moves.
-The sequence was found by a computer search, and each step is certified by Reidemeister moves that a short program replays.
-With the same method, we verify the conjecture for all prime knots with at most 14 crossings and for all 2-cables of the torus knot $T(2,5)$.
-We also record that our searches did not succeed for the 2-cables of the knot $5_2$, and we describe how this case differs.
+We show that this knot is changed into the trivial knot by an explicit sequence of 21 four-moves, none of which raises the number of crossings.
+The sequence was found by a computer search.
+All moves are recorded and are checked by a short program, and an animation shows them.
+With the same method, we verify the conjecture for all prime knots with at most 14 crossings and for all 2-cables of the torus knots $T(2,5)$ and $T(2,7)$.
+In contrast, the same searches did not unknot the 2-cables of the knot $5_2$; we report what we tried and how this case differs.
 \end{abstract}
 
 \maketitle
-\tableofcontents
+% \tableofcontents   % omitted in this short paper; with linktoc=page, only the page numbers are links
 
 \section{Introduction}\label{sec:intro}
 
-\subsection{The 4-move}
-Let $K$ be a knot in $S^3$ and let $D$ be a diagram of $K$.
-Consider a disk in the plane that meets $D$ in two arcs without crossings.
-A \emph{4-move} on $D$ replaces these two arcs by four half twists, or it replaces four half twists by two such arcs (\cref{fig:4move}, left).
-The move does not use an orientation of $K$.
-Two half twists of opposite signs cancel by a Reidemeister~II move.
-Hence, for every integer $k$, a 4-move changes a twist region with $k$ half twists into a twist region with $k-4$ half twists, where a negative number means half twists of the opposite sign.
-\Cref{fig:4move} also shows the cases $k=3$ and $k=2$; in the case $k=2$, the move reverses both crossings of a clasp.
-Two knots are \emph{4-move equivalent} if a diagram of one is changed into a diagram of the other by a finite sequence of 4-moves and Reidemeister moves.
-A knot is \emph{4-move trivial} if it is 4-move equivalent to the trivial knot.
+A \emph{4-move} on a diagram of a knot replaces two arcs that run side by side by four half twists, or it replaces four half twists by two such arcs (\cref{fig:4move}, left).
+A knot is \emph{4-move trivial} if a diagram of it is changed into a diagram of the trivial knot by a finite sequence of 4-moves and Reidemeister moves.
+
+\begin{conjecture}[Nakanishi, 1979; see {\cite[Conjecture~A]{Nakanishi84}, \cite[Conjecture~A]{NakanishiSuzuki}, \cite[Problem~1.59(3)]{Kirby}, \cite{Przytycki16}}]\label{conj:nakanishi}
+Every knot is 4-move trivial.
+\end{conjecture}
 
 \begin{figure}[ht]
 \centering
-\begin{tikzpicture}[scale=1.05]
+\begin{tikzpicture}[scale=0.95]
   \begin{scope}[xshift=0cm] \vtwist{0}{0}{4}{1} \node at (1.0,1) {$\fmove$}; \vzero{2.0}{0}{2}\end{scope}
   \begin{scope}[xshift=5.0cm] \vtwist{0}{0.25}{3}{1} \node at (1.0,1) {$\fmove$}; \vtwist{2.0}{0.75}{1}{-1}\end{scope}
   \begin{scope}[xshift=10.0cm] \vtwist{0}{0.5}{2}{1} \node at (1.0,1) {$\fmove$}; \vtwist{2.0}{0.5}{2}{-1}\end{scope}
@@ -169,7 +170,49 @@ A knot is \emph{4-move trivial} if it is 4-move equivalent to the trivial knot.
 \label{fig:4move}
 \end{figure}
 
-The first two knots of the table are 4-move trivial in a visible way (\cref{fig:examples}; see also \cite[Fig.~1]{KT}).
+The conjecture is known for all knots with at most 12 crossings \cite{DJKS}.
+Cables of small knots have served as test cases.
+In 1999, Askitas showed that the 2-cable of the trefoil, then the smallest known unsolved case \cite[Problem~1.59(3)]{Kirby}, is 4-move trivial, and he proposed the 2-cables of the figure-eight knot as the most likely simplest counterexamples \cite{Askitas99}.
+The 2-cable of the figure-eight knot is still described as the smallest open case in \cite{Askitas26}.
+
+\begin{theorem}\label{thm:main}
+For every odd integer $q$, the $(2,q)$-cable of the figure-eight knot is 4-move trivial.
+\end{theorem}
+
+The proof is an explicit sequence of 21 four-moves that changes a 17-crossing diagram of the $(2,-1)$-cable into a diagram of the trivial knot (\cref{fig:atlas}).
+Between two 4-moves, the diagram is changed by at most four moves in which one arc slides above or below the rest of the diagram.
+No diagram of the sequence has more than 18 crossings, and no 4-move of the sequence raises the number of crossings.
+All moves are recorded in a file, and a short program checks them one by one; this verification is combinatorial and does not use knot theory software.
+An animation shows all of these moves \cite{UekiVideo}.
+The sequence was found by a computer search with AI tools, and the proof does not depend on how it was found.
+The same method gives the following.
+
+\begin{theorem}\label{thm:further}
+The following two statements hold.\nopagebreak
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*,nosep]
+\item\label{item:tables} Every prime knot with at most 14 crossings is 4-move trivial.
+Hence every connected sum of such knots is 4-move trivial.
+\item\label{item:T25} For every odd integer $q$, the $(2,q)$-cables of the torus knots $T(2,5)$ and $T(2,7)$ are 4-move trivial.
+\end{enumerate}
+\end{theorem}
+
+In contrast, the same searches did not unknot the 2-cables of the knot $5_2$, the twist knot that follows the figure-eight knot, although they examined more than ten million diagrams.
+We report these searches in \cref{sec:five-two}; the 2-cables of $5_2$ are a natural next test case for the conjecture.
+
+\Cref{sec:background} gives the background on the 4-move and on the conjecture.
+\Cref{sec:sequence,sec:verification} contain the complete proof of \cref{thm:main}: the sequence of moves and its verification.
+The later sections can be read independently of each other: \cref{sec:observations} contains observations on the sequence and describes the search, \cref{sec:further} proves \cref{thm:further}, and \cref{sec:five-two} is the report on the 2-cables of $5_2$.
+
+\section{The 4-move and the conjecture}\label{sec:background}
+
+\subsection{The 4-move}\label{subsec:fourmove}
+In the definition of a 4-move, the two arcs are the intersection of the diagram with a disk in the plane that contains no crossing, and the move does not use an orientation of the knot.
+Two half twists of opposite handedness cancel by a Reidemeister~II move.
+Hence, for every integer $k$, a 4-move changes a twist region with $k$ half twists into a twist region with $k-4$ half twists, where a negative number means half twists of the opposite handedness.
+\Cref{fig:4move} also shows the cases $k=3$ and $k=2$; in the case $k=2$, the move reverses both crossings of a clasp.
+Two knots are \emph{4-move equivalent} if a diagram of one is changed into a diagram of the other by a finite sequence of 4-moves and Reidemeister moves.
+
+The first two knots of the table show how the move works (\cref{fig:examples}; see also \cite[Fig.~1]{KT}).
 The trefoil $3_1$ is the closure of a twist region with three half twists, and the 4-move with $k=3$ changes it into a diagram of the trivial knot $\unknot$ with one crossing.
 The figure-eight knot $4_1$ has a diagram that consists of two twist regions with two half twists each.
 If we reverse one of them by the 4-move with $k=2$, then we obtain a diagram of the trefoil.
@@ -178,7 +221,7 @@ Kanenobu and Takioka \cite{KT} define the \emph{4-move unknotting number} $u_4(K
 
 \begin{figure}[ht]
 \centering
-\begin{tikzpicture}[scale=1.05]
+\begin{tikzpicture}[scale=0.95]
   \begin{scope}[xshift=0cm]\claspknot{2}{1}\node at (0,-1.05) {$4_1$};\end{scope}
   \node at (2.15,0.9) {$\fmove$};
   \begin{scope}[xshift=4.3cm]\claspknot{2}{-1}\end{scope}
@@ -195,36 +238,31 @@ The analogous moves with fewer half twists are well understood.
 A 2-move is a crossing change, so every knot is changed into the trivial knot by 2-moves.
 The corresponding conjecture for 3-moves, due to Montesinos and Nakanishi, concerns links, and it was disproved by D\k{a}bkowski and Przytycki \cite{DP3move}.
 
-\begin{conjecture}[Nakanishi, 1979; see {\cite[Conjecture~A]{Nakanishi84}, \cite[Conjecture~A]{NakanishiSuzuki}, \cite[Problem~1.59(3)]{Kirby}, \cite{Przytycki16}}]\label{conj:nakanishi}
-Every knot is 4-move trivial.
-\end{conjecture}
+\subsection{The conjecture and cables}\label{subsec:history}
+Besides the knots with at most 12 crossings, \cref{conj:nakanishi} is known for 2-algebraic knots (the algebraic knots in the sense of Conway) and for knots that are closures of 3-braids \cite[\S3]{Przytycki16}.
+Here and below, a \emph{2-cable} of a knot is a $(2,q)$-cable for an odd integer $q$ (\cref{subsec:cables}).
+In the problem list of Kirby, a 2-cable of the trefoil is recorded as the smallest known unsolved case, with the attribution ``Nakanishi 1994'' \cite[Problem~1.59(3)]{Kirby}; according to \cite[\S3]{Przytycki16}, Nakanishi suspected at that time that this knot could not be simplified by 4-moves.
+After his reduction of this knot \cite{Askitas99}, Askitas gave a version of the reduction for tangles, which shows that every 2-cable of a connected sum of trefoils is 4-move trivial \cite[Corollary~1.2]{Askitas99b}.
 
-The conjecture is known for all knots with at most 12 crossings \cite{DJKS}, for 2-algebraic knots (the algebraic knots in the sense of Conway), and for knots that are closures of 3-braids \cite[\S3]{Przytycki16}.
-For links, Kawauchi asked whether two link-homotopic links are always 4-move equivalent.
+For 4-moves on links, Kawauchi asked whether two link-homotopic links are always 4-move equivalent.
 D\k{a}bkowski and Przytycki answered this question in the negative: using Burnside groups, they showed that a certain link with three components that is link-homotopic to the trivial link is not 4-move equivalent to a trivial link \cite{DabkowskiPrzytycki}.
 No obstruction is known for knots.
 Guerville-Ball\'e and Viu-Sos showed that every invariant of knots that factors through the fundamental group of the complement and is preserved by 4-moves takes the same value on all knots \cite{GuervilleViuSos}.
 
-\subsection{The main result}
-Cables of small knots have served as test cases.
-In the problem list of Kirby, a 2-cable of the trefoil is recorded as the smallest known unsolved case of the conjecture, with the attribution ``Nakanishi 1994'' \cite[Problem~1.59(3)]{Kirby}.
-According to \cite[\S3]{Przytycki16}, Nakanishi suspected at that time that this knot could not be simplified by 4-moves.
-Askitas showed in 1999 that this knot is 4-move trivial \cite{Askitas99}.
-He then gave a version of his reduction for tangles, which shows that every 2-cable of a connected sum of trefoils is 4-move trivial \cite[Corollary~1.2]{Askitas99b}.
-In \cite{Askitas99}, he also proposed the 2-cables of the figure-eight knot as the most likely simplest counterexamples.
-The $(2,1)$-cable is named as this example in \cite[\S3]{Przytycki16}, and the 2-cable of the figure-eight knot is still described as the smallest open case in \cite{Askitas26}.
-The $(2,1)$-cable has a diagram with 17 crossings, and 17 is its crossing number: every satellite knot with at most 16 crossings is a satellite of the trefoil \cite[p.~43]{HTW}, whereas the only companion of this cable is $4_1$.
-The purpose of this paper is to prove the following.
+\section{The 21 moves}\label{sec:sequence}
 
-\begin{theorem}\label{thm:main}
-The $(2,-1)$-cable of the figure-eight knot, and hence also its mirror image, the $(2,1)$-cable, is 4-move trivial.
-More precisely, the 17-crossing diagram $D_1$ of $\cab{2}{-1}(4_1)$ in \cref{fig:d1} is changed into a diagram of the trivial knot by a sequence of 27 four-moves and Reidemeister moves.
-Each of these 4-moves is performed on a diagram with at most 18 crossings, so every diagram of the sequence has at most 22 crossings.
-\end{theorem}
+\subsection{The cable}\label{subsec:cables}
+Let $K$ be a knot and let $q$ be an odd integer.
+Let $\mu$ be a meridian and let $\lambda$ be a preferred longitude on the boundary of a tubular neighborhood of $K$.
+The \emph{$(2,q)$-cable} $\cab{2}{q}(K)$ of $K$ is the simple closed curve on this boundary in the homology class $2\lambda+q\mu$.
+Concretely, let $D$ be a diagram of $K$ with $c$ crossings and writhe $w$.
+Draw a second copy of $D$ alongside $D$, and insert $q-2w$ half twists between the two copies.
+The result is a diagram of $\cab{2}{q}(K)$ with $4c+|q-2w|$ crossings; we call it a \emph{double} of $D$.
+Here the two strands of the cable are oriented in the same direction, and a positive number of half twists means half twists with positive crossings.
 
-\begin{corollary}\label{cor:allq}
-For every odd integer $q$, the $(2,q)$-cable of the figure-eight knot is 4-move trivial.
-\end{corollary}
+\begin{lemma}\label{lem:allq}
+If the knot $\cab{2}{-1}(4_1)$ is 4-move trivial, then every 2-cable of $4_1$ is 4-move trivial.
+\end{lemma}
 
 \begin{proof}
 The mirror image of a 4-move is a 4-move, so if a knot is 4-move trivial, then so is its mirror image.
@@ -233,180 +271,298 @@ A 4-move between the two strands of a $(2,q)$-cable changes it into the $(2,q+4)
 Since every odd integer is congruent to $1$ or $-1$ modulo $4$, the claim follows.
 \end{proof}
 
-The sequence of 27 moves was found by a computer search (\cref{sec:search}).
-The proof of \cref{thm:main} is the sequence itself (\cref{sec:sequence}) together with its verification (\cref{sec:verification}): for each step, the diagram produced by the 4-move is changed into the next diagram of the sequence by Reidemeister moves, and a short program replays these moves.
-This verification is combinatorial and does not use numerical computation.
-As a second check, we compare the hyperbolic structures of the knot exteriors with SnapPy \cite{SnapPy} (\cref{rem:geometric}).
-The certificate, the programs, and an animation of the whole sequence are publicly available (\cref{sec:files}).
-
-We do not have a conceptual explanation of the sequence.
-The first 20 moves keep the diagram at 17 or 18 crossings, with one exception of 15 crossings, and pass through 19 hyperbolic knots that SnapPy does not identify with any knot with at most 14 crossings; only the last 7 moves go down through knots in the tables (\cref{tab:moves}).
-In terms of the 4-move unknotting number, we obtain $3\le u_4(\cab{2}{\pm1}(4_1))\le 27$ (\cref{rem:u4}).
-
-\subsection{Further results}
-The same programs give certificates for other knots (\cref{sec:further}).
-The following two statements are proved in this way.
-
-\begin{proposition}\label{prop:thirteen}
-Every prime knot with at most 14 crossings is 4-move trivial.
-Hence every connected sum of such knots is 4-move trivial.
-\end{proposition}
-
-\begin{proposition}\label{prop:T25}
-For every odd integer $q$, the $(2,q)$-cable of the torus knot $T(2,5)$ is 4-move trivial.
-\end{proposition}
-
-For the knots with at most 12 crossings, the statement of \cref{prop:thirteen} is known \cite{Przytycki16,DJKS}.
-We include these knots so that every certificate of this paper leads to the trivial knot through certificates that the same program checks.
-For the 2-cables of $T(2,5)$, Askitas reported in \cite{Askitas99} that he had unknotted them by 4-moves; the moves are not given there (\cref{subsec:cables-torus}).
-
-Among the twist knots, the one that follows $4_1$ is $5_2$.
-We were not able to decide whether the 2-cables of $5_2$ are 4-move trivial: several searches, with different scores and with larger sets of targets, did not find a sequence.
-Unsuccessful searches are rarely recorded, so we describe what we tried and what we observed in \cref{rem:five-two}.
-
-\section{Conventions}\label{sec:conventions}
-
-\subsection{Cables}\label{subsec:cables}
-Let $K$ be a knot and let $q$ be an odd integer.
-Let $\mu$ be a meridian and let $\lambda$ be a preferred longitude on the boundary of a tubular neighborhood of $K$.
-The \emph{$(2,q)$-cable} $\cab{2}{q}(K)$ of $K$ is the simple closed curve on this boundary in the homology class $2\lambda+q\mu$.
-Concretely, let $D$ be a diagram of $K$ with $c$ crossings and writhe $w$.
-Draw a second copy of $D$ alongside $D$, and insert $q-2w$ half twists between the two copies.
-The result is a diagram of $\cab{2}{q}(K)$ with $4c+|q-2w|$ crossings.
-Here the two strands of the cable are oriented in the same direction, and a positive number of half twists means half twists with positive crossings.
-
-The standard 4-crossing diagram of $4_1$ has writhe $0$.
-Hence $\cab{2}{\pm1}(4_1)$ has a diagram with $4\cdot 4+1=17$ crossings.
-We use the following braid description, with the convention that each generator $\sigma_i$ of a braid group is a positive crossing.
-Let $\beta=\sigma_1\sigma_2^{-1}\sigma_1\sigma_2^{-1}\in B_3$, whose closure is $4_1$.
-Replacing each generator $\sigma_i^{\pm1}$ by the 4-strand braid $(\sigma_{2i}\sigma_{2i-1}\sigma_{2i+1}\sigma_{2i})^{\pm1}$ gives a braid $\beta^{(2)}\in B_6$, in which every strand of $\beta$ is doubled.
-Since $\beta$ has writhe $0$, the closure of $\beta^{(2)}\sigma_1$ is $\cab{2}{1}(4_1)$.
-The knot of \cref{thm:main} is the closure of the mirror image of $\beta^{(2)}\sigma_1$, that is, of the braid
-\begin{equation}\label{eq:braid}
-\overline{\beta^{(2)}\sigma_1}
-=\sigma_2^{-1}\sigma_1^{-1}\sigma_3^{-1}\sigma_2^{-1}\,\sigma_4\sigma_5\sigma_3\sigma_4\,\sigma_2^{-1}\sigma_1^{-1}\sigma_3^{-1}\sigma_2^{-1}\,\sigma_4\sigma_5\sigma_3\sigma_4\,\sigma_1^{-1}\in B_6 .
-\end{equation}
-Since $4_1$ is amphichiral, this knot is $\cab{2}{-1}(4_1)$.
-The diagram $D_1$ of \cref{fig:d1} is obtained from the closure of the braid \cref{eq:braid} by two Reidemeister~III moves.
+A 4-crossing diagram of $4_1$ has writhe $0$.
+Hence the double of such a diagram with one half twist with a negative crossing is a diagram of $\cab{2}{-1}(4_1)$ with $4\cdot 4+1=17$ crossings.
+The number 17 is the crossing number of this knot: every satellite knot with at most 16 crossings is a satellite of the trefoil \cite[p.~43]{HTW}, whereas the only companion of this cable is $4_1$.
+The sequence of moves starts at the diagram $D_1$ on the right of \cref{fig:d1}, which is a double of this kind.
+\Cref{subsec:reidemeister} contains a second description of this knot, as the closure of a braid, which is used in the verification.
 
 \begin{figure}[ht]
 \centering
-\includegraphics[width=0.58\textwidth]{d1.pdf}
-\caption{The starting diagram $D_1$ of $\cab{2}{-1}(4_1)$ (17 crossings).
-The first 4-move is applied between the two red edges, which lie on a common face.
+\includegraphics[width=0.96\textwidth]{cable.pdf}
+\caption{The starting diagram.
+Left: a 4-crossing diagram of the figure-eight knot $4_1$.
+Middle: its double with one half twist (in the circle), a diagram of $\cab{2}{-1}(4_1)$ with 17 crossings.
+Right: the starting diagram $D_1$. It is the middle diagram after an isotopy of the plane that moves the two strands apart.
 At each crossing, the under strand is drawn with a gap.}
 \label{fig:d1}
 \end{figure}
 
-\subsection{Diagrams and 4-moves as combinatorial data}\label{subsec:data}
+\subsection{Arc moves}\label{subsec:arcs}
+Between the 4-moves, we change a diagram by moves of the following kind.
+An \emph{over-arc} of a diagram is an arc of the diagram without self-crossings that begins and ends at points that are not crossings and that is the over strand at each crossing through which it passes.
+An \emph{under-arc} is defined in the same way with ``under'' in the place of ``over''.
+An \emph{arc move} replaces an over-arc by another over-arc with the same endpoints, or an under-arc by another under-arc with the same endpoints, and does not change the rest of the diagram.
+
+An arc move does not change the knot.
+Indeed, we can lift an over-arc above the rest of the knot, move it there to the lift of the new over-arc, and put it down.
+Hence an arc move is a composition of Reidemeister moves.
+For example, a Reidemeister~III move is an arc move in which an over-arc with two crossings is replaced by another over-arc with two crossings.
+An arc move is easy to see in a picture, since only one arc moves and it stays above or below everything else; this is why we state the sequence in terms of arc moves.
+
+\subsection{The first two steps}\label{subsec:first}
+\Cref{fig:move1} shows the beginning of the sequence.
+In the diagram $D_1$, the red arc is an over-arc with three crossings.
+An arc move replaces it by another over-arc with three crossings, and the result is a diagram $E_1$ with 17 crossings.
+In $E_1$, the red strand and the blue strand form a twist region with two half twists.
+The first 4-move is applied to this twist region.
+This is the case $k=2$ of \cref{fig:4move}: the move reverses the two crossings of the twist region and does not change the rest of the diagram.
+The result is the diagram $D_2$.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.96\textwidth]{move1.pdf}
+\caption{The beginning of the sequence.
+From left to right: the diagram $D_1$ with an over-arc in red; the diagram $E_1$ after the arc move, with the two strands of a twist region in red and blue; the diagram $D_2$ after the first 4-move, in which the two crossings between the red and the blue strand are reversed.}
+\label{fig:move1}
+\end{figure}
+
+\subsection{The sequence}\label{subsec:sequence}
+The sequence continues in the same way.
+It consists of diagrams
+\[
+D_1,\ E_1,\ D_2,\ E_2,\ \dots,\ D_{21},\ E_{21},\ D_{22},
+\]
+where $D_i$ is changed into $E_i$ by arc moves and $E_i$ is changed into $D_{i+1}$ by one 4-move, for each $i\in\{1,\dots,21\}$.
+\Cref{fig:atlas} shows the diagrams $E_1,\dots,E_{21}$.
+In each diagram $E_i$, the red strand and the blue strand form a twist region with $k_i\in\{2,3,4\}$ half twists, and the $i$-th 4-move replaces these half twists by $k_i-4$ half twists.
+We say that a twist region is \emph{right-handed} if its crossings are positive when its two strands are oriented in the same direction along the region, and \emph{left-handed} otherwise; this does not depend on the choice of the direction.
+The $i$-th 4-move replaces a right-handed twist region by a left-handed one and conversely, except for $k_{21}=4$, where no half twist remains.
+
+\begin{proposition}\label{prop:sequence}
+Let $r_1,\dots,r_{21}$ be the numbers $1,1,3,1,1,4,2,2,1,0,3,1,1,0,2,0,2,0,2,0,2$.
+For each $i\in\{1,\dots,21\}$, the diagram $D_i$ is changed into the diagram $E_i$ by $r_i$ arc moves, and $E_i$ is changed into $D_{i+1}$ by one 4-move.
+The diagram $D_{22}$ has one crossing, and it is changed into the diagram without crossings by one Reidemeister~I move.
+All diagrams $D_i$ and $E_i$, and all diagrams between the arc moves, have at most 18 crossings.
+\end{proposition}
+
+\Cref{prop:sequence} is proved in \cref{sec:verification}.
+In total, there are 21 four-moves and 29 arc moves.
+We have $k_i=2$ for sixteen values of $i$, $k_i=3$ for four values, and $k_i=4$ only for $i=21$.
+Hence no 4-move of the sequence raises the number of crossings.
+One of the arc moves from $D_3$ to $E_3$ raises it from 17 to 18, and this is the only step of the sequence that raises it.
+
+\begin{proof}[Proof of \cref{thm:main}]
+By \cref{prop:sequence}, the knot of the diagram $D_1$ is 4-move trivial.
+This knot is $\cab{2}{-1}(4_1)$, so the claim follows from \cref{lem:allq}.
+\end{proof}
+
+\begin{figure}[p]
+\centering
+\atlascell{1}{17}{}{$2\to-2$, anti}\hfill\atlascell{2}{17}{}{$2\to-2$, anti}\hfill\atlascell{3}{18}{}{$2\to-2$, anti}\hfill\atlascell{4}{18}{}{$2\to-2$, anti}\hfill\atlascell{5}{18}{}{$2\to-2$, par}\hfill\atlascell{6}{18}{}{$2\to-2$, anti}%
+\par\vspace{6pt}
+\atlascell{7}{18}{}{$2\to-2$, anti}\hfill\atlascell{8}{18}{}{$2\to-2$, par}\hfill\atlascell{9}{18}{}{$2\to-2$, par}\hfill\atlascell{10}{18}{}{$2\to-2$, anti}\hfill\atlascell{11}{18}{}{$3\to-1$, par}\hfill\atlascell{12}{16}{}{$2\to-2$, anti}%
+\par\vspace{6pt}
+\atlascell{13}{16}{}{$3\to-1$, par}\hfill\atlascell{14}{14}{K13n2293}{$2\to-2$, anti}\hfill\atlascell{15}{13}{K13n3431}{$3\to-1$, par}\hfill\atlascell{16}{11}{K11n143}{$2\to-2$, par}\hfill\atlascell{17}{10}{$9_{47}$}{$2\to-2$, par}\hfill\atlascell{18}{10}{$10_{136}$}{$2\to-2$, anti}%
+\par\vspace{6pt}
+\atlascell{19}{9}{$9_{44}$}{$3\to-1$, par}\hfill\atlascell{20}{7}{$7_6$}{$2\to-2$, anti}\hfill\atlascell{21}{5}{$T(2,5)$}{$4\to0$, par}\hfill\makebox[0.158\textwidth]{}\hfill\makebox[0.158\textwidth]{}\hfill\makebox[0.158\textwidth]{}%
+\caption{The diagrams $E_1,\dots,E_{21}$ of the sequence, with their numbers of crossings.
+In each picture, the red strand and the blue strand form the twist region to which the $i$-th 4-move is applied, and $k\to k-4$ below the picture gives the numbers of half twists before and after the move.
+The words ``anti'' and ``par'' give the type of the move (\cref{subsec:types}); they are not needed for the proof.
+A program checked that each drawing is isomorphic to $E_i$.}
+\label{fig:atlas}
+\end{figure}
+
+SnapPy \cite{SnapPy} identifies the knots of $E_{14},\dots,E_{20}$ with knots of the tables, whose names are given in \cref{fig:atlas}, and it does not identify any of the knots of $E_2,\dots,E_{13}$ with a knot with at most 14 crossings.
+These identifications are numerical, and they are not used in the proof.
+In this sense, the first 13 four-moves lead from the cable to a knot of the tables, and the last 8 four-moves lead from there to the trivial knot.
+
+\section{Verification}\label{sec:verification}
+
+\subsection{The recorded moves and the checking program}\label{subsec:reidemeister}
 A knot diagram with $n$ crossings is stored as a \emph{slot adjacency}.
 Each crossing $c\in\{0,\dots,n-1\}$ has four slots $0,1,2,3$ in counterclockwise order, and the strand through the slots $0$ and $2$ is the under strand.
-A pair $(c,i)$ of a crossing $c$ and a slot $i\in\{0,1,2,3\}$ is called a \emph{dart}.
-An involution $\operatorname{adj}$ on the set of darts records which dart is joined to which by an edge of the diagram.
-A \emph{face} of the diagram is an orbit of the map $(c,i)\mapsto(c',i'+1 \bmod 4)$, where $(c',i')=\operatorname{adj}(c,i)$: if we walk along the edge that starts at $(c,i)$ and then turn to the next slot, then we trace the boundary of a face.
-Two diagrams are \emph{isomorphic} if there is a bijection between their sets of darts that respects the crossings, the cyclic order of the slots, the under strands, and the map $\operatorname{adj}$.
-Isomorphic diagrams differ by an orientation-preserving homeomorphism of the sphere.
+A pair $(c,j)$ of a crossing $c$ and a slot $j\in\{0,1,2,3\}$ is called a \emph{dart}.
+An involution on the set of darts records which dart is joined to which by an edge of the diagram.
+Two diagrams are \emph{isomorphic} if there is a bijection between their sets of darts that respects the crossings and this involution and that satisfies one of the following two conditions: it respects the cyclic order of the slots and the under strands, or it reverses the cyclic order of the slots and exchanges the under strands and the over strands.
+In the first case, the two diagrams differ by an orientation-preserving homeomorphism of the sphere; in the second case, they are the same diagram on the sphere, seen from its two sides, up to such a homeomorphism.
+Hence isomorphic diagrams represent the same knot.
 
-A 4-move is specified by two darts $d_1,d_2$ that lie on a common face and by a sign $\varepsilon\in\{+1,-1\}$.
-The two edges that start at $d_1$ and $d_2$ are arcs on the boundary of that face.
-The move cuts them and inserts four half twists of the same handedness between them, inside the face, as in \cref{fig:4move}; the two values of $\varepsilon$ give the two mirror-image twist regions.
-This is the function \texttt{insert\_twist} of our program.
-After the move, the diagram is simplified by Reidemeister moves.
-For this we use the simplification routine of \texttt{spherogram}, which is a part of SnapPy \cite{SnapPy}.
-The next diagram $D_{i+1}$ of the sequence is the simplified diagram.
+For the verification, the starting diagram is described by a braid, with the convention that each generator $\sigma_j$ of a braid group is a positive crossing.
+Let $\beta=\sigma_1\sigma_2^{-1}\sigma_1\sigma_2^{-1}\in B_3$, whose closure is $4_1$.
+Replacing each generator $\sigma_j^{\pm1}$ by the 4-strand braid $(\sigma_{2j}\sigma_{2j-1}\sigma_{2j+1}\sigma_{2j})^{\pm1}$ gives a braid $\beta^{(2)}\in B_6$, in which every strand of $\beta$ is doubled.
+Since $\beta$ has writhe $0$, the closure of $\beta^{(2)}\sigma_1$ is $\cab{2}{1}(4_1)$.
+Its mirror image is the closure of the braid
+\begin{equation}\label{eq:braid}
+\sigma_2^{-1}\sigma_1^{-1}\sigma_3^{-1}\sigma_2^{-1}\,\sigma_4\sigma_5\sigma_3\sigma_4\,\sigma_2^{-1}\sigma_1^{-1}\sigma_3^{-1}\sigma_2^{-1}\,\sigma_4\sigma_5\sigma_3\sigma_4\,\sigma_1^{-1}\in B_6 ,
+\end{equation}
+and since $4_1$ is amphichiral, this closure is $\cab{2}{-1}(4_1)$.
+
+The sequence is recorded in a file of the repository \cite{UekiCode}.
+This file contains the braid word \cref{eq:braid}, the slot adjacency of the closure of this braid, and a list of moves.
+The first move is an arc move that changes this closure into $D_1$; after it, the file contains the moves of \cref{prop:sequence}.
+A 4-move on a twist region with $k$ half twists is recorded as the insertion of four half twists of the opposite handedness between two edges on a common face, followed by $k$ Reidemeister~II moves.
+The checking program reads this file, starts from the first diagram, carries out the moves one after another, and performs the following checks.
+
+\begin{enumerate}
+\item The first diagram is isomorphic to the closure of the braid \cref{eq:braid}.
+\item After each move, the diagram is a connected planar diagram of a knot.
+\item For each insertion of four half twists, the two edges lie on a common face.
+\item For each Reidemeister move of type~I or~II, the face that disappears has one edge, or it has two edges and one of them is over at both crossings.
+\item For each arc move, the file contains the new diagram, and the two arcs are over at all their crossings, or both are under at all their crossings. If we erase the old arc from the old diagram and the new arc from the new diagram and mark the endpoints of the arcs, then the two results are isomorphic by a bijection that respects the marks.
+\item The last diagram has no crossings.
+\end{enumerate}
+All checks pass.
+This proves \cref{prop:sequence}; by the check~(1), the knot of $D_1$ is $\cab{2}{-1}(4_1)$.
+No diagram in the file has more than 22 crossings; the largest ones occur while a 4-move is carried out.
+
+The checking program has about 200 lines, and it uses only the standard library of Python.
+It does not use numerical computation, random numbers, or knot theory software, and it does not use the programs with which the moves were found.
+The same program checks all other sequences of this paper (\cref{sec:further}).
+
+\subsection{The animation}\label{subsec:animation}
+The animation \cite{UekiVideo} shows the sequence in about five minutes.
+After a short scene that explains the 4-move, it begins with the 4-crossing diagram of the figure-eight knot on the left of \cref{fig:d1}; two parallel strands with one half twist appear along the diagram, and they move apart until $D_1$ is reached.
+Then it shows the 21 four-moves and the 29 arc moves between them.
+In each arc move, one arc slides above or below the rest of the diagram, which is fixed.
+In a 4-move with $k_i=2$, the two strands are drawn in two colors, and the strand on top changes at both crossings at the same time.
+In a 4-move with $k_i\ge3$, the two strands are cut at one end of the twist region, this end is turned by two full turns, and the strands are joined again.
+Between the moves, an isotopy of the plane brings the diagram into a position in which the next move is easier to see.
+Hence a reader can follow a proof of \cref{thm:main} step by step without a program.
+
+A program compared the animation with the recorded sequence: it reads the diagrams off the curves that are drawn, and $D_1$ and the diagrams after all arc moves and all 4-moves occur in the order of the sequence.
+
+\begin{remark}[A further check]\label{rem:geometric}
+We also compared the knots before and after each step in another way.
+A second program computes the result of each 4-move with a different implementation, and it compares this result with $D_{i+1}$, and $D_i$ with $E_i$.
+The comparison uses the hyperbolic structures of the exteriors, computed by SnapPy; in the four cases in which the knot is not hyperbolic, it uses knot Floer homology.
+All comparisons agree.
+The isometry test of SnapPy is numerical, so we regard this as a confirmation and not as a part of the proof.
+\end{remark}
+
+\section{Observations on the sequence}\label{sec:observations}
+
+We do not have a conceptual explanation of the sequence of 21 moves.
+This section records what we observed.
+First, a value of the Alexander polynomial shows that a 2-cable of $4_1$ cannot be changed into the trivial knot only by 4-moves between two arcs with the same direction; hence the sequence must use 4-moves between two arcs with opposite directions, and it leaves the cable structure at the first move (\cref{subsec:types}).
+Second, the sequence has two parts: a part at 16 to 18 crossings, in which the hyperbolic volume rises and then stays at a high level, and a part that goes down through knots of the tables (\cref{subsec:shape}).
+We also describe how the sequence was found (\cref{subsec:search}) and what the computations give for two invariants of 4-moves (\cref{subsec:length}).
 
 \subsection{Parallel and antiparallel moves}\label{subsec:types}
 For an oriented knot, the two arcs of a 4-move are either \emph{parallel} (the two arcs are oriented in the same direction) or \emph{antiparallel}.
-The two kinds of moves are called the $t_4$-move and the $\bar t_4$-move in \cite{Przytycki88,KT}.
-In terms of the darts, the distinction is as follows.
-If we orient the knot, then for each dart $d$, the knot either leaves the crossing along the edge that starts at $d$, or it enters the crossing along this edge.
-The two arcs of a 4-move are antiparallel if and only if $d_1$ and $d_2$ are of the same kind.
-This distinction is not a part of the move, but it is useful for a test of the moves (\cref{rem:deltai}) and for the search (\cref{sec:search}).
+We call the move parallel or antiparallel accordingly; the two kinds are called the $t_4$-move and the $\bar t_4$-move in \cite{Przytycki88,KT}.
+Let $\nabla_K(z)$ denote the Conway polynomial of a knot $K$.
 
-\section{The sequence of moves}\label{sec:sequence}
+\begin{lemma}[Kanenobu--Takioka]\label{lem:conway}
+Let $K$ and $K'$ be oriented knots that differ by one 4-move, and let $K''$ be the knot with two half twists in the place of the four half twists.
+If the move is parallel, then $\nabla_{K}+\nabla_{K'}=(2+z^2)\nabla_{K''}$.
+If the move is antiparallel, then $\nabla_{K}+\nabla_{K'}=2\nabla_{K''}$.
+\end{lemma}
 
-\Cref{tab:moves} lists the 27 moves.
-For each $i\in\{1,\dots,27\}$, the diagram $D_i$ has $n_i$ crossings, and the $i$-th move is applied to $D_i$ with sign $\varepsilon_i$.
-For each $i\in\{1,\dots,26\}$, the diagram $D_{i+1}$ is the simplified result of the $i$-th move.
-After the 27th move, the diagram simplifies to the diagram without crossings.
-\Cref{fig:atlas} shows the 27 diagrams, each with the two edges of the next 4-move in red.
-The darts $d_1,d_2$ of each move are given in the certificate (\cref{sec:files}).
+The first identity is \cite[Corollary~3.3]{KT}, and the second one is the first identity of \cite[Proposition~3.4]{KT} at $t=1$.
+Let $\Delta_K(t)$ denote the Alexander polynomial, normalized so that $\Delta_K(t^{-1})=\Delta_K(t)$ and $\Delta_K(1)=1$.
+At $t=\sqrt{-1}$ we have $z^2=-2$, and the value $\Delta_K(\sqrt{-1})=\nabla_K(z)|_{z^2=-2}$ is an odd integer, since $\nabla_K(z)\equiv1$ modulo $z^2$.
+Hence \cref{lem:conway} gives the following two rules: a parallel move changes the sign of $\Delta(\sqrt{-1})$ (see also \cite[Theorem~2.1]{Przytycki88}), and an antiparallel move changes $\Delta(\sqrt{-1})$ by a multiple of $4$.
+The column ``$\Delta(\sqrt{-1})$'' of \cref{tab:moves} shows both rules.
+
+\begin{corollary}\label{cor:antiparallel}
+A 2-cable of $4_1$ is not changed into the trivial knot by a sequence of parallel 4-moves and Reidemeister moves.
+\end{corollary}
+
+\begin{proof}
+For a knot $K$ and an odd integer $q$, we have $\Delta_{\cab{2}{q}(K)}(t)=\Delta_K(t^2)\Delta_{T(2,q)}(t)$ and $|\Delta_{T(2,q)}(\sqrt{-1})|=1$.
+Hence every 2-cable of $4_1$ has $|\Delta(\sqrt{-1})|=|\Delta_{4_1}(-1)|=5$, whereas the trivial knot has the value $1$.
+A parallel move does not change the absolute value.
+\end{proof}
+
+The sequence of \cref{fig:atlas} consists of 11 antiparallel moves and 10 parallel moves, and its first four moves are antiparallel.
+The two strands of a cable have the same direction, so a 4-move between them is parallel.
+Thus an antiparallel move joins two different parts of the cable, and in our sequence the first move already leads to a hyperbolic knot (\cref{tab:moves}).
+The following computation shows in another way that the search had to leave the cable structure.
+
+\begin{remark}\label{rem:burau}
+A 4-move on the companion cannot be imitated on the closure of the doubled braid of \cref{subsec:reidemeister} by 4-moves between adjacent strands of the braid and by twists inside the two pairs of strands.
+Indeed, let $\rho\colon B_4\to GL_4(\C)$ be the unreduced Burau representation specialized at $t=\sqrt{-1}$.
+For each $j\in\{1,2,3\}$, the matrix $\rho(\sigma_j)$ is diagonalizable with the eigenvalues $1$ and $-\sqrt{-1}$, so $\rho(\sigma_j)^4=I$.
+Let $\sigma_B=\sigma_2\sigma_1\sigma_3\sigma_2$, the braid in which the pair of strands $\{1,2\}$ crosses the pair $\{3,4\}$; a 4-move between two strands of the companion braid becomes the insertion of $\sigma_B^4$ or of $\sigma_B^{-4}$ into the doubled braid.
+A direct computation shows that $\rho(\sigma_B^4)\neq\rho(\sigma_1^a\sigma_3^b)$ for all integers $a,b$.
+Therefore $\sigma_B^4$ does not lie in the subgroup of $B_4$ generated by $\sigma_1$, $\sigma_3$, and the conjugates of $\sigma_1^4,\sigma_2^4,\sigma_3^4$.
+\end{remark}
 
 \begin{table}[t]
 \centering
 \small
-\begin{tabular}{r r c l r r l}
+\begin{tabular}{r r r c l r r l}
 \toprule
-$i$ & $n_i$ & $\varepsilon_i$ & type & $\Delta(i)$ & vol & knot \\
+$i$ & $r_i$ & $n_i$ & half twists & type & $\Delta(\sqrt{-1})$ & vol & knot \\
 \midrule
-1 & 17 & $+$ & anti & $5$ & 2.030 & satellite \\
-2 & 17 & $-$ & anti & $1$ & 14.628 & hyperbolic \\
-3 & 17 & $+$ & anti & $13$ & 19.721 & hyperbolic \\
-4 & 17 & $-$ & anti & $25$ & 21.228 & hyperbolic \\
-5 & 17 & $-$ & anti & $37$ & 24.420 & hyperbolic \\
-6 & 17 & $+$ & par & $-15$ & 21.747 & hyperbolic \\
-7 & 18 & $+$ & anti & $15$ & 22.991 & hyperbolic \\
-8 & 18 & $-$ & anti & $-25$ & 29.589 & hyperbolic \\
-9 & 18 & $+$ & anti & $39$ & 27.119 & hyperbolic \\
-10 & 18 & $+$ & anti & $-13$ & 32.072 & hyperbolic \\
-11 & 18 & $-$ & anti & $-65$ & 30.002 & hyperbolic \\
-12 & 18 & $-$ & anti & $-1$ & 24.961 & hyperbolic \\
-13 & 18 & $-$ & par & $3$ & 19.244 & hyperbolic \\
-14 & 17 & $-$ & par & $-3$ & 25.195 & hyperbolic \\
-15 & 17 & $+$ & anti & $3$ & 30.814 & hyperbolic \\
-16 & 15 & $+$ & par & $-9$ & 30.970 & hyperbolic \\
-17 & 17 & $-$ & par & $9$ & 28.462 & hyperbolic \\
-18 & 17 & $-$ & par & $-9$ & 26.870 & hyperbolic \\
-19 & 17 & $-$ & par & $9$ & 24.182 & hyperbolic \\
-20 & 17 & $+$ & par & $-9$ & 21.558 & hyperbolic \\
-21 & 13 & $+$ & par & $9$ & 14.935 & K13n3484 \\
-22 & 12 & $+$ & anti & $-9$ & 17.800 & K12n714 \\
-23 & 12 & $+$ & par & $3$ & 13.098 & K11n8 \\
-24 & 10 & $-$ & anti & $-3$ & 7.746 & $10_{136}$ \\
-25 & 9 & $+$ & anti & $5$ & 7.407 & $9_{44}$ \\
-26 & 8 & $-$ & par & $1$ & 4.125 & $8_{20}$ \\
-27 & 5 & $+$ & par & $-1$ & 0 & $5_1=T(2,5)$ \\
+1 & 1 & 17 & $2\to-2$ & anti & $5$ & 2.030 & satellite \\
+2 & 1 & 17 & $2\to-2$ & anti & $1$ & 15.591 & hyperbolic \\
+3 & 3 & 18 & $2\to-2$ & anti & $13$ & 19.721 & hyperbolic \\
+4 & 1 & 18 & $2\to-2$ & anti & $-55$ & 24.658 & hyperbolic \\
+5 & 1 & 18 & $2\to-2$ & par & $-3$ & 21.100 & hyperbolic \\
+6 & 4 & 18 & $2\to-2$ & anti & $3$ & 22.192 & hyperbolic \\
+7 & 2 & 18 & $2\to-2$ & anti & $-21$ & 19.196 & hyperbolic \\
+8 & 2 & 18 & $2\to-2$ & par & $7$ & 17.168 & hyperbolic \\
+9 & 1 & 18 & $2\to-2$ & par & $-7$ & 15.945 & hyperbolic \\
+10 & 0 & 18 & $2\to-2$ & anti & $7$ & 17.660 & hyperbolic \\
+11 & 3 & 18 & $3\to-1$ & par & $3$ & 17.436 & hyperbolic \\
+12 & 1 & 16 & $2\to-2$ & anti & $-3$ & 17.766 & hyperbolic \\
+13 & 1 & 16 & $3\to-1$ & par & $9$ & 18.666 & hyperbolic \\
+14 & 0 & 14 & $2\to-2$ & anti & $-9$ & 16.581 & K13n2293 \\
+15 & 2 & 13 & $3\to-1$ & par & $3$ & 13.584 & K13n3431 \\
+16 & 0 & 11 & $2\to-2$ & par & $-3$ & 9.314 & K11n143 \\
+17 & 2 & 10 & $2\to-2$ & par & $3$ & 10.050 & $9_{47}$ \\
+18 & 0 & 10 & $2\to-2$ & anti & $-3$ & 7.746 & $10_{136}$ \\
+19 & 2 & 9 & $3\to-1$ & par & $5$ & 7.407 & $9_{44}$ \\
+20 & 0 & 7 & $2\to-2$ & anti & $-5$ & 7.085 & $7_6$ \\
+21 & 2 & 5 & $4\to0$ & par & $-1$ & 0 & $5_1=T(2,5)$ \\
 \bottomrule
 \end{tabular}
 \medskip
-\caption{The 27 four-moves. For each $i$, the $i$-th move is applied to the diagram $D_i$, which has $n_i$ crossings. The entries ``anti'' and ``par'' mean that the two arcs of the move are antiparallel and parallel, respectively.}
+\caption{Data on the 21 moves. For each $i$, the diagram $D_i$ is changed by $r_i$ arc moves into the diagram $E_i$ with $n_i$ crossings, to which the $i$-th 4-move is applied. The column ``half twists'' gives the numbers of half twists of the twist region before and after the 4-move. The entries ``anti'' and ``par'' mean that the move is antiparallel and parallel, respectively. The columns ``$\Delta(\sqrt{-1})$'' and ``vol'' give the value of the Alexander polynomial and the hyperbolic volume of the knot of $E_i$.}
 \label{tab:moves}
 \end{table}
 
-The remaining columns of \cref{tab:moves} are not needed for the proof.
-The column ``type'' gives the type of the move in the sense of \cref{subsec:types}.
-The column ``$\Delta(i)$'' gives the value at $t=i=\sqrt{-1}$ of the Alexander polynomial of $D_i$, normalized so that $\Delta(t^{-1})=\Delta(t)$ and $\Delta(1)=1$; this value is an odd integer (\cref{rem:deltai}).
-The column ``vol'' gives the hyperbolic volume of the exterior computed by SnapPy.
-For each $i\in\{2,\dots,26\}$, SnapPy finds a triangulation of the exterior of $D_i$ with a numerical solution of the gluing equations in which all tetrahedra are positively oriented; in this sense we call these 25 knots hyperbolic.
+\subsection{The shape of the sequence}\label{subsec:shape}
+The column ``vol'' of \cref{tab:moves} gives the hyperbolic volume of the exterior computed by SnapPy.
+For each $i\in\{2,\dots,20\}$, SnapPy finds a triangulation of the exterior of $E_i$ with a numerical solution of the gluing equations in which all tetrahedra are positively oriented; in this sense we call these 19 knots hyperbolic.
 The last column gives the name of the knot in the tables when SnapPy identifies it (its tables contain the knots with at most 14 crossings); the entry ``hyperbolic'' means that SnapPy found no such identification.
-The diagram $D_1$ represents the satellite knot $\cab{2}{-1}(4_1)$, and the number shown as its volume is the volume of the hyperbolic piece, that is, $\vol(S^3\setminus 4_1)$.
+The diagram $E_1$ represents a satellite knot, and the number shown as its volume is the volume of the hyperbolic piece, that is, $\vol(S^3\setminus 4_1)$.
+The diagram $E_{21}$ is a diagram of $T(2,5)$ with five crossings.
 
+\Cref{fig:profile} shows the numbers of crossings and the volumes.
+For $2\le i\le 13$, the number of crossings of $E_i$ stays between 16 and 18, whereas the volume rises to $24.7$ at $i=4$ and then stays between $15.9$ and $22.2$.
+In the searches, the diagrams stayed for a long time in such a narrow range of numbers of crossings; we call such a range a \emph{plateau}.
+The part with $i\le13$ is the plateau of this sequence.
+After it, both numbers go down almost monotonically.
 
-\begin{figure}[p]
+\begin{figure}[ht]
 \centering
-\atlascell{1}{17}{}{anti, $+$}\hfill\atlascell{2}{17}{}{anti, $-$}\hfill\atlascell{3}{17}{}{anti, $+$}\hfill\atlascell{4}{17}{}{anti, $-$}\hfill\atlascell{5}{17}{}{anti, $-$}%
-\par\vspace{6.5pt}
-\atlascell{6}{17}{}{par, $+$}\hfill\atlascell{7}{18}{}{anti, $+$}\hfill\atlascell{8}{18}{}{anti, $-$}\hfill\atlascell{9}{18}{}{anti, $+$}\hfill\atlascell{10}{18}{}{anti, $+$}%
-\par\vspace{6.5pt}
-\atlascell{11}{18}{}{anti, $-$}\hfill\atlascell{12}{18}{}{anti, $-$}\hfill\atlascell{13}{18}{}{par, $-$}\hfill\atlascell{14}{17}{}{par, $-$}\hfill\atlascell{15}{17}{}{anti, $+$}%
-\par\vspace{6.5pt}
-\atlascell{16}{15}{}{par, $+$}\hfill\atlascell{17}{17}{}{par, $-$}\hfill\atlascell{18}{17}{}{par, $-$}\hfill\atlascell{19}{17}{}{par, $-$}\hfill\atlascell{20}{17}{}{par, $+$}%
-\par\vspace{6.5pt}
-\atlascell{21}{13}{, K13n3484}{par, $+$}\hfill\atlascell{22}{12}{, K12n714}{anti, $+$}\hfill\atlascell{23}{12}{, K11n8}{par, $+$}\hfill\atlascell{24}{10}{, $10_{136}$}{anti, $-$}\hfill\atlascell{25}{9}{, $9_{44}$}{anti, $+$}%
-\par\vspace{6.5pt}
-\atlascell{26}{8}{, $8_{20}$}{par, $-$}\hfill\atlascell{27}{5}{, $T(2,5)$}{par, $+$}\hfill\makebox[0.185\textwidth]{}\hfill\makebox[0.185\textwidth]{}\hfill\makebox[0.185\textwidth]{}%
-\caption{The diagrams $D_1,\dots,D_{27}$ of the sequence.
-In each picture, the two red edges are the arcs of the next 4-move.
-The drawings were produced from the combinatorial data by a planar relaxation, and a program checked that each drawing is isomorphic to $D_i$.}
-\label{fig:atlas}
+\includegraphics[width=0.80\textwidth]{profile.pdf}
+\caption{The number of crossings of $E_i$ and the hyperbolic volume of its knot, for $i=1,\dots,21$, and for the trivial knot $\unknot$ at the end. The shape of each marker gives the type of the $i$-th move. In the shaded part, SnapPy does not identify the knot of $E_i$ with a knot with at most 14 crossings.}
+\label{fig:profile}
 \end{figure}
 
+\subsection{How the sequence was found}\label{subsec:search}
+The sequence was found in two stages.
+In the first stage, we used a beam search on knot diagrams.
+From a diagram with $n$ crossings, every pair of edges on a common face and every sign gives an insertion of four half twists.
+The result of each insertion is simplified by Reidemeister moves, the simplified diagram is scored by its number of crossings plus a small random number, and the best 30 to 40 diagrams of each generation are kept.
+One feature was essential: duplicates are removed by invariants and not by diagrams.
+A search that keeps the best diagrams never left 17 crossings for $\cab{2}{-1}(4_1)$, because the same few knots reappear with many different 17-crossing diagrams.
+We instead put two diagrams in the same \emph{class} if they have the same values of $|\Delta(\zeta)|$ for nine roots of unity $\zeta$ (of orders $3,4,5,6,7,8$), and we kept for each class only the diagram with the fewest crossings.
+With this change, the search found a sequence of 27 four-moves after it had visited about 67{,}000 classes, in about 36 minutes on two processor cores.
+That sequence also proves \cref{thm:main}, but it needs 168 Reidemeister moves between the 4-moves, and it is harder to follow.
+
+In the second stage, we used only 4-moves on twist regions with $k\ge2$ half twists, which do not raise the number of crossings, together with arc moves that raise it by at most 1.
+More precisely, an arc that moves has at least one crossing, an arc that can be replaced by an arc with fewer crossings is replaced only by the shortest such arcs, and after each move the diagram is simplified by the Reidemeister moves of types~I and~II that remove crossings.
+This restriction makes the number of possible moves of a diagram small, so that all of them can be tried.
+We used a best-first search: among the diagrams found so far, the next diagram to be treated is the one with the smallest value of $n+B\log_2(1+m)$, where $n$ is its number of crossings, $m$ is the number of diagrams with the same Alexander polynomial that have been treated before, and $B$ is a constant between $1$ and $2$.
+With diagrams with at most 18 crossings, this search reaches the trivial knot from $D_1$ within seconds.
+The bound 18 is the smallest possible one for such a search: from $D_1$, the moves of the second stage through diagrams with at most 17 crossings lead to only 914 diagrams, and all of them have 17 crossings.
+
+The sequence of \cref{fig:atlas} was selected so that it is easy to follow in pictures.
+We minimized a weighted sum of the number of 4-moves and of the numbers of crossings on the arcs that move; the search does not show that the minimum was reached.
+
+\Needspace{6\baselineskip}
+\subsection{The number of moves and the height}\label{subsec:length}
+
 \begin{remark}[The number of moves]\label{rem:u4}
-The sequence of \cref{tab:moves} is the one that the search found.
-We did not try systematically to shorten it, so the number $27$ is not necessarily the least possible.
-The least number of 4-moves that change a knot $K$ into the trivial knot is the 4-move unknotting number $u_4(K)$.
-Kanenobu and Takioka \cite{KT} study this number and, more generally, the 4-move distance between two knots; they give lower bounds in terms of classical invariants and a table of $u_4$ for the knots with at most nine crossings.
-\Cref{thm:main} gives $u_4(\cab{2}{-1}(4_1))\le 27$, and one of their criteria gives a lower bound.
+The number $21$ is not the least possible: the repository contains another sequence from $D_1$ to the trivial knot, with 20 four-moves and 58 arc moves.
+We do not know the least number.
+Kanenobu and Takioka \cite{KT} study the 4-move unknotting number $u_4$ and, more generally, the 4-move distance between two knots; they give lower bounds in terms of classical invariants and a table of $u_4$ for the knots with at most nine crossings.
+One of their criteria gives a lower bound for the cable.
 Let $P(K;t,z)$ be the HOMFLYPT polynomial with the skein relation $t^{-1}P(L_+)-tP(L_-)=zP(L_0)$.
 By \cite[Theorem~1.1(6)]{KT}, if $\Arf(K)=0$, $P(K;\sqrt{-1},z)\ne1$, and $P(K;t,\sqrt{-2})\notin\{1,t^{8},t^{-8}\}$, then $u_4(K)\ge3$.
 For $C=\cab{2}{-1}(4_1)$, a computation with Regina \cite{Regina} gives $\Arf(C)=0$ and
@@ -415,214 +571,165 @@ P(C;\sqrt{-1},z)=9+22z^2+13z^4+2z^6,\qquad
 P(C;t,\sqrt{-2})=-t^{-4}+t^{-2}+2+t^{2}+2t^{4}.
 \]
 Here the second polynomial is given up to the substitution $t\mapsto t^{-1}$, which exchanges $C$ and its mirror image; the criterion does not depend on this choice.
-Hence $3\le u_4(\cab{2}{\pm1}(4_1))\le 27$.
+Hence $3\le u_4(\cab{2}{\pm1}(4_1))\le 20$, where the upper bound is given by that sequence.
 \end{remark}
 
 \begin{remark}\label{rem:height}
 Askitas \cite{Askitas26} defines the 4-move height of a knot as follows: for each sequence of 4-moves and Reidemeister moves that changes the knot into the trivial knot, take the largest number of crossings of a diagram in the sequence; the height is the least of these numbers minus the crossing number of the knot.
-The sequence of \cref{tab:moves} shows that the height of $\cab{2}{-1}(4_1)$ is at most $22-17=5$.
+If each 4-move is carried out as an insertion of four half twists, then the diagrams of our sequence have at most 22 crossings; here we use that a program has written each arc move of the sequence as a composition of Reidemeister moves through diagrams with at most 20 crossings.
+Hence the height of $\cab{2}{-1}(4_1)$ is at most $22-17=5$.
 \end{remark}
 
-\section{Verification}\label{sec:verification}
+\section{Further results}\label{sec:further}
 
-\subsection{Verification by Reidemeister moves}\label{subsec:reidemeister}
-The certificate stores the braid word \cref{eq:braid} and, for each $i\in\{1,\dots,27\}$, the slot adjacency of $D_i$, the move $(d_1,d_2,\varepsilon_i)$, and a \emph{witness}: the mode and the random seed of one run of the simplification routine of \texttt{spherogram}.
-This routine changes a diagram only by Reidemeister moves.
-Depending on the mode, it applies the Reidemeister~I and~II moves that remove crossings, Reidemeister~III moves, and moves that lift an over-arc or an under-arc and put it down along a route with fewer crossings; a move of the last kind is a composition of Reidemeister moves.
-The program \texttt{check.py} reads the certificate and performs the following checks.
+The programs and the format of the data are not special to the cable of $4_1$.
+In this section, we prove \cref{thm:further} and we list the other sequences of 4-moves that are recorded in the repository \cite{UekiCode}.
+All of them are recorded in the format of \cref{subsec:reidemeister}, all of them end at the diagram without crossings, and all of them are checked by the same program.
 
-\begin{enumerate}
-\item The routine, run on the closure of the braid \cref{eq:braid}, returns a diagram that is isomorphic to $D_1$.
-\item For each $i\in\{1,\dots,27\}$, the darts $d_1,d_2$ lie on a common face of $D_i$, and the result $D_i'$ of the move is a planar diagram of a knot with $n_i+4$ crossings.
-\item For each $i\in\{1,\dots,26\}$, the routine, run on $D_i'$ with the recorded mode and seed, returns a diagram that is isomorphic to $D_{i+1}$.
-\item The routine, run on $D_{27}'$, returns the diagram without crossings.
-\end{enumerate}
-All checks pass, and they take a few seconds.
-Therefore, for each $i\in\{1,\dots,26\}$, the diagrams $D_i'$ and $D_{i+1}$ are related by Reidemeister moves, and $D_{27}'$ is a diagram of the trivial knot.
-This proves \cref{thm:main}.
-
-Among the 27 recorded runs, 5 use only Reidemeister~I and~II moves (among them the last one), 3 use also Reidemeister~III moves, and 19 use also the moves of arcs.
-The verification relies on the function \texttt{insert\_twist} (about 30 lines, which the reader can inspect), on the Reidemeister moves of \texttt{spherogram}, and on the isomorphism test for diagrams.
-The package also contains the whole sequence written out as 135 elementary steps: the 27 four-moves and 108 moves between them (43 Reidemeister~II moves, 34 Reidemeister~III moves, one Reidemeister~I move, and 30 moves of an arc), together with pictures and an animation of all steps.
-
-\subsection{Remarks on the verification}\label{subsec:remarks-verification}
-
-\begin{remark}[Checking by eye]\label{rem:video}
-The animation (\cref{sec:files}) shows the 135 elementary steps one after another.
-Each 4-move is performed inside a marked disk, and each step between two 4-moves moves one arc of the diagram.
-Hence a reader can follow the proof of \cref{thm:main} step by step without a program.
-\end{remark}
-
-\begin{remark}[A second check by hyperbolic geometry]\label{rem:geometric}
-The comparisons (1), (3), and (4) of \cref{subsec:reidemeister} depend on the correctness of the Reidemeister moves of \texttt{spherogram}.
-To guard against an error in them, the program \texttt{check\_cert.py} makes the same comparisons without the simplification routine.
-For each $i\in\{1,\dots,25\}$, SnapPy finds an isometry between the hyperbolic exteriors of $D_i'$ and $D_{i+1}$ whose action on the cusp has determinant $+1$; by the theorem of Gordon and Luecke \cite{GordonLuecke}, the two knots are then equivalent up to reversal of the orientation of the knot.
-For $i=26$, where $D_{27}$ is the knot $T(2,5)$, the program compares the bigraded ranks of knot Floer homology with coefficients in $\mathbb{F}_2$.
-For both diagrams, the rank is $1$ in each of the same five bigradings.
-In each bigrading, the rank with coefficients in $\mathbb{Q}$ is at most the rank with coefficients in $\mathbb{F}_2$, and the Euler characteristics agree, so the same holds with coefficients in $\mathbb{Q}$.
-Knot Floer homology with coefficients in $\mathbb{Q}$ detects $T(2,5)$ \cite[Theorem~A]{FRW}.
-After the 27th move, the fundamental group of the exterior of $D_{27}'$ simplifies to a presentation with one generator and no relator, so $D_{27}'$ is a diagram of the trivial knot by a consequence of Dehn's lemma \cite[Theorem~(28.1)]{Papa}.
-All these checks pass.
-The isometry test of SnapPy is numerical, so we regard this as a confirmation and not as a part of the proof.
-\end{remark}
-
-\begin{remark}[A test of the 4-moves by the Alexander polynomial]\label{rem:deltai}
-The 4-moves themselves are performed by the function \texttt{insert\_twist}, in the verification of \cref{subsec:reidemeister} and also in the second check of \cref{rem:geometric}.
-Besides reading this function and watching the animation, one can test it as follows.
-Let $K$ and $K'$ be oriented knots that differ by one 4-move, and let $K''$ be the knot with two half twists in the place of the four half twists.
-Let $\nabla$ denote the Conway polynomial.
-If the move is parallel, then $\nabla_{K}+\nabla_{K'}=(2+z^2)\nabla_{K''}$ \cite[Corollary~3.3]{KT}.
-If the move is antiparallel, then $\nabla_{K}+\nabla_{K'}=2\nabla_{K''}$; this is the first identity of \cite[Proposition~3.4]{KT} at $t=1$.
-For each $i\in\{1,\dots,27\}$, we computed the three polynomials for the $i$-th move from knot Floer homology, with $K''$ also produced by \texttt{insert\_twist}.
-In each case exactly one of the two identities holds, and it is the one of the type listed in \cref{tab:moves}.
-
-At $t=i$ we have $z^2=-2$, and the value $\Delta_K(i)=\nabla_K(z)|_{z^2=-2}$ is an odd integer, since $\nabla_K(z)\equiv1$ modulo $z^2$.
-Hence the two identities give the following rules: a parallel move changes the sign of $\Delta(i)$ (see also \cite[Theorem~2.1]{Przytycki88}), and an antiparallel move changes $\Delta(i)$ by a multiple of $4$.
-The column ``$\Delta(i)$'' of \cref{tab:moves} shows this.
-
-The two rules also explain a feature of the search (\cref{sec:search}).
-Since $\Delta_{\cab{2}{q}(K)}(t)=\Delta_K(t^2)\Delta_{T(2,q)}(t)$ and $|\Delta_{T(2,q)}(i)|=1$ for every odd integer $q$, every 2-cable of $4_1$ has $|\Delta(i)|=|\Delta_{4_1}(-1)|=5$.
-Hence a sequence of 4-moves that changes such a cable into the trivial knot must contain antiparallel moves.
-The sequence of \cref{tab:moves} consists of 15 antiparallel moves and 12 parallel moves.
-\end{remark}
-
-\section{How the sequence was found}\label{sec:search}
-
-The search is a beam search on knot diagrams.
-From a diagram with $n$ crossings, every pair of edges on a common face and every sign gives a 4-move.
-The result of each move is simplified by Reidemeister moves, and the simplified diagram is scored by its number of crossings plus a small random number.
-The best 30 to 40 diagrams of each generation are kept.
-The search stops when it reaches a diagram with at most 12 crossings, because the conjecture is known there \cite{DJKS}; the remaining moves are then found by a second, short search.
-
-Two features were essential.
-\begin{enumerate}
-\item \emph{Removal of duplicates by invariants instead of by diagrams.}
-A search that keeps the best diagrams never left 17 crossings for $\cab{2}{-1}(4_1)$: the same few knots reappear with many different 17-crossing diagrams.
-We instead put two diagrams in the same \emph{class} if they have the same values of $|\Delta(\zeta)|$ for nine roots of unity $\zeta$ (of orders $3,4,5,6,7,8$), and we keep for each class only the diagram with the fewest crossings.
-With this change, the search found the sequence in about 36 minutes on two processor cores, after it had visited about 67{,}000 classes.
-\item \emph{Antiparallel moves on the cable.}
-By \cref{rem:deltai}, a sequence that changes a 2-cable of $4_1$ into the trivial knot must change $|\Delta(i)|$, so it must contain antiparallel moves.
-Such moves do not stay inside the braid-closure picture of the cable, and the sequence found indeed passes through 17- and 18-crossing hyperbolic knots that have no apparent relation to the cable structure (\cref{tab:moves}).
-\end{enumerate}
-In the search, the diagrams stayed for a long time in a narrow range of numbers of crossings, here 17 and 18; we call such a range a \emph{plateau}.
-In \cref{tab:moves}, the plateau is the part with $i\le20$.
-
-\section{Further certificates}\label{sec:further}
-
-The programs and the format of the certificates are not special to the cable of $4_1$.
-In this section, we prove \cref{prop:thirteen,prop:T25} and we list the other certificates of the package.
-All of them are checked by the program \texttt{check.py} of \cref{subsec:reidemeister}.
-
+\Needspace{6\baselineskip}
 \subsection{Knots with at most 14 crossings}\label{subsec:thirteen}
 
-\begin{proof}[Proof of \cref{prop:thirteen}]
+\begin{proof}[Proof of \cref{thm:further}\ref{item:tables}]
 We use the diagrams of the table of Hoste and Thistlethwaite in SnapPy, which contains one knot of each pair of mirror images.
 The table contains 2977 prime knots with at most 12 crossings, 9988 with 13 crossings, and 46972 with 14 crossings; these are the numbers of \cite[Table~A1]{HTW}.
-For each of these 59937 knots, the package contains a certificate: a sequence of 4-moves, each followed by Reidemeister moves, that starts at the diagram of the table and ends at the diagram without crossings or at a diagram of a prime knot with fewer crossings.
-The program \texttt{check.py} confirms all 59937 certificates.
-The mirror image of a 4-move is a 4-move, so the first statement follows by induction on the number of crossings.
+For each of these 59937 knots, the repository contains a sequence of 4-moves, arc moves, and Reidemeister moves of type~I and~II that starts at the diagram of the table and ends at the diagram without crossings.
+The checking program of \cref{subsec:reidemeister} confirms all 59937 sequences.
+The mirror image of a 4-move is a 4-move, so the first statement follows.
 The second statement follows, since a 4-move on a summand of a connected sum is a 4-move on the connected sum.
 \end{proof}
 
-The certificates for the knots with at most 12 crossings end at the diagram without crossings or at a diagram of the same table.
-The certificates for 13 and 14 crossings were found earlier; they end at the diagram without crossings or at a diagram of a prime knot with at most 12 crossings, and 25967 of them end at a knot with at most 10 crossings in its diagram of the Rolfsen table.
-The program \texttt{check\_tables.py} changes each of the 243 Rolfsen diagrams that occur into a diagram of the table of Hoste and Thistlethwaite, or into its mirror image, by Reidemeister moves.
-It also confirms that every certificate ends at the trivial knot or at a knot with fewer crossings.
-
-Of the 2977 sequences for the knots with at most 12 crossings, 2663 consist of one 4-move, 241 of two, 32 of three, 27 of four, 10 of five, and 4 of six, and every diagram that appears in them has at most 19 crossings.
-Of the 9988 sequences for 13 crossings, 9053 consist of one 4-move, 675 of two, 143 of three, 74 of four, 29 of five, 11 of six, and 3 of seven (for the knots K13a3428, K13a4696, and K13n3983).
-For 13 crossings, the last diagram is the diagram without crossings in 131 cases, and it has 12 crossings in 4617 cases; every diagram that appears in these sequences has at most 21 crossings.
-Of the 46972 sequences for 14 crossings, 29745 consist of one 4-move, 12856 of two, 2645 of three, 826 of four, and 900 of five or more; the longest sequence, for the knot K14a13774, consists of 16 four-moves.
-For 14 crossings, the last diagram is the diagram without crossings in 582 cases, and every diagram that appears in these sequences has at most 22 crossings.
-
-The comparisons of diagrams in these certificates are decided in one of two ways.
-The first way is the simplification routine of \texttt{spherogram}, as in \cref{subsec:reidemeister}.
-The second way uses Regina \cite{Regina}: after one run of that routine, the function \texttt{rewrite} of Regina enumerates all diagrams that are reached by Reidemeister moves through diagrams with at most $h$ additional crossings, for $h\le3$, until a diagram with the signature of the target appears.
-This signature determines a diagram up to mirror image and up to reversal of the orientation.
-This is sufficient for our purpose.
-Indeed, the mirror image of a sequence of 4-moves and Reidemeister moves is again such a sequence, so a comparison up to mirror image at any step still shows that the first knot of the certificate is 4-move equivalent to the last knot or to its mirror image.
-At an intermediate step, the program in addition excludes the mirror image by the Jones polynomial if the two Jones polynomials differ.
-In the runs of \texttt{check.py} that we report here, \nSph{} comparisons were decided in the first way and \nReg{} in the second way; \nRegMid{} of the latter were at intermediate steps, and the mirror image was excluded in all of these except one.
-No comparison uses numerical computation.
-Besides the two programs, the proof relies on the completeness of the table \cite{HTW}; it does not use the result of \cite{DJKS}.
-
-\subsection{Cables and torus knots}\label{subsec:cables-torus}
-
-\begin{proof}[Proof of \cref{prop:T25}]
-Let $K=T(2,-5)$ be the mirror image of $T(2,5)$.
-As in the proof of \cref{cor:allq}, every 2-cable of $K$ is 4-move equivalent to $\cab{2}{1}(K)$ or to $\cab{2}{-1}(K)$, and every 2-cable of $T(2,5)$ is the mirror image of a 2-cable of $K$.
-The package contains a certificate for each of the two knots: 11 four-moves change $\cab{2}{1}(K)$ into the knot K13n4896, and 9 four-moves change $\cab{2}{-1}(K)$ into the knot K13n4560.
-These two knots are 4-move trivial by \cref{prop:thirteen}.
-\end{proof}
-
-Askitas states in \cite{Askitas99} that, by ideas similar to those for the trefoil, he unknotted the 2-cables of the torus knots $T(2,5)$, $T(2,7)$, $T(2,9)$, and $T(2,11)$, and that every 2-cable of $T(2,2n+1)$ seems to be 4-move trivial; the note does not contain these sequences of moves (see also \cite[p.~89]{Askitas99b} and \cite[footnote~8]{Przytycki16}).
-The two certificates above give a proof for $T(2,5)$ that can be checked.
-
-\Cref{tab:others} lists the certificates of the package other than those of \cref{subsec:thirteen}.
-In the first five rows, the sequence ends at the trivial knot or at the Hopf link.
-The two trefoil cables are cases of the results of Askitas \cite{Askitas99,Askitas99b}.
-In his reduction, the first step raises the number of crossings from 12 to 19 \cite[\S6]{Przytycki16}; the diagrams of our two sequences for the trefoil cables also have at most 19 crossings.
-In the other rows, the sequence ends at a prime knot with at most 13 crossings, which is 4-move trivial by \cref{prop:thirteen}.
-
-The torus knot $T(3,q)$ is the closure of a 3-braid, and hence it is 4-move trivial \cite{Przytycki16}.
-\Cref{tab:others} contains six torus knots that are closures of braids with four or five strands.
-For the torus knots $T(4,13)$, $T(5,8)$, $T(5,9)$, and $T(6,7)$, the same search did not succeed in runs of two hours, also when it was continued from the smallest diagrams reached; these diagrams have 17, 16, 19, and 25 crossings, respectively.
+The proof relies on the completeness of the table \cite{HTW} and on the diagrams of the table in SnapPy.
+The check of the sequences does not use SnapPy, and it takes about three minutes on one processor core.
+For the knots with at most 12 crossings, the statement is known \cite{Przytycki16,DJKS}; we include these knots so that the proof does not depend on the earlier results.
 
 \begin{table}[ht]
 \centering
 \small
-\begin{tabular}{l r r l}
+\begin{tabular}{l r r r r r r r}
 \toprule
-knot or link & crossings & moves & last diagram \\
+ & & \multicolumn{4}{c}{number of 4-moves} & & \\
+\cmidrule(lr){3-6}
+crossings & knots & 1--2 & 3--5 & 6--10 & $\ge11$ & longest & largest diagram \\
 \midrule
-$\cab{2}{-1}(4_1)$ & 17 & 27 & trivial knot \\
-$\cab{2}{5}(T(2,3))$ & 13 & 7 & trivial knot \\
-$\cab{2}{7}(T(2,3))$ & 13 & 8 & trivial knot \\
-$\cab{2}{11}(T(2,5))$ & 21 & 12 & trivial knot \\
-$T(2,3)$ and a second copy with linking number 3 & 12 & 5 & Hopf link \\
-\midrule
-$\cab{2}{1}(T(2,-5))$ & 31 & 11 & K13n4896 \\
-$\cab{2}{-1}(T(2,-5))$ & 29 & 9 & K13n4560 \\
-$T(4,5)$ & 15 & 1 & K12n591 \\
-$T(4,7)$ & 21 & 2 & K13n604 \\
-$T(4,9)$ & 27 & 6 & K13n4085 \\
-$T(4,11)$ & 33 & 6 & K12n528 \\
-$T(5,6)$ & 24 & 8 & K13n5027 \\
-$T(5,7)$ & 28 & 11 & K13n4339 \\
+at most 12 & 2977 & 619 & 1793 & 534 & 31 & 16 & 14 \\
+13 & 9988 & 1093 & 5839 & 2763 & 293 & 19 & 16 \\
+14 & 46972 & 3200 & 24492 & 16336 & 2944 & 23 & 18 \\
 \bottomrule
 \end{tabular}
 \medskip
-\caption{The certificates of the package other than those of \cref{subsec:thirteen}. The column ``crossings'' gives the number of crossings of the first diagram, and the column ``moves'' gives the number of 4-moves.}
+\caption{The recorded sequences for the prime knots with at most 14 crossings. The columns under ``number of 4-moves'' give the numbers of knots whose sequence has a length in this range. The last column gives the largest number of crossings of a diagram between the moves of these sequences.}
+\label{tab:stats}
+\end{table}
+
+\Cref{tab:stats} gives the lengths of these sequences.
+They were found by a breadth-first search that is repeated: from the present diagram, the search looks for a diagram with fewer crossings that is reached by as few 4-moves as possible, and then it starts again from there.
+Hence the total number of 4-moves is in general not the least possible.
+Most of the steps use only 4-moves on twist regions with $k\ge2$ half twists.
+
+\subsection{Cables and torus knots}\label{subsec:cables-torus}
+
+\begin{proof}[Proof of \cref{thm:further}\ref{item:T25}]
+Let $n\in\{5,7\}$.
+The diagram of $T(2,n)$ with $n$ crossings has writhe $n$, so its doubles with one half twist are diagrams of $\cab{2}{2n+1}(T(2,n))$ and $\cab{2}{2n-1}(T(2,n))$ with $4n+1$ crossings.
+As in the proof of \cref{lem:allq}, every 2-cable of $T(2,n)$ is 4-move equivalent to one of these two knots.
+The repository contains a sequence from each of these diagrams to the diagram without crossings (\cref{tab:others}).
+\end{proof}
+
+Askitas states in \cite{Askitas99} that, by ideas similar to those for the trefoil, he unknotted the 2-cables of the torus knots $T(2,5)$, $T(2,7)$, $T(2,9)$, and $T(2,11)$, and that every 2-cable of $T(2,2n+1)$ seems to be 4-move trivial; the note does not contain these sequences of moves (see also \cite[p.~89]{Askitas99b} and \cite[footnote~8]{Przytycki16}).
+Our sequences give a proof for $T(2,5)$ and $T(2,7)$ that can be checked.
+
+\Cref{tab:others} lists the recorded sequences other than those of \cref{subsec:thirteen}.
+Each of them starts at the closure of a braid: for a 2-cable, this braid is obtained by doubling as in \cref{subsec:reidemeister}, and for a torus knot $T(p,q)$, it is $(\sigma_1\cdots\sigma_{p-1})^q$.
+The two trefoil cables are cases of the results of Askitas \cite{Askitas99,Askitas99b}.
+The torus knot $T(3,q)$ is the closure of a 3-braid, and hence it is 4-move trivial \cite{Przytycki16}.
+\Cref{tab:others} contains six torus knots that are closures of braids with four or five strands.
+For the torus knots $T(4,13)$, $T(5,8)$, $T(5,9)$, and $T(6,7)$, the same searches did not succeed; the smallest diagrams that were reached have 15, 16, 18, and 25 crossings, respectively.
+For $T(4,13)$, we also applied all 4-moves, without the condition $k\ge2$, and the arc moves of \cref{subsec:search}.
+Through diagrams with at most 20 crossings, they lead from the diagram with 15 crossings to 10{,}904{,}302 diagrams up to isomorphism, and none of these diagrams has fewer than 15 crossings.
+The following remark shows that, for large $n$, a direct reduction of $T(4,n)$ to a closed 3-braid is not possible.
+
+\begin{remark}\label{rem:T4n}
+Let $n$ be an odd integer with $n\ge9$, and let $\delta=\sigma_1\sigma_2\sigma_3\in B_4$, so that $T(4,n)$ is the closure of $\delta^n$.
+Let $H$ denote the subgroup of $B_4$ generated by $\sigma_1$ and $\sigma_2$.
+Suppose that we change the braid $\delta^n$ only by the insertion and the removal of the fourth powers $\sigma_j^{\pm4}$ (these are parallel 4-moves on the closure), by conjugations, and by exchange moves, which replace a braid $\alpha\sigma_3\beta\sigma_3^{-1}$ with $\alpha,\beta\in H$ by $\alpha\sigma_3^{-1}\beta\sigma_3$ or conversely.
+Then we never reach a braid $h\sigma_3^{\pm1}$ with $h\in H$, that is, a braid from which one strand can be removed by a Markov move.
+
+Indeed, let $\rho$ be as in \cref{rem:burau}.
+A direct computation gives $\rho(\delta^4)=I+N$, where $N\ne0$, $N^2=0$, and $I+N$ commutes with $\rho(\sigma_j)$ for each $j\in\{1,2,3\}$.
+Hence $\rho(\delta^n)^4=I+nN$, and the same holds for every conjugate of $\rho(\delta^n)$.
+Since $\rho(\sigma_j)^4=I$, the first two kinds of changes do not change the conjugacy class of the image under $\rho$.
+The group $\rho(H)$ has 96 elements, so the following can be checked by a finite computation: if $y\in B_4$ satisfies $\rho(y)^4=I+mN$ for an integer $m$, then $|m|\le4$ for $y=h\sigma_3^{\pm1}$ with $h\in H$, and $|m|\le8$ for $y=\alpha\sigma_3\beta\sigma_3^{-1}$ with $\alpha,\beta\in H$.
+Since $n\ge9$, no braid of the second form is reached, so no exchange move is ever applied, and no braid of the first form is reached.
+
+This does not exclude other sequences of 4-moves: the knots $T(4,9)$ and $T(4,11)$ are 4-move trivial by \cref{tab:others}.
+Hence their sequences use moves of other kinds.
+\end{remark}
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{l r r r r}
+\toprule
+knot & crossings & 4-moves & arc moves & largest diagram \\
+\midrule
+$\cab{2}{-1}(4_1)$ & 17 & 21 & 30 & 18 \\
+$\cab{2}{5}(T(2,3))$ & 13 & 6 & 37 & 16 \\
+$\cab{2}{7}(T(2,3))$ & 13 & 9 & 31 & 13 \\
+$\cab{2}{9}(T(2,5))$ & 21 & 13 & 33 & 23 \\
+$\cab{2}{11}(T(2,5))$ & 21 & 12 & 38 & 23 \\
+$\cab{2}{13}(T(2,7))$ & 29 & 27 & 54 & 31 \\
+$\cab{2}{15}(T(2,7))$ & 29 & 23 & 72 & 29 \\
+\midrule
+$T(4,5)$ & 15 & 5 & 12 & 16 \\
+$T(4,7)$ & 21 & 5 & 10 & 21 \\
+$T(4,9)$ & 27 & 11 & 33 & 27 \\
+$T(4,11)$ & 33 & 16 & 35 & 33 \\
+$T(5,6)$ & 24 & 12 & 21 & 24 \\
+$T(5,7)$ & 28 & 14 & 87 & 28 \\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{The recorded sequences other than those of \cref{subsec:thirteen}. The column ``crossings'' gives the number of crossings of the first diagram, which is the closure of a braid, and the last column gives the largest number of crossings of a diagram between the moves. In the first row, one of the 30 arc moves changes the closure of the braid \cref{eq:braid} into $D_1$.}
 \label{tab:others}
 \end{table}
 
-\section{Remarks and questions}\label{sec:remarks}
+\section{The 2-cables of \texorpdfstring{$5_2$}{5\_2}: a report}\label{sec:five-two}
 
-\begin{remark}[The 2-cables of $5_2$]\label{rem:five-two}
 The knot $5_2$ is the twist knot that follows $4_1$.
-By the argument of \cref{cor:allq}, every 2-cable of $5_2$ is 4-move equivalent to $\cab{2}{1}(5_2)$ or to $\cab{2}{-1}(5_2)$; since $5_2$ is not amphichiral, these are two different cases.
+By the argument of \cref{lem:allq}, every 2-cable of $5_2$ is 4-move equivalent to $\cab{2}{1}(5_2)$ or to $\cab{2}{-1}(5_2)$; since $5_2$ is not amphichiral, these are two different cases.
 The standard 5-crossing diagram of $5_2$ has writhe $5$ or $-5$.
 Hence, by \cref{subsec:cables}, each of the two cases contains a knot with a diagram with $4\cdot5+1=21$ crossings, and we start from these two diagrams.
 
 We were not able to decide whether these knots are 4-move trivial.
-We made three series of searches, in November and December 2026.
-We record what we tried and what we observed, since it may help further attempts.
+We made five series of searches.
+Unsuccessful searches are rarely recorded, so we report what we tried and what we observed.
+In short, no search found a diagram with fewer than 17 crossings, and the diagrams that the searches meet differ from those for $4_1$ in ways that can be counted (see the items (5) and (6) below).
+
 \begin{enumerate}
-\item \emph{The search of \cref{sec:search} stays on a plateau.}
-Beam searches as in \cref{sec:search}, including runs of two hours and restarts from the best diagrams found, passed through more than $10^6$ classes of diagrams with at least 19 crossings and did not reach a diagram with fewer than 19 crossings.
+\item \emph{The beam search stays on a plateau.}
+Beam searches as in the first stage of \cref{subsec:search}, including runs of two hours and restarts from the best diagrams found, passed through more than $10^6$ classes of diagrams with at least 19 crossings and did not reach a diagram with fewer than 19 crossings.
 A random walk on 4-moves that does not visit a class twice and that keeps the number of crossings near the best value reached 18 crossings once and then went up again.
-For $4_1$, the search left the plateau within the time stated in \cref{sec:search}.
+For $4_1$, the beam search left the plateau after about 67{,}000 classes.
+\item \emph{The best-first search ends at a diagram without twist regions.}
+The search of the second stage of \cref{subsec:search} finishes within seconds for $4_1$.
+For $5_2$, it reached 17 crossings in one of the two cases and 19 crossings in the other case.
+The diagram with 17 crossings is alternating, it has no face with two edges, and the determinant of its knot is 5611.
+Since every twist region of this diagram has only one half twist, no 4-move on it lowers the number of crossings.
+We then allowed all other 4-moves as well, that is, the 4-moves with $k=1$ and $k=0$, which raise the number of crossings by 2 and 4 before the simplification.
+Together with the arc moves of \cref{subsec:search}, the 4-moves lead, through diagrams with at most 22 crossings, from this diagram to 9{,}355{,}320 diagrams up to isomorphism, and none of these diagrams has fewer than 17 crossings.
+In the other case, the same computation from a diagram with 19 crossings gives 1{,}103{,}303 diagrams, and none of them has fewer than 19 crossings.
+Hence a search with these moves can go below these numbers from these two diagrams only if it passes through diagrams with at least 23 crossings.
 \item \emph{Other scores did not help.}
-We replaced the number of crossings in the score by combinations of it with the hyperbolic volume, with $|\Delta(i)|$, with the span of the Jones polynomial, with the Morton--Franks--Williams lower bound for the braid index, with the number of Seifert circles of the diagram, and with a measure of the part of the diagram that is not algebraic.
+We replaced the number of crossings in the score by combinations of it with the hyperbolic volume, with $|\Delta(\sqrt{-1})|$, with the span of the Jones polynomial, with the Morton--Franks--Williams lower bound for the braid index, with the number of Seifert circles of the diagram, and with a measure of the part of the diagram that is not algebraic.
 We also kept several diagrams for each class.
 In all runs, the diagrams of the beam kept at least 19 crossings.
 The Morton--Franks--Williams bound did not go below $4$, and the number of Seifert circles did not go below $5$.
 \item \emph{Larger sets of targets were not reached.}
 The knot of a diagram is known to be 4-move trivial if the diagram is algebraic in the sense of Conway, if the diagram has at most three Seifert circles (then the knot is the closure of a 3-braid by the theorem of Yamada \cite{Yamada}), or if the knot is a 2-bridge knot \cite{Przytycki16}.
 We tested the diagrams of the beams for the first two conditions.
-We also compared their knots with the prime knots with at most 14 crossings, with all 2-bridge knots with at most 24 crossings, and with the knots of the diagrams in the certificates of \cref{sec:further}, first by the invariants of \cref{sec:search} and then with SnapPy.
+We also compared their knots with the prime knots with at most 14 crossings, with all 2-bridge knots with at most 24 crossings, and with the knots of the diagrams in the sequences of \cref{sec:further}, first by the invariants of \cref{subsec:search} and then with SnapPy.
 None of the diagrams satisfied either condition, and none of the knots was in any of the lists.
-In the last series alone, the runs examined about $9\times10^6$ classes of diagrams.
+In the third series alone, the runs examined about $9\times10^6$ classes of diagrams.
 \item \emph{The knots on the plateau are far from the known cases.}
 Among 3356 diagrams sampled from the beam of the first series, SnapPy identified none with a knot with at most 14 crossings.
 For 404 knots on the plateau, we computed the fundamental group of the double branched cover; it simplified to a cyclic group in no case, so none of these knots was recognized as a 2-bridge knot.
@@ -632,36 +739,14 @@ We counted the 4-moves that do not raise the number of crossings after simplific
 Among 3790 moves sampled on the plateau of $4_1$, there are 25 such moves; among 3648 moves sampled on the plateau of $5_2$, there is none.
 \item \emph{The number of crossings is not the reason.}
 In the same way as for $5_2$, each 2-cable of $T(2,5)$ is 4-move equivalent to a knot with a diagram with 21 crossings.
-From these diagrams, the search of \cref{sec:search} reached knots with 13 crossings after 8 and 7 moves, within five minutes (\cref{prop:T25}).
+From these diagrams, the same searches reached the trivial knot, and they also did so from diagrams with 29 crossings for the 2-cables of $T(2,7)$ (\cref{thm:further}\ref{item:T25}).
 \item \emph{Reformulations near the cable structure did not succeed.}
 The twist knots are related to each other by twists along a crossing circle, and the 2-cable of $5_2$ is obtained from the 2-cable of $4_1$, up to 4-moves, by twists along a circle around four strands of the doubled braid.
 We searched for sequences of 4-moves in the complement of such a circle, without success.
-For the second circle, an invariant from the Kauffman bracket skein module of the solid torus at a primitive 16th root of unity shows that the intermediate step that we aimed at is impossible.
-The notes in the package give the details.
 \end{enumerate}
-The searches for the 2-cables of $6_1$, $6_2$, and $6_3$, from diagrams with 25 crossings, did not leave the plateau either in runs of two hours.
-For the other knots with at most eight crossings, we only made runs of two minutes, also without success.
+For the 2-cables of $6_1$, $6_2$, and $6_3$, the searches started from diagrams with 25 crossings and did not reach a diagram with fewer than 21, 22, and 25 crossings, respectively.
+For the other knots with seven or eight crossings, except $7_1=T(2,7)$, we only made short runs, also without success.
 We do not know whether these observations reflect a real difference between $4_1$ and $5_2$ or only a weakness of the search.
-\end{remark}
-
-\begin{remark}\label{rem:burau}
-The following computation shows that a 4-move on the companion cannot be imitated on the braid-closure form of the 2-cable by 4-moves between adjacent strands of the braid and by twists inside the two pairs of strands; this is one reason why the search had to leave the cable structure.
-Let $\rho\colon B_4\to GL_4(\C)$ be the unreduced Burau representation specialized at $t=i$.
-For each $j\in\{1,2,3\}$, the matrix $\rho(\sigma_j)$ is diagonalizable with the eigenvalues $1$ and $-i$, so $\rho(\sigma_j)^4=I$.
-Hence $\rho$ is trivial on every conjugate of $\sigma_j^{4}$ and of $\sigma_j^{-4}$.
-Let $\sigma_B=\sigma_2\sigma_1\sigma_3\sigma_2$, the braid in which the pair of strands $\{1,2\}$ crosses the pair $\{3,4\}$; a 4-move between two strands of the companion braid becomes the insertion of $\sigma_B^4$ or of $\sigma_B^{-4}$ into the doubled braid.
-A direct computation shows that $\rho(\sigma_B^4)-I$ has rank $1$, and that $\rho(\sigma_B^4)\neq\rho(\sigma_1^a\sigma_3^b)$ for all $a,b\in\{0,1,2,3\}$, and hence for all integers $a,b$.
-Therefore $\sigma_B^4$ does not lie in the subgroup of $B_4$ generated by $\sigma_1$, $\sigma_3$, and the conjugates of $\sigma_1^4,\sigma_2^4,\sigma_3^4$.
-\end{remark}
-
-\begin{remark}\label{rem:reduction}
-If every $C_3$-move between knots could be realized by 4-moves, then \cref{conj:nakanishi} would follow.
-Indeed, the trefoil and the figure-eight knot are 4-move trivial, so a knot $K$ is 4-move equivalent to the connected sum of $K$ with several trefoils or with several figure-eight knots.
-The coefficient $a_2$ of $z^2$ in the Conway polynomial is additive under connected sum and takes the values $1$ and $-1$ on these two knots, so we may assume that $a_2(K)=0$.
-By a theorem of Habiro \cite[Proposition~7.1]{Habiro}, two knots are $C_3$-equivalent if and only if they have the same value of $a_2$; hence a knot with $a_2=0$ is $C_3$-equivalent to the trivial knot.
-On the other hand, a $\Delta$-move ($C_2$-move) cannot be realized by 4-moves.
-Otherwise, by the theorem of Murakami and Nakanishi \cite{MurakamiNakanishi}, all links with the same number of components and the same pairwise linking numbers would be 4-move equivalent, contrary to the example of \cite{DabkowskiPrzytycki}, whose pairwise linking numbers are all $0$.
-\end{remark}
 
 \begin{question}\label{q:next}
 Are the 2-cables $\cab{2}{1}(5_2)$ and $\cab{2}{-1}(5_2)$ 4-move trivial?
@@ -670,47 +755,25 @@ More generally, are the 2-cables of all twist knots, or of all knots with at mos
 
 \begin{question}\label{q:cable}
 Is there a general argument that changes the 2-cable $\cab{2}{q}(K)$ into $K$, or into a knot simpler than $\cab{2}{q}(K)$, by 4-moves?
-The first 20 moves of \cref{tab:moves} may contain such an argument in disguise, but we have not been able to extract one.
+The first 13 moves of \cref{fig:atlas} may contain such an argument in disguise, but we have not been able to extract one.
 \end{question}
 
 \begin{question}\label{q:u4}
-What is the 4-move unknotting number of $\cab{2}{1}(4_1)$? By \cref{rem:u4}, it lies between $3$ and $27$.
+What is the 4-move unknotting number of $\cab{2}{1}(4_1)$? By \cref{rem:u4}, it lies between $3$ and $20$.
 \end{question}
 
-\section{Files}\label{sec:files}
+\section{Code and data}\label{sec:files}
 
-The certificates and the programs are archived at
-\begin{center}
-\fillin{Zenodo DOI}
-\end{center}
-and they are developed at \url{https://github.com/uekijun46/fourmove-search}.
-An animation of the 27 moves of \cref{tab:moves}, with all Reidemeister moves between them, is archived at \fillin{Zenodo DOI of the video} and can be watched at \fillin{URL of the video}.
-The following files concern \cref{thm:main}.
-\begin{itemize}
-\item \texttt{results/fig8\_2cable.json}: the certificate. It contains the braid word \cref{eq:braid}, the 27 diagrams as slot adjacencies, the 27 moves, and the witnesses of \cref{subsec:reidemeister}.
-The files number the diagrams from $0$, so the diagram $D_i$ of this paper is the diagram $D_{i-1}$ of the file.
-\item \texttt{check.py}, with \texttt{certlib.py} and \texttt{fm.py}: the checking program of \cref{subsec:reidemeister}.
-It runs by the following two commands.
-\begin{center}
-\texttt{pip install snappy regina networkx}\\
-\texttt{python3 check.py results/fig8\_2cable.json}
-\end{center}
-We ran all checks of this paper with SnapPy~3.3.2, which includes \texttt{spherogram}~2.4.1, and with Regina~7.4.1.
-The recorded seeds refer to this version of \texttt{spherogram}; if another version runs differently, then \texttt{check.py} searches for a new witness.
-\item \texttt{check\_cert.py}: the second check of \cref{rem:geometric}; \texttt{kt\_identity.py}: the test of \cref{rem:deltai}.
-\item \texttt{kbeam.py}: the search program of \cref{sec:search}.
-\item The programs that produced the figures, the 135 elementary steps, and the animation.
-\end{itemize}
-The following files concern \cref{sec:further,rem:five-two}.
-\begin{itemize}
-\item The directories \texttt{results/3/}, \dots, \texttt{results/14/}: the 59937 certificates of \cref{prop:thirteen}. They were found by the program \texttt{table\_search.py}.
-\item \texttt{check\_tables.py}: the program that checks that every certificate ends at the trivial knot or at a knot with a certificate.
-\item The certificates of \cref{tab:others}: \texttt{results/*.json}, and the directories \texttt{results/cables/} and \texttt{results/torus/}.
-\item The search programs and the notes on the 2-cables of $5_2$.
-\end{itemize}
+The programs and the recorded sequences are archived in the repository \cite{UekiCode}, which is developed at \url{https://github.com/uekijun46/fourmove-search}.
+The animation of \cref{subsec:animation} is archived in \cite{UekiVideo}.
+The repository contains the recorded sequences of this paper, the checking program of \cref{subsec:reidemeister}, the programs that produce the animation, the program of \cref{rem:geometric}, the search programs, and notes on the searches of \cref{sec:five-two}.
+Its README describes the files and how to run the checks.
+The checking program needs only Python.
+We used SnapPy~3.3.2, which includes \texttt{spherogram}~2.4.1, for the diagrams of the table of knots, for the identification of knots, and for the invariants of \cref{sec:observations}, and Regina~7.4.1 for the HOMFLYPT polynomial of \cref{rem:u4}.
 
 \subsection*{Use of AI tools}
-The results of this paper were obtained from October to December 2026 in collaboration with Claude Opus~5.5 (Anthropic): the search programs, the checking programs, and the certificates were written and run in dialogue with this model.
+The results of this paper were obtained from October to December 2026 in collaboration with Claude Opus~5.5 (Anthropic): the search programs and the checking programs were written and run in dialogue with this model, and the sequences were found in this way.
+The second stage of the search (\cref{subsec:search}), the sequences in their present form, the program that checks them, and the present version of the animation were made with Claude Opus~5.6 (Anthropic).
 Claude Fable~5.2 (Anthropic) was used to prepare and to polish the text and the figures.
 The author takes full responsibility for the content of the paper.
 
