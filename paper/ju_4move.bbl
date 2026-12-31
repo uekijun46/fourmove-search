@@ -112,10 +112,11 @@ J{\'o}zef~H. Przytycki, \emph{{$t_k$} moves on links}, Braids ({S}anta {C}ruz,
 
 \bibitem[Uek27a]{UekiCode}
 Jun Ueki, \emph{Programs and data for ``{U}nknotting by 4-moves''}, 2027,
-  Zenodo, \codedoi.
+  \url{https://github.com/uekijun46/fourmove-search}.
 
 \bibitem[Uek27b]{UekiVideo}
 \bysame, \emph{Unknotting the 2-cable of the figure-eight knot by 4-moves:
-  animation}, 2027, Zenodo, \videodoi; also available at \videourl.
+  animation}, 2027, In preparation; a link will be placed at
+  \url{https://github.com/uekijun46/fourmove-search}.
 
 \end{thebibliography}
