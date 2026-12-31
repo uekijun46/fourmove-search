@@ -8,6 +8,16 @@
 \providecommand{\href}[2]{#2}
 \begin{thebibliography}{BBP{\etalchar{+}}25}
 
+\bibitem[ABFR24]{ABFR}
+Lambert A'Campo, Sebastian Baader, Livio Ferretti, and Levi Ryffel, \emph{Two
+  strand twisting}, New York J. Math. \textbf{30} (2024), 774--782,
+  \href{https://arxiv.org/abs/2209.06439}{arXiv:2209.06439}.
+
+\bibitem[Ali26]{Ali26}
+Danish Ali, \emph{Unknotting the {$(2,1)$}-cable of the figure-eight knot by
+  4-moves}, 2026, Preprint,
+  \href{https://arxiv.org/abs/2612.33831}{arXiv:2612.33831}.
+
 \bibitem[Ask99a]{Askitas99}
 Nikolaos~A. Askitas, \emph{A note on 4-equivalence}, J. Knot Theory
   Ramifications \textbf{8} (1999), no.~3, 261--263. \MR{1691441}
@@ -24,6 +34,15 @@ Nikolaos~A. Askitas, \emph{A note on 4-equivalence}, J. Knot Theory
 Benjamin~A. Burton, Ryan Budney, William Pettersson, et~al., \emph{Regina:
   Software for low-dimensional topology}, Version 7.4.1,
   \url{https://regina-normal.github.io/}, 1999--2025.
+
+\bibitem[BHT13]{BHT}
+Mark Brittenham, Susan Hermiller, and Robert~G. Todd, \emph{4-moves and the
+  {D}abkowski--{S}ahi invariant for knots}, J. Knot Theory Ramifications
+  \textbf{22} (2013), no.~11, 1350069.
+
+\bibitem[Bor17]{Borodzik}
+Maciej Borodzik, \emph{Untwisting number and {B}lanchfield pairings}, 2017,
+  Preprint, \href{https://arxiv.org/abs/1709.10269}{arXiv:1709.10269}.
 
 \bibitem[CDGW]{SnapPy}
 Marc Culler, Nathan~M. Dunfield, Matthias Goerner, and Jeffrey~R. Weeks,
@@ -46,6 +65,10 @@ Mieczys{\l}aw~K. D{\k{a}}bkowski and J{\'o}zef~H. Przytycki, \emph{Burnside
   theory}, Proc. Natl. Acad. Sci. USA \textbf{101} (2004), no.~50,
   17357--17360. \MR{2110443}
 
+\bibitem[Fox58]{Fox58}
+Ralph~H. Fox, \emph{Congruence classes of knots}, Osaka Math. J. \textbf{10}
+  (1958), 37--41.
+
 \bibitem[GBVS18]{GuervilleViuSos}
 Beno{\^\i}t Guerville-Ball{\'e} and Juan Viu-Sos, \emph{Ineffectiveness of
   homotopical invariants on {N}akanishi's 4-move conjecture}, 2018, Preprint,
@@ -64,6 +87,10 @@ Rob {Kirby (ed.)}, \emph{Problems in low-dimensional topology}, Geometric
 Taizo Kanenobu and Hideo Takioka, \emph{4-move distance of knots}, J. Knot
   Theory Ramifications \textbf{31} (2022), no.~9, Paper No. 2250049, 14 pp.
   \MR{4475491}
+
+\bibitem[McC19]{McCoy}
+Duncan McCoy, \emph{Null-homologous twisting and the algebraic genus}, 2019,
+  Preprint, \href{https://arxiv.org/abs/1908.04043}{arXiv:1908.04043}.
 
 \bibitem[Nak84]{Nakanishi84}
 Yasutaka Nakanishi, \emph{Fox's congruence modulo {$(2,1)$}},
@@ -84,17 +111,11 @@ J{\'o}zef~H. Przytycki, \emph{{$t_k$} moves on links}, Braids ({S}anta {C}ruz,
   \href{https://arxiv.org/abs/1512.09162}{arXiv:1512.09162}. \MR{3544442}
 
 \bibitem[Uek26a]{UekiCode}
-Jun Ueki, \emph{fourmove-search: programs and data for ``{U}nknotting the
-  2-cable of the figure-eight knot by 4-moves''}, 2026, Zenodo, \codedoi.
+Jun Ueki, \emph{Programs and data for ``{U}nknotting by 4-moves''}, 2026,
+  Zenodo, \codedoi.
 
 \bibitem[Uek26b]{UekiVideo}
 \bysame, \emph{Unknotting the 2-cable of the figure-eight knot by 4-moves:
-  animation of the 21 moves}, 2026, Zenodo, \videodoi; also available at
-  \videourl.
-
-\bibitem[Yam87]{Yamada}
-Shuji Yamada, \emph{The minimal number of {S}eifert circles equals the braid
-  index of a link}, Invent. Math. \textbf{89} (1987), no.~2, 347--356.
-  \MR{894383}
+  animation}, 2026, Zenodo, \videodoi; also available at \videourl.
 
 \end{thebibliography}

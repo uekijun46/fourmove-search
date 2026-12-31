@@ -1,25 +1,31 @@
 \documentclass[11pt,a4paper]{ltjsarticle}
-\usepackage[margin=25mm]{geometry}
+\usepackage[margin=30mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{booktabs,array,graphicx,tikz}
 \usetikzlibrary{calc}
 \usepackage{enumitem}
-\usepackage[unicode,colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black,linktoc=page]{hyperref}
-\usepackage[nameinlink]{cleveref}
+\usepackage[unicode,linktocpage=true]{hyperref}
+\usepackage{cleveref}
+\usepackage{time}
 
 % only the number is a link
 \crefformat{section}{#2#1#3~節}
 \crefformat{subsection}{#2#1#3~節}
 \crefformat{theorem}{定理~#2#1#3}
 \crefformat{proposition}{命題~#2#1#3}
+\crefformat{thmA}{定理~#2#1#3}
+\crefformat{propA}{命題~#2#1#3}
 \crefformat{lemma}{補題~#2#1#3}
 \crefformat{corollary}{系~#2#1#3}
 \crefformat{remark}{注意~#2#1#3}
+\crefformat{example}{例~#2#1#3}
 \crefformat{question}{問題~#2#1#3}
 \crefformat{conjecture}{予想~#2#1#3}
 \crefformat{figure}{図~#2#1#3}
 \crefformat{table}{表~#2#1#3}
 \crefformat{equation}{(#2#1#3)}
+\crefmultiformat{section}{#2#1#3}{，#2#1#3~節}{，#2#1#3}{，#2#1#3~節}
+\crefmultiformat{theorem}{定理~#2#1#3}{，#2#1#3}{，#2#1#3}{，#2#1#3}
 \crefmultiformat{proposition}{命題~#2#1#3}{，#2#1#3}{，#2#1#3}{，#2#1#3}
 \newcommand{\crefpairconjunction}{，}
 
@@ -29,9 +35,15 @@
 \newtheorem{lemma}[theorem]{補題}
 \newtheorem{corollary}[theorem]{系}
 \newtheorem{conjecture}[theorem]{予想}
+\newtheorem{thmA}{定理}
+\renewcommand{\thethmA}{\Alph{thmA}}
+\newtheorem{propA}[thmA]{命題}
+\numberwithin{equation}{section}
+\emergencystretch=2em
 \theoremstyle{definition}
 \newtheorem{remark}[theorem]{注意}
 \newtheorem{question}[theorem]{問題}
+\newtheorem{example}[theorem]{例}
 \renewcommand{\proofname}{証明}
 \renewcommand{\figurename}{図}
 \renewcommand{\tablename}{表}
@@ -103,7 +115,8 @@
   \end{minipage}}
 
 \newcommand{\Z}{\mathbb{Z}}
-\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\I}{\sqrt{-1}}
 \newcommand{\unknot}{U}
 \newcommand{\cab}[2]{C_{#1,#2}}
 \newcommand{\fillin}[1]{\textcolor{red}{［#1］}}
@@ -112,30 +125,32 @@
 \newcommand{\videodoi}{\fillin{動画の Zenodo DOI}}
 \newcommand{\videourl}{\fillin{動画の URL}}
 \newcommand{\fmove}{\overset{4}{\longleftrightarrow}}
-\DeclareMathOperator{\vol}{vol}
 \DeclareMathOperator{\Arf}{Arf}
 
-\title{8 の字結び目の 2-ケーブルを 4-move でほどく\\[4pt]
-\large（``Unknotting the 2-cable of the figure-eight knot by 4-moves'' の日本語訳）}
-\author{植木 潤（お茶の水女子大学）}
-\date{2026 年 12 月 26 日}
+\title{\bfseries 4-move で結び目をほどく\\[4pt]
+\large（``Unknotting by 4-moves'' の日本語訳）}
+\author{\Large 植木 潤}
+\date{}
 
 \renewcommand{\floatpagefraction}{0.6}\renewcommand{\topfraction}{0.9}\renewcommand{\textfraction}{0.08}
 \begin{document}
 \maketitle
 
 \begin{abstract}
-4-move とは，結び目図式の並んで走る 2 本の弧の間に 4 個の半ひねりを入れる操作である．
-1979 年に中西は，すべての結び目は 4-move によって自明な結び目に移せると予想した．
-8 の字結び目の 2-ケーブルは 17 交点の結び目で，最小の反例候補とみなされてきた．
-本稿では，この結び目が 21 回の 4-move からなる具体的な列によって自明な結び目に移ることを示す．どの 4-move も交点の個数を増やさない．
-列は計算機による探索で見つけた．
-すべての手は記録してあり，短いプログラムで確認できる．また，すべての手をアニメーションで見ることができる．
-同じ方法で，14 交点以下の素な結び目すべてと，トーラス結び目 $T(2,5)$ と $T(2,7)$ の 2-ケーブルすべてについて，予想を確かめる．
-これに対して，結び目 $5_2$ の 2-ケーブルは同じ探索ではほどけなかった．試したことと，この場合がどう違うかを報告する．
+4-move とは，2 本の弧の間に 4 個の半ひねりを入れる，または取り除く操作である．
+1979 年に中西は，すべての結び目は 4-move でほどけると予想した．
+本稿では，14 交点以下の素な結び目すべて，8 の字結び目とトーラス結び目 $T(2,5)$，$T(2,7)$ の 2-ケーブルすべて，および 6 個のトーラス結び目について，この予想を確かめる．
+8 の字結び目の 2-ケーブルについては，16 回の 4-move からなり，どの 4-move も交点の個数を増やさない列を与える．
+次に，4-move を逆向きの 2 本の弧の間のものに限る．
+結び目 $K$ がこのような 4-move だけでほどけるための必要十分条件は，HOMFLYPT 多項式が $P(K;\sqrt{-1},z)=1$ をみたすことであると予想し，14 交点以下の素な結び目すべてについてこれを確かめる．
+また，$K$ がこのような 4-move によって Alexander 多項式が自明な結び目に移るための必要十分条件は，$2$ を法として $\Delta_K(t)\equiv1$ であることを証明する．
 \end{abstract}
 
-% \tableofcontents   % 短い論文なので省いた
+{\renewcommand{\thefootnote}{}\footnotetext{\textit{Date:} \today \ \ \now \ (GMT=JST$-9$). \\
+\textit{2020 Mathematics Subject Classification.} 57K10 (primary); 57K14, 57-08 (secondary).\\
+\textit{Keywords.} 4-move, antiparallel 4-move, Nakanishi's conjecture, cable knot, figure-eight knot, HOMFLYPT polynomial, Alexander polynomial.}}
+
+{\small \setcounter{tocdepth}{1}\tableofcontents}
 
 \section{序}\label{sec:intro}
 
@@ -158,39 +173,64 @@
 \end{figure}
 
 この予想は，12 交点以下のすべての結び目について知られている \cite{DJKS}．
-小さな結び目のケーブルは，試金石の役割を果たしてきた．
-Askitas は 1999 年に，当時知られていた最小の未解決の場合 \cite[Problem~1.59(3)]{Kirby} である三葉結び目の 2-ケーブルが 4-move 自明であることを示し，8 の字結び目の 2-ケーブルを，最も簡単な反例である可能性が高いものとして挙げた \cite{Askitas99}．
-\cite{Askitas26} でも，8 の字結び目の 2-ケーブルが未解決の最小の場合として述べられている．
+Askitas は 1999 年に，三葉結び目の 2-ケーブルが 4-move 自明であることを示し，8 の字結び目の 2-ケーブルを，最も簡単な反例である可能性が高いものとして挙げた \cite{Askitas99}．
+ここで結び目の \emph{2-ケーブル}とは，奇数 $q$ に対する $(2,q)$-ケーブルのことである．
 
-\begin{theorem}\label{thm:main}
-任意の奇数 $q$ に対して，8 の字結び目の $(2,q)$-ケーブルは 4-move 自明である．
-\end{theorem}
-
-証明は，$(2,-1)$-ケーブルの 17 交点の図式を自明な結び目の図式に移す，21 回の 4-move の具体的な列である（\cref{fig:atlas}）．
-2 つの 4-move の間では，1 本の弧が図式の残りの部分の上または下をすべる移動を，4 回以下だけ行う．
-列の図式はどれも 18 交点以下であり，列の 4-move はどれも交点の個数を増やさない．
-すべての手はファイルに記録してあり，短いプログラムが 1 つずつ確認する．この検証は組合せ的であり，結び目理論のソフトウェアを使わない．
-これらの手をすべて見せるアニメーションがある \cite{UekiVideo}．
-列は AI ツールを用いた計算機探索で見つけた．証明は，列をどのように見つけたかにはよらない．
-同じ方法で次が得られる．
-
-\begin{theorem}\label{thm:further}
-次の 2 つが成り立つ．\nopagebreak
+\begin{thmA}\label{thm:main}
+次の結び目は 4-move 自明である．\nopagebreak
 \begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*,nosep]
-\item\label{item:tables} 14 交点以下の素な結び目はすべて 4-move 自明である．
-したがって，それらの連結和もすべて 4-move 自明である．
-\item\label{item:T25} 任意の奇数 $q$ に対して，トーラス結び目 $T(2,5)$ と $T(2,7)$ の $(2,q)$-ケーブルは 4-move 自明である．
+\item\label{item:tables} 14 交点以下のすべての素な結び目．したがって，それらのすべての連結和．
+\item\label{item:fig8} 8 の字結び目 $4_1$ のすべての 2-ケーブル．
+\item\label{item:T25} トーラス結び目 $T(2,5)$ と $T(2,7)$ のすべての 2-ケーブル．
+\item\label{item:torus} トーラス結び目 $T(4,5)$，$T(4,7)$，$T(4,9)$，$T(4,11)$，$T(5,6)$，$T(5,7)$．
 \end{enumerate}
-\end{theorem}
+\end{thmA}
 
-これに対して，8 の字結び目の次のツイスト結び目である $5_2$ の 2-ケーブルは，同じ探索ではほどけなかった．探索は 1000 万個以上の図式を調べている．
-この探索を \cref{sec:five-two} で報告する．$5_2$ の 2-ケーブルは，予想の次の試金石として自然である．
+手の列はすべて記録してあり，短いプログラムで確認できる（\cref{subsec:reidemeister}）．
+\ref{item:fig8} は，我々とは独立に，Ali \cite{Ali26} によっても証明されている（\cref{subsec:search}）．$(2,1)$-ケーブルに対する Ali の列は 19 回の 4-move からなり，\cref{sec:sequence} の列は 16 回の 4-move からなる．
 
-\cref{sec:background} で，4-move と予想についての背景を述べる．
-\cref{sec:sequence} と \cref{sec:verification} が，\cref{thm:main} の完全な証明，すなわち手の列とその検証である．
-それより後の節は，互いに独立に読める．\cref{sec:observations} では列についての観察と探索の方法を述べ，\cref{sec:further} で \cref{thm:further} を証明し，\cref{sec:five-two} で $5_2$ の 2-ケーブルについて報告する．
+結び目を向き付けると，4-move の 2 本の弧は同じ向きであるか逆向きであるかのどちらかである．これに応じて，4-move を\emph{平行}または\emph{反平行}とよぶ．
+これは結び目の向きの選び方によらない．
+結び目が\emph{反平行 4-move 自明}であるとは，その図式が有限回の反平行な 4-move と Reidemeister 移動によって自明な結び目の図式に移ることをいう．
+結び目 $K$ の HOMFLYPT 多項式を $P(K;t,z)$ で表す．スケイン関係式は $t^{-1}P(L_+)-tP(L_-)=zP(L_0)$ とする．
+反平行な 4-move が多項式 $P(K;\I,z)$ を変えないことは知られている \cite[Proposition~2(iii)]{ABFR}, \cite[Lemma~3.5]{KT}．
+したがって，反平行 4-move 自明な結び目 $K$ はすべて
+\begin{equation}\label{eq:star}
+P(K;\I,z)=1
+\end{equation}
+をみたす．
 
-\section{4-move と予想}\label{sec:background}
+\begin{thmA}\label{thm:anti}
+$K$ を 14 交点以下の素な結び目，またはそのような結び目の連結和とする．
+このとき，$K$ が反平行 4-move 自明であるための必要十分条件は $P(K;\I,z)=1$ である．
+\end{thmA}
+
+条件 \cref{eq:star} から，Alexander 多項式 $\Delta_K(t)$ が $2$ を法として $1$ に合同であることが従うが，逆は成り立たない．実際，Conway 結び目の Alexander 多項式は自明であるが，この結び目は \cref{eq:star} をみたさない．
+Alexander 多項式の段階では，この合同式のほかに障害はない．
+これを，少し一般的な操作について述べる．
+正の整数 $n$ に対して，\emph{反平行な $2n$-move} とは，逆向きの 2 本の弧の間に同じ巻き方の $2n$ 個の半ひねりを入れる，または取り除く操作である．
+反平行な 4-move は $n=2$ の場合である．
+
+\begin{propA}\label{prop:alexander}
+$p$ を素数とし，$K$ を結び目とする．
+$p$ を法として $\Delta_K(t)\equiv1$ であるための必要十分条件は，$K$ が有限回の反平行な $2p$-move と Reidemeister 移動によって，Alexander 多項式が自明な結び目に移ることである．
+\end{propA}
+
+\begin{conjecture}\label{conj:anti}
+結び目 $K$ が反平行 4-move 自明であるための必要十分条件は $P(K;\I,z)=1$ である．
+\end{conjecture}
+
+\cref{prop:alexander} の $p=2$ の場合により，\cref{conj:anti} は Alexander 多項式が自明な結び目について証明すれば十分である（\cref{subsec:conjecture}）．
+
+本稿の構成は次のとおりである．
+\cref{sec:background} では，4-move と知られている結果を復習する．
+\cref{sec:sequence} では，$4_1$ の 2-ケーブルに対する 16 回の 4-move の列を与え，記録した手とそれを確認するプログラムを説明し，列の見つけ方を述べる．
+\cref{sec:further} では，\cref{thm:main} の残りの部分を証明する．
+\cref{sec:anti} では，反平行な操作を調べ，\cref{thm:anti} と \cref{prop:alexander} を証明する．
+\cref{sec:five-two} では，我々の探索ではほどけなかった $5_2$ の 2-ケーブルについて報告し，それらが $4_1$ の 2-ケーブルより難しいように見えるのはなぜかを問う．
+\cref{sec:files} では，プログラムとデータについて述べる．
+
+\section{背景}\label{sec:background}
 
 \subsection{4-move}\label{subsec:fourmove}
 4-move の定義で，2 本の弧とは，交点を含まない平面上の円板と図式との共通部分のことである．この操作は結び目の向きを使わない．
@@ -225,18 +265,18 @@ Askitas は 1999 年に，当時知られていた最小の未解決の場合 \c
 2-move は交差交換であるから，すべての結び目は 2-move によって自明な結び目に移る．
 3-move についての対応する予想は Montesinos と中西によるもので，絡み目に関する予想である．これは D\k{a}bkowski と Przytycki によって否定された \cite{DP3move}．
 
-\subsection{予想とケーブル}\label{subsec:history}
+\subsection{知られている結果}\label{subsec:history}
 \cref{conj:nakanishi} は，12 交点以下の結び目のほか，2-代数的結び目（Conway の意味の代数的結び目），および 3-ブレイドの閉包である結び目についても知られている \cite[\S3]{Przytycki16}．
-以下，結び目の \emph{2-ケーブル}とは，奇数 $q$ に対する $(2,q)$-ケーブルのことである（\cref{subsec:cables}）．
-Kirby の問題集では，三葉結び目のある 2-ケーブルが，知られている最小の未解決の場合として，「Nakanishi 1994」という注記とともに挙げられている \cite[Problem~1.59(3)]{Kirby}．\cite[\S3]{Przytycki16} によれば，中西は当時，この結び目は 4-move では簡単にできないのではないかと考えていた．
-Askitas は，この結び目の簡約 \cite{Askitas99} の後，そのタングル版を与えた．これにより，いくつかの三葉結び目の連結和の任意の 2-ケーブルは 4-move 自明である \cite[Corollary~1.2]{Askitas99b}．
-
-絡み目への 4-move については，河内が「リンクホモトピックな 2 つの絡み目はつねに 4-move 同値か」と問うた．
-D\k{a}bkowski と Przytycki はこの問いに否定的に答えた．彼らは Burnside 群を用いて，自明な絡み目にリンクホモトピックなある 3 成分絡み目が，自明な絡み目と 4-move 同値でないことを示した \cite{DabkowskiPrzytycki}．
+Askitas は，三葉結び目の 2-ケーブルの簡約のタングル版も与えた．これにより，いくつかの三葉結び目の連結和の任意の 2-ケーブルは 4-move 自明である \cite[Corollary~1.2]{Askitas99b}．
+絡み目については，「リンクホモトピックな 2 つの絡み目はつねに 4-move 同値か」という河内の問いに，D\k{a}bkowski と Przytycki が否定的に答えた \cite{DabkowskiPrzytycki}．
 結び目については，障害は知られていない．
-Guerville-Ball\'e と Viu-Sos は，補空間の基本群を経由して定まり 4-move で保たれる結び目の不変量は，すべての結び目で同じ値をとることを示した \cite{GuervilleViuSos}．
+D\k{a}bkowski と Sahi は，補空間の基本群の商で 4-move で保たれるものを定義した．Brittenham，Hermiller，Todd は，橋数 $3$ のすべての結び目と，20 交点以下のほとんどすべての交代結び目について，この群が自明な結び目の場合と同じであることを示した \cite{BHT}．
+より一般に，Guerville-Ball\'e と Viu-Sos は，補空間の基本群を経由して定まり 4-move で保たれる結び目の不変量は，すべての結び目で同じ値をとることを示した \cite{GuervilleViuSos}．
 
-\section{21 手}\label{sec:sequence}
+逆向きの 2 本の紐の間のひねりは，Fox の意味での結び目の合同 \cite{Fox58,NakanishiSuzuki} の特別な場合であり，Przytycki はこれを $\bar t_{2n}$-move の名で系統的に調べた \cite{Przytycki88}．この記号では，平行な 4-move は $t_4$-move，反平行な $2n$-move は $\bar t_{2n}$-move である．
+次のことが知られている．$5_2$ は反平行 4-move 自明である \cite[Example~3.3]{Przytycki88}．ツイスト結び目 $4_1,6_1,8_1,\dots$ のうち反平行 4-move 自明なものは，ひねりの回転数が偶数のものに限る \cite[Proposition~4]{ABFR}．非自明なファイバー結び目は反平行 4-move 自明でない \cite[Theorem~1]{ABFR}．
+
+\section{8 の字結び目の 2-ケーブル}\label{sec:sequence}
 
 \subsection{ケーブル}\label{subsec:cables}
 $K$ を結び目とし，$q$ を奇数とする．
@@ -287,74 +327,57 @@ $4_1$ の 4 交点の図式はねじれ数が $0$ である．
 たとえば Reidemeister III 移動は，2 個の交点を通る上の弧を，2 個の交点を通る別の上の弧に取り替える弧の移動である．
 弧の移動では 1 本の弧だけが動き，その弧は他のすべてより上または下にとどまるので，絵の上で見てとりやすい．そのため，手の列は弧の移動を用いて述べる．
 
-\subsection{最初の 2 ステップ}\label{subsec:first}
-\cref{fig:move1} に列の始まりを示す．
-図式 $D_1$ で，赤い弧は 3 個の交点を通る上の弧である．
-弧の移動でこれを 3 個の交点を通る別の上の弧に取り替えると，17 交点の図式 $E_1$ が得られる．
-$E_1$ では，赤い紐と青い紐が 2 個の半ひねりからなるひねり領域をなす．
-最初の 4-move は，このひねり領域に施す．
+\subsection{列}\label{subsec:sequence}
+\cref{fig:move1} の左半分に，列の最初の 4-move を示す．
+図式 $D_1$ で，赤い紐と青い紐は 2 個の半ひねりからなるひねり領域をなす．
 これは \cref{fig:4move} の $k=2$ の場合である．すなわち，この 4-move はひねり領域の 2 個の交点を反転し，図式の残りの部分を変えない．
-その結果が図式 $D_2$ である．
+右半分は最初の弧の移動であり，3 個の交点を通る上の弧を，3 個の交点を通る別の上の弧に取り替えている．
 
 \begin{figure}[ht]
 \centering
-\includegraphics[width=0.96\textwidth]{move1.pdf}
-\caption{列の始まり．
-左から順に，図式 $D_1$（赤い弧は上の弧），弧の移動の後の図式 $E_1$（赤い紐と青い紐がひねり領域をなす），最初の 4-move の後の図式 $D_2$（赤い紐と青い紐の間の 2 個の交点が反転している）．}
+\includegraphics[width=\textwidth]{move1.pdf}
+\caption{左：$D_1=E_1$ から $D_2$ への最初の 4-move．赤い紐と青い紐の間の 2 個の交点が反転する．
+右：$D_1$ より後の最初の弧の移動．図式 $D_3$ に施すもので，赤い上の弧が動く．}
 \label{fig:move1}
 \end{figure}
 
-\subsection{列}\label{subsec:sequence}
-列は同じように続く．
 列は図式
 \[
-D_1,\ E_1,\ D_2,\ E_2,\ \dots,\ D_{21},\ E_{21},\ D_{22}
+D_1,\ E_1,\ D_2,\ E_2,\ \dots,\ D_{16},\ E_{16},\ D_{17}
 \]
-からなる．各 $i\in\{1,\dots,21\}$ について，$D_i$ は弧の移動で $E_i$ に移り，$E_i$ は 1 回の 4-move で $D_{i+1}$ に移る．
-\cref{fig:atlas} に図式 $E_1,\dots,E_{21}$ を示す．
-各図式 $E_i$ で，赤い紐と青い紐は $k_i\in\{2,3,4\}$ 個の半ひねりからなるひねり領域をなす．第 $i$ 手の 4-move は，これを $k_i-4$ 個の半ひねりに取り替える．
-ひねり領域が\emph{右巻き}であるとは，その 2 本の紐に領域に沿って同じ向きを付けたとき，交点が正であることをいう．そうでないとき\emph{左巻き}という．これは向きの選び方によらない．
-第 $i$ 手の 4-move は，右巻きのひねり領域を左巻きに，左巻きのひねり領域を右巻きに変える．ただし $k_{21}=4$ の場合は，半ひねりが残らない．
+からなる．各 $i\in\{1,\dots,16\}$ について，$D_i$ は弧の移動で $E_i$ に移り，$E_i$ は 1 回の 4-move で $D_{i+1}$ に移る．
+\cref{fig:atlas} に図式 $E_1,\dots,E_{16}$ を示す．
+各図式 $E_i$ で，赤い紐と青い紐は $k_i\in\{2,3\}$ 個の半ひねりからなるひねり領域をなす．第 $i$ 手の 4-move は，これを $k_i-4$ 個の半ひねりに取り替える．
 
 \begin{proposition}\label{prop:sequence}
-$r_1,\dots,r_{21}$ を，順に $1,1,3,1,1,4,2,2,1,0,3,1,1,0,2,0,2,0,2,0,2$ とする．
-各 $i\in\{1,\dots,21\}$ について，図式 $D_i$ は $r_i$ 回の弧の移動によって図式 $E_i$ に移り，$E_i$ は 1 回の 4-move によって $D_{i+1}$ に移る．
-図式 $D_{22}$ は 1 交点であり，1 回の Reidemeister I 移動によって交点のない図式に移る．
-図式 $D_i$ と $E_i$，および弧の移動の間に現れる図式は，すべて 18 交点以下である．
+$r_1,\dots,r_{16}$ を，順に $0,0,4,2,3,1,3,2,4,4,2,2,0,3,3,1$ とする．
+各 $i\in\{1,\dots,16\}$ について，図式 $D_i$ は $r_i$ 回の弧の移動によって図式 $E_i$ に移り，$E_i$ は 1 回の 4-move によって $D_{i+1}$ に移る．
+図式 $D_{17}$ は 7 交点であり，3 回の Reidemeister II 移動と 1 回の Reidemeister I 移動によって交点のない図式に移る．
+図式 $D_i$ と $E_i$，および弧の移動の間に現れる図式は，すべて 19 交点以下である．
 \end{proposition}
 
-\cref{prop:sequence} は \cref{sec:verification} で証明する．
-4-move は全部で 21 回，弧の移動は 29 回である．
-$k_i=2$ となる $i$ は 16 個，$k_i=3$ となる $i$ は 4 個あり，$k_i=4$ となるのは $i=21$ だけである．
+\cref{prop:sequence} は \cref{subsec:reidemeister} で証明する．
+4-move は全部で 16 回，弧の移動は 34 回である．
+$k_i=2$ となる $i$ は 10 個，$k_i=3$ となる $i$ は 6 個ある．
 したがって，この列の 4-move はどれも交点の個数を増やさない．
-$D_3$ から $E_3$ への弧の移動のうち 1 回は，交点の個数を 17 個から 18 個に増やす．列の中で交点の個数が増えるのは，このステップだけである．
 
-\begin{proof}[\cref{thm:main} の証明]
+\begin{proof}[\cref{thm:main}\ref{item:fig8} の証明]
 \cref{prop:sequence} により，図式 $D_1$ の結び目は 4-move 自明である．
 この結び目は $\cab{2}{-1}(4_1)$ であるから，\cref{lem:allq} により主張が従う．
 \end{proof}
 
-\begin{figure}[p]
+\begin{figure}[t]
 \centering
-\atlascell{1}{17}{}{$2\to-2$, 反平行}\hfill\atlascell{2}{17}{}{$2\to-2$, 反平行}\hfill\atlascell{3}{18}{}{$2\to-2$, 反平行}\hfill\atlascell{4}{18}{}{$2\to-2$, 反平行}\hfill\atlascell{5}{18}{}{$2\to-2$, 平行}\hfill\atlascell{6}{18}{}{$2\to-2$, 反平行}%
+\atlascell{1}{17}{}{$2\to-2$, 反平行}\hfill\atlascell{2}{17}{}{$2\to-2$, 反平行}\hfill\atlascell{3}{18}{}{$2\to-2$, 反平行}\hfill\atlascell{4}{19}{}{$2\to-2$, 反平行}\hfill\atlascell{5}{19}{}{$3\to-1$, 平行}\hfill\atlascell{6}{17}{}{$2\to-2$, 反平行}%
 \par\vspace{6pt}
-\atlascell{7}{18}{}{$2\to-2$, 反平行}\hfill\atlascell{8}{18}{}{$2\to-2$, 平行}\hfill\atlascell{9}{18}{}{$2\to-2$, 平行}\hfill\atlascell{10}{18}{}{$2\to-2$, 反平行}\hfill\atlascell{11}{18}{}{$3\to-1$, 平行}\hfill\atlascell{12}{16}{}{$2\to-2$, 反平行}%
+\atlascell{7}{18}{}{$2\to-2$, 平行}\hfill\atlascell{8}{18}{}{$2\to-2$, 平行}\hfill\atlascell{9}{17}{}{$2\to-2$, 平行}\hfill\atlascell{10}{17}{}{$3\to-1$, 反平行}\hfill\atlascell{11}{15}{}{$3\to-1$, 平行}\hfill\atlascell{12}{13}{K13n1739}{$2\to-2$, 平行}%
 \par\vspace{6pt}
-\atlascell{13}{16}{}{$3\to-1$, 平行}\hfill\atlascell{14}{14}{K13n2293}{$2\to-2$, 反平行}\hfill\atlascell{15}{13}{K13n3431}{$3\to-1$, 平行}\hfill\atlascell{16}{11}{K11n143}{$2\to-2$, 平行}\hfill\atlascell{17}{10}{$9_{47}$}{$2\to-2$, 平行}\hfill\atlascell{18}{10}{$10_{136}$}{$2\to-2$, 反平行}%
-\par\vspace{6pt}
-\atlascell{19}{9}{$9_{44}$}{$3\to-1$, 平行}\hfill\atlascell{20}{7}{$7_6$}{$2\to-2$, 反平行}\hfill\atlascell{21}{5}{$T(2,5)$}{$4\to0$, 平行}\hfill\makebox[0.158\textwidth]{}\hfill\makebox[0.158\textwidth]{}\hfill\makebox[0.158\textwidth]{}%
-\caption{列の図式 $E_1,\dots,E_{21}$．
-括弧の中は交点の個数である．各図で，赤い紐と青い紐が，第 $i$ 手の 4-move を施すひねり領域をなす．図の下の $k\to k-4$ は，4-move の前と後の半ひねりの個数である．
-「反平行」「平行」は手の型である（\cref{subsec:types}）．これは証明には必要ない．
-それぞれの図が $E_i$ と同型であることをプログラムで確かめた．}
+\atlascell{13}{13}{K13a978}{$2\to-2$, 平行}\hfill\atlascell{14}{14}{K13n250}{$3\to-1$, 反平行}\hfill\atlascell{15}{10}{$9_{30}$}{$3\to-1$, 反平行}\hfill\atlascell{16}{9}{$8_{10}$}{$3\to-1$, 平行}\hfill\makebox[0.158\textwidth]{}\hfill\makebox[0.158\textwidth]{}%
+\caption{列の図式 $E_1,\dots,E_{16}$．
+括弧の中は交点の個数である．各図で，赤い紐と青い紐が，第 $i$ 手の 4-move を施すひねり領域をなす．図の下の $k\to k-4$ は，4-move の前と後の半ひねりの個数であり，「反平行」「平行」は手の型である．
+いくつかの図の下に記したのは，SnapPy \cite{SnapPy} が同定した結び目の名前である．証明では使わない．}
 \label{fig:atlas}
 \end{figure}
-
-SnapPy \cite{SnapPy} は，$E_{14},\dots,E_{20}$ の結び目を表に載っている結び目と同定する．その名前は \cref{fig:atlas} に記した．一方，$E_2,\dots,E_{13}$ の結び目は，どれも 14 交点以下の結び目と同定しない．
-これらの同定は数値的であり，証明には使わない．
-この意味で，最初の 13 回の 4-move はケーブルを表に載っている結び目に移し，最後の 8 回の 4-move はそこから自明な結び目に至る．
-
-\section{検証}\label{sec:verification}
 
 \subsection{記録した手と確認プログラム}\label{subsec:reidemeister}
 $n$ 交点の結び目図式を，\emph{スロット隣接}として記録する．
@@ -391,383 +414,406 @@ $k$ 個の半ひねりからなるひねり領域への 4-move は，共通の�
 \end{enumerate}
 すべての確認が通る．
 これで \cref{prop:sequence} が証明された．また確認 (1) により，$D_1$ の結び目は $\cab{2}{-1}(4_1)$ である．
-ファイルの図式はどれも 22 交点以下であり，最大のものは 4-move を実行する途中に現れる．
+ファイルの図式はどれも 23 交点以下であり，最大のものは 4-move を実行する途中に現れる．
 
 確認プログラムは約 200 行で，Python の標準ライブラリだけを使う．
 数値計算も，乱数も，結び目理論のソフトウェアも使わず，手を見つけるのに使ったプログラムも使わない．
 本稿の他の列（\cref{sec:further}）も，すべて同じプログラムで確認する．
 
-\subsection{アニメーション}\label{subsec:animation}
-アニメーション \cite{UekiVideo} は，この列を約 5 分で見せる．
-4-move を説明する短い場面の後，\cref{fig:d1} の左の 8 の字結び目の 4 交点の図式から始まる．図式に沿って，半ひねりを 1 個もつ平行な 2 本の紐が現れ，その間が広がって $D_1$ になる．
-続いて，21 回の 4-move と，その間の 29 回の弧の移動を見せる．
-各弧の移動では，1 本の弧が図式の残りの部分の上または下をすべる．残りの部分は動かない．
-$k_i=2$ の 4-move では，2 本の紐を 2 色で描き，2 個の交点で上を通る紐が同時に入れ替わる．
-$k_i\ge3$ の 4-move では，2 本の紐をひねり領域の片端で切り，その端を 2 回転させて，つなぎ直す．
-手と手の間では，平面のイソトピーによって，次の手が見やすい配置に図式を動かす．
-したがって読者は，プログラムを使わずに \cref{thm:main} の証明を 1 手ずつ追うことができる．
+\subsection{列の中の平行な手と反平行な手}\label{subsec:types}
+結び目 $K$ の Conway 多項式を $\nabla_K(z)=P(K;1,z)$ で表し，その $z^2$ の係数を $a_2(K)$ で表す．
+Alexander 多項式 $\Delta_K(t)$ は，$\Delta_K(t^{-1})=\Delta_K(t)$，$\Delta_K(1)=1$ となるように正規化する．これは $\nabla_K(z)$ で $z=t^{1/2}-t^{-1/2}$ とおいたものである．
 
-プログラムによって，アニメーションを，記録した列と照合した．描かれた曲線から図式を読み取ると，$D_1$ と，すべての弧の移動および 4-move の後の図式が，列のとおりの順に現れる．
-
-\begin{remark}[もう 1 つの確認]\label{rem:geometric}
-各ステップの前後の結び目を，別の方法でも比較した．
-別のプログラムが，異なる実装で各 4-move の結果を計算し，それを $D_{i+1}$ と，また $D_i$ を $E_i$ と比較する．
-比較には，SnapPy で計算した外部空間の双曲構造を使う．結び目が双曲的でない 4 つの場合には，結び目 Floer ホモロジーを使う．
-比較はすべて一致した．
-SnapPy の等長判定は数値的であるから，これは確認であって証明の一部ではないと考える．
-\end{remark}
-
-\section{列についての観察}\label{sec:observations}
-
-21 手の列の概念的な説明は得られていない．
-この節では，観察したことを記録する．
-第一に，Alexander 多項式のある値から，同じ向きの 2 本の弧の間の 4-move だけでは，$4_1$ の 2-ケーブルを自明な結び目に移せないことが分かる．したがって，列は逆向きの 2 本の弧の間の 4-move を使わなければならず，実際，最初の手でケーブルの構造を離れる（\cref{subsec:types}）．
-第二に，列は 2 つの部分からなる．16 交点から 18 交点のまま双曲体積が上がり，その後も大きい値にとどまる部分と，表に載っている結び目を通って下りていく部分である（\cref{subsec:shape}）．
-列の見つけ方（\cref{subsec:search}）と，4-move の 2 つの不変量について計算から分かること（\cref{subsec:length}）も述べる．
-
-\subsection{平行な手と反平行な手}\label{subsec:types}
-向き付けられた結び目に対して，4-move の 2 本の弧は\emph{平行}（2 本の弧が同じ向き）であるか\emph{反平行}であるかのどちらかである．
-これに応じて，手を平行または反平行とよぶ．この 2 種類の操作は，\cite{Przytycki88,KT} では $t_4$-move，$\bar t_4$-move とよばれている．
-結び目 $K$ の Conway 多項式を $\nabla_K(z)$ で表す．
-
-\begin{lemma}[金信--滝岡]\label{lem:conway}
-$K$ と $K'$ を 1 回の 4-move で移り合う向き付けられた結び目とし，$K''$ を，4 個の半ひねりの場所に 2 個の半ひねりを入れた結び目とする．
+\begin{lemma}[金信--滝岡 {\cite[Corollary~3.3, Proposition~3.4]{KT}}]\label{lem:conway}
+$K$ と $K'$ を 1 回の 4-move で移り合う結び目とし，$K''$ を，4 個の半ひねりの場所に 2 個の半ひねりを入れた結び目とする．
 4-move が平行ならば $\nabla_{K}+\nabla_{K'}=(2+z^2)\nabla_{K''}$ である．
 4-move が反平行ならば $\nabla_{K}+\nabla_{K'}=2\nabla_{K''}$ である．
 \end{lemma}
 
-1 つ目の等式は \cite[Corollary~3.3]{KT} であり，2 つ目の等式は \cite[Proposition~3.4]{KT} の 1 つ目の等式で $t=1$ とおいたものである．
-Alexander 多項式 $\Delta_K(t)$ は，$\Delta_K(t^{-1})=\Delta_K(t)$，$\Delta_K(1)=1$ となるように正規化する．
-$t=\sqrt{-1}$ では $z^2=-2$ である．また $z^2$ を法として $\nabla_K(z)\equiv1$ であるから，値 $\Delta_K(\sqrt{-1})=\nabla_K(z)|_{z^2=-2}$ は奇数である．
-したがって，\cref{lem:conway} から次の 2 つの規則が得られる．平行な手は $\Delta(\sqrt{-1})$ の符号を変え（\cite[Theorem~2.1]{Przytycki88} も参照），反平行な手は $\Delta(\sqrt{-1})$ を $4$ の倍数だけ変える．
-\cref{tab:moves} の「$\Delta(\sqrt{-1})$」の列は，この 2 つの規則を示している．
+$t=\I$ では $z^2=-2$ である．
+したがって，\cref{lem:conway} から次の規則が得られる．平行な手は $|\Delta_K(\I)|$ を変えず，$a_2(K)$ の偶奇を変える．反平行な手は，$2$ を法とする $\nabla_K(z)$ を変えない．
 
-\begin{corollary}\label{cor:antiparallel}
-$4_1$ の 2-ケーブルは，平行な 4-move と Reidemeister 移動だけからなる列では，自明な結び目に移らない．
+\begin{corollary}\label{cor:both}
+$q$ を奇数とする．
+$\cab{2}{q}(4_1)$ を自明な結び目に移す 4-move と Reidemeister 移動の列は，平行な 4-move と反平行な 4-move の両方を含む．
+$q=\pm1$ ならば，平行な 4-move を 2 回以上含む．
+特に $3\le u_4(\cab{2}{\pm1}(4_1))\le16$ である．
 \end{corollary}
 
 \begin{proof}
-結び目 $K$ と奇数 $q$ に対して，$\Delta_{\cab{2}{q}(K)}(t)=\Delta_K(t^2)\Delta_{T(2,q)}(t)$ かつ $|\Delta_{T(2,q)}(\sqrt{-1})|=1$ である．
-したがって，$4_1$ のどの 2-ケーブルも $|\Delta(\sqrt{-1})|=|\Delta_{4_1}(-1)|=5$ をみたす．一方，自明な結び目での値は $1$ である．
-平行な手は絶対値を変えない．
+$C=\cab{2}{q}(4_1)$ とおく．
+$\Delta_C(t)=\Delta_{4_1}(t^2)\,\Delta_{T(2,q)}(t)$ であり，$\Delta_{4_1}(t)=-t+3-t^{-1}$ である．
+$2$ を法とすると，1 つ目の因子は $t^2+1+t^{-2}$ であり，これは環 $\F_2[t,t^{-1}]$ の単元ではない．
+したがって，$2$ を法として $\Delta_C(t)\not\equiv1$ であり，反平行な手だけでは足りない．
+また $|\Delta_{T(2,q)}(\I)|=1$ であるから，$|\Delta_C(\I)|=|\Delta_{4_1}(-1)|=5$ である．一方，自明な結び目での値は $1$ である．
+したがって，平行な手だけでは足りない．
+$q=\pm1$ ならば，$a_2(C)=4a_2(4_1)=-4$ は偶数であるから，平行な手の回数は偶数である．
+これから $u_4$ の下界が得られる．上界は，$4_1$ が両手型であることと \cref{prop:sequence} から従う．
 \end{proof}
 
-\cref{fig:atlas} の列は，反平行な手 11 回と平行な手 10 回からなり，最初の 4 手は反平行である．
-ケーブルの 2 本の紐は同じ向きであるから，その間の 4-move は平行である．
-したがって，反平行な手はケーブルの離れた 2 つの部分を結ぶものであり，我々の列では，最初の手ですでに双曲結び目に移る（\cref{tab:moves}）．
-次の計算は，探索がケーブルの構造を離れなければならなかったことを，別の形で示す．
+\cref{cor:both} の前半は，$4_1$ の 2-ケーブルが逆向きの 2 本の紐の間の 4-move でほどけるかという，平澤美可三氏の問いに答えるものである．
+\cref{fig:atlas} の列は，平行な手 8 回と反平行な手 8 回からなる．
 
-\begin{remark}\label{rem:burau}
-コンパニオンへの 4-move を，\cref{subsec:reidemeister} の 2 重化したブレイドの閉包の上で，ブレイドの隣り合う紐の間の 4-move と，2 本ずつの紐の組の中でのひねりによって真似ることはできない．
-実際，$\rho\colon B_4\to GL_4(\C)$ を，非簡約 Burau 表現を $t=\sqrt{-1}$ に特殊化したものとする．
-各 $j\in\{1,2,3\}$ について，行列 $\rho(\sigma_j)$ は対角化可能で固有値は $1$ と $-\sqrt{-1}$ であるから，$\rho(\sigma_j)^4=I$ である．
-$\sigma_B=\sigma_2\sigma_1\sigma_3\sigma_2$ とおく．これは，紐の組 $\{1,2\}$ が紐の組 $\{3,4\}$ と交差するブレイドである．コンパニオンのブレイドの 2 本の紐の間の 4-move は，2 重化したブレイドへの $\sigma_B^4$ または $\sigma_B^{-4}$ の挿入になる．
-直接計算により，すべての整数 $a,b$ に対して $\rho(\sigma_B^4)\neq\rho(\sigma_1^a\sigma_3^b)$ であることが分かる．
-ゆえに $\sigma_B^4$ は，$\sigma_1$，$\sigma_3$ と $\sigma_1^4,\sigma_2^4,\sigma_3^4$ の共役で生成される $B_4$ の部分群に属さない．
-\end{remark}
+\subsection{列の見つけ方}\label{subsec:search}
+本稿の列は 3 つ目の列であり，3 つの列はそれぞれ別の問いに答えるものである．
 
-\begin{table}[t]
+\emph{ケーブルは 4-move 自明か．}
+最初の列は，\cite{Ali26} が現れる前の 2026 年 10 月に，結び目図式の上のビーム探索で見つけた．
+4 個の半ひねりを入れるすべての操作を許し，その結果を Reidemeister 移動で簡約した．
+次の点が本質的であった．1 の冪根 $\zeta$ 9 個での $|\Delta(\zeta)|$ の値が一致する 2 つの図式を同じ類に入れ，各類について交点の最も少ない図式だけを残すことである．
+そうしないと，探索は同じ少数の結び目に繰り返し出会う．
+得られた列は 27 回の 4-move からなり，そのうち 13 回は交点の個数を増やす．
+
+\emph{交点の個数を増やす必要はあるか．}
+平澤美可三氏から，交点の個数を減らす向きの 4-move を主体にすることを示唆された．
+そこで，2 個以上の半ひねりからなるひねり領域への 4-move と，交点の個数を高々 1 だけ増やす弧の移動だけを許した．
+これによって，1 つの図式に対して可能な手が少なくなり，探索は数秒で自明な結び目に達する．
+2026 年 12 月に，21 回の 4-move からなり，どの 4-move も交点の個数を増やさない列を得た．
+
+\emph{何回の 4-move で足りるか．}
+\cite{Ali26} の 19 回の 4-move の列が現れた後，同じ制限のもとで，より短い列を両側から探した．
+自明な結び目の側では，14 交点以下の各結び目について，必要な 4-move の回数の見積りを計算した．
+ケーブルの側からは，4-move を 1 回ずつ進め，見積りの小さい結び目と交点の少ない結び目を残した．
+こうして \cref{fig:atlas} の列を得た．
+16 が最小の回数かどうかは分からない．
+
+3 つの列は同じ形式でリポジトリ \cite{UekiCode} に記録してあり，同じプログラムですべて確認できる（\cref{tab:three}）．
+\cref{fig:atlas} の列のすべての手を見せるアニメーションがある \cite{UekiVideo}．
+
+\begin{table}[ht]
 \centering
 \small
-\begin{tabular}{r r r c l r r l}
+\begin{tabular}{l r r r}
 \toprule
-$i$ & $r_i$ & $n_i$ & 半ひねり & 型 & $\Delta(\sqrt{-1})$ & 体積 & 結び目 \\
+ & 1 つ目 & 2 つ目 & \cref{fig:atlas} \\
 \midrule
-1 & 1 & 17 & $2\to-2$ & 反平行 & $5$ & 2.030 & サテライト \\
-2 & 1 & 17 & $2\to-2$ & 反平行 & $1$ & 15.591 & 双曲的 \\
-3 & 3 & 18 & $2\to-2$ & 反平行 & $13$ & 19.721 & 双曲的 \\
-4 & 1 & 18 & $2\to-2$ & 反平行 & $-55$ & 24.658 & 双曲的 \\
-5 & 1 & 18 & $2\to-2$ & 平行 & $-3$ & 21.100 & 双曲的 \\
-6 & 4 & 18 & $2\to-2$ & 反平行 & $3$ & 22.192 & 双曲的 \\
-7 & 2 & 18 & $2\to-2$ & 反平行 & $-21$ & 19.196 & 双曲的 \\
-8 & 2 & 18 & $2\to-2$ & 平行 & $7$ & 17.168 & 双曲的 \\
-9 & 1 & 18 & $2\to-2$ & 平行 & $-7$ & 15.945 & 双曲的 \\
-10 & 0 & 18 & $2\to-2$ & 反平行 & $7$ & 17.660 & 双曲的 \\
-11 & 3 & 18 & $3\to-1$ & 平行 & $3$ & 17.436 & 双曲的 \\
-12 & 1 & 16 & $2\to-2$ & 反平行 & $-3$ & 17.766 & 双曲的 \\
-13 & 1 & 16 & $3\to-1$ & 平行 & $9$ & 18.666 & 双曲的 \\
-14 & 0 & 14 & $2\to-2$ & 反平行 & $-9$ & 16.581 & K13n2293 \\
-15 & 2 & 13 & $3\to-1$ & 平行 & $3$ & 13.584 & K13n3431 \\
-16 & 0 & 11 & $2\to-2$ & 平行 & $-3$ & 9.314 & K11n143 \\
-17 & 2 & 10 & $2\to-2$ & 平行 & $3$ & 10.050 & $9_{47}$ \\
-18 & 0 & 10 & $2\to-2$ & 反平行 & $-3$ & 7.746 & $10_{136}$ \\
-19 & 2 & 9 & $3\to-1$ & 平行 & $5$ & 7.407 & $9_{44}$ \\
-20 & 0 & 7 & $2\to-2$ & 反平行 & $-5$ & 7.085 & $7_6$ \\
-21 & 2 & 5 & $4\to0$ & 平行 & $-1$ & 0 & $5_1=T(2,5)$ \\
+4-move & 27 & 21 & 16 \\
+交点の個数を増やす 4-move & 13 & 0 & 0 \\
+平行な 4-move & 12 & 10 & 8 \\
+反平行な 4-move & 15 & 11 & 8 \\
+手の間の図式の交点の個数の最大値 & 22 & 18 & 19 \\
 \bottomrule
 \end{tabular}
 \medskip
-\caption{21 手のデータ．各 $i$ について，図式 $D_i$ は $r_i$ 回の弧の移動で $n_i$ 交点の図式 $E_i$ に移り，$E_i$ に第 $i$ 手の 4-move を施す．「半ひねり」の列は，ひねり領域の半ひねりの個数の，4-move の前と後である．「反平行」「平行」は，手がそれぞれ反平行，平行であることを表す．「$\Delta(\sqrt{-1})$」と「体積」の列は，$E_i$ の結び目の Alexander 多項式の値と双曲体積である．}
-\label{tab:moves}
+\caption{$\cab{2}{-1}(4_1)$ に対する 3 つの列．}
+\label{tab:three}
 \end{table}
 
-\subsection{列の形}\label{subsec:shape}
-\cref{tab:moves} の「体積」の列は，SnapPy で計算した外部空間の双曲体積である．
-各 $i\in\{2,\dots,20\}$ について，SnapPy は $E_i$ の外部空間の三角形分割と，すべての四面体が正の向きをもつような貼り合わせ方程式の数値解を見つける．この意味で，これら 19 個の結び目を双曲的とよぶ．
-最後の列は，SnapPy が同定した場合の表での結び目の名前である（SnapPy の表は 14 交点以下の結び目を含む）．「双曲的」は，SnapPy がそのような同定を見つけなかったことを表す．
-図式 $E_1$ はサテライト結び目を表す．その体積として示した数は双曲的なピースの体積，すなわち $\vol(S^3\setminus 4_1)$ である．
-図式 $E_{21}$ は $T(2,5)$ の 5 交点の図式である．
+\section{14 交点以下の結び目，ケーブル，トーラス結び目}\label{sec:further}
 
-\cref{fig:profile} に，交点の個数と体積を示す．
-$2\le i\le 13$ の間，$E_i$ の交点の個数は 16 から 18 の間にとどまる．一方，体積は $i=4$ で $24.7$ まで上がり，その後は $15.9$ から $22.2$ の間にとどまる．
-探索の間，図式の交点の個数は，長い間このような狭い範囲にとどまった．このような範囲を\emph{台地}とよぶ．
-$i\le13$ の部分が，この列の台地である．
-その後は，どちらの数もほぼ単調に下がっていく．
+プログラムとデータの形式は，$4_1$ のケーブルに限ったものではない．
+この節の列はすべて，\cref{subsec:reidemeister} の形式でリポジトリ \cite{UekiCode} に記録してある．どの列も交点のない図式で終わり，同じプログラムで確認できる．
 
-\begin{figure}[ht]
-\centering
-\includegraphics[width=0.80\textwidth]{profile.pdf}
-\caption{$i=1,\dots,21$ に対する $E_i$ の交点の個数（上）とその結び目の双曲体積（下）．右端は自明な結び目 $\unknot$ である．印の形は第 $i$ 手の型を表す（丸は反平行，四角は平行）．灰色の部分では，SnapPy は $E_i$ の結び目を 14 交点以下の結び目と同定しない．}
-\label{fig:profile}
-\end{figure}
-
-\subsection{列の見つけ方}\label{subsec:search}
-列は 2 つの段階を経て見つかった．
-第 1 段階では，結び目図式の上のビーム探索を使った．
-$n$ 交点の図式に対して，共通の面の上にある 2 本の辺の組と符号のそれぞれが，4 個の半ひねりを入れる操作を与える．
-それぞれの結果を Reidemeister 移動で簡約し，簡約した図式に，交点の個数に小さな乱数を加えた評価値を付け，各世代で評価値の良い 30 個から 40 個の図式を残す．
-次の点が本質的であった．重複を，図式ではなく不変量で取り除くことである．
-評価値の良い図式を残すだけの探索では，$\cab{2}{-1}(4_1)$ は 17 交点から出られなかった．同じ少数の結び目が，多数の異なる 17 交点の図式として繰り返し現れるからである．
-そこで，1 の冪根 $\zeta$ 9 個（位数は $3,4,5,6,7,8$）での $|\Delta(\zeta)|$ の値が一致する 2 つの図式を同じ\emph{類}に入れ，各類について交点の最も少ない図式だけを残すことにした．
-この変更の後，探索は約 67{,}000 個の類を訪れ，2 コアで約 36 分かけて，27 回の 4-move からなる列を見つけた．
-その列も \cref{thm:main} を証明するが，4-move の間に 168 回の Reidemeister 移動を必要とし，目で追うのも難しい．
-
-第 2 段階では，$k\ge2$ 個の半ひねりからなるひねり領域への 4-move と，交点の個数を高々 1 だけ増やす弧の移動だけを使った．このような 4-move は交点の個数を増やさない．
-正確には，動かす弧は少なくとも 1 個の交点を通るものとし，交点のより少ない弧に取り替えられる弧は，そのうち最短のものだけに取り替える．また，各手の後に，交点を減らす I 型と II 型の Reidemeister 移動で図式を簡約する．
-この制限によって，1 つの図式に対して可能な手が少なくなり，そのすべてを試すことができる．
-使ったのは最良優先探索である．これまでに見つかった図式のうち，$n+B\log_2(1+m)$ の値が最も小さいものを次に調べる．ここで $n$ は図式の交点の個数，$m$ は同じ Alexander 多項式をもつ図式をこれまでに調べた回数，$B$ は $1$ 以上 $2$ 以下の定数である．
-18 交点以下の図式の範囲で，この探索は数秒で $D_1$ から自明な結び目に達する．
-このような探索では，18 という上限は最小である．実際，$D_1$ から，第 2 段階の手で 17 交点以下の図式だけを通って移れる図式は 914 個だけであり，それらはすべて 17 交点である．
-
-\cref{fig:atlas} の列は，絵の上で追いやすいように選んだものである．
-4-move の回数と，動く弧が通る交点の個数とに重みを付けた和を小さくした．最小値に達したことは，この探索からは分からない．
-
-\subsection{手数と高さ}\label{subsec:length}
-
-\begin{remark}[手数について]\label{rem:u4}
-21 という数は最小ではない．リポジトリには，$D_1$ から自明な結び目への，20 回の 4-move と 58 回の弧の移動からなる別の列もある．
-最小の回数は分からない．
-金信と滝岡 \cite{KT} は 4-move 結び目解消数 $u_4$ と，より一般に 2 つの結び目の間の 4-move 距離を研究している．彼らは古典的な不変量による下界を与え，9 交点以下の結び目について $u_4$ の表を与えている．
-彼らの判定法の一つから，このケーブルに対する下界が得られる．
-$P(K;t,z)$ を，スケイン関係式 $t^{-1}P(L_+)-tP(L_-)=zP(L_0)$ で定まる HOMFLYPT 多項式とする．
-\cite[Theorem~1.1(6)]{KT} によれば，$\Arf(K)=0$，$P(K;\sqrt{-1},z)\ne1$，$P(K;t,\sqrt{-2})\notin\{1,t^{8},t^{-8}\}$ ならば $u_4(K)\ge3$ である．
-$C=\cab{2}{-1}(4_1)$ について Regina \cite{Regina} で計算すると，$\Arf(C)=0$ であり，
-\[
-P(C;\sqrt{-1},z)=9+22z^2+13z^4+2z^6,\qquad
-P(C;t,\sqrt{-2})=-t^{-4}+t^{-2}+2+t^{2}+2t^{4}
-\]
-である．
-ここで 2 つ目の多項式は，代入 $t\mapsto t^{-1}$ を除いて与えてある．この代入は $C$ とその鏡像を入れ替えるもので，上の判定法はこの選び方によらない．
-したがって $3\le u_4(\cab{2}{\pm1}(4_1))\le 20$ である．上界はこの別の列による．
-\end{remark}
-
-\begin{remark}\label{rem:height}
-Askitas \cite{Askitas26} は結び目の 4-move 高さを次のように定義している．結び目を自明な結び目に移す 4-move と Reidemeister 移動の列のそれぞれについて，列に現れる図式の交点の個数の最大値をとる．それらの最小値から結び目の交点数を引いたものが高さである．
-各 4-move を 4 個の半ひねりを入れる操作として実行すると，我々の列の図式は 22 交点以下である．ここでは，列の各弧の移動を，20 交点以下の図式を通る Reidemeister 移動の合成として，プログラムで書き表したことを使う．
-したがって，$\cab{2}{-1}(4_1)$ の高さは $22-17=5$ 以下である．
-\end{remark}
-
-\section{その他の結果}\label{sec:further}
-
-プログラムとデータの形式は，$4_1$ のケーブルに特有のものではない．
-この節では，\cref{thm:further} を証明し，リポジトリ \cite{UekiCode} に記録してある他の 4-move の列を挙げる．
-どの列も \cref{subsec:reidemeister} の形式で記録してあり，交点のない図式で終わり，同じプログラムで確認される．
-
-\subsection{14 交点以下の結び目}\label{subsec:thirteen}
-
-\begin{proof}[\cref{thm:further}\ref{item:tables} の証明]
+\begin{proof}[\cref{thm:main}\ref{item:tables} の証明]
 図式は，SnapPy に収められた Hoste と Thistlethwaite の表のものを用いる．この表は，鏡像の対ごとに 1 つの結び目を含む．
 この表は，12 交点以下の素な結び目を 2977 個，13 交点のものを 9988 個，14 交点のものを 46972 個含む．これらは \cite[Table~A1]{HTW} の個数である．
 これら 59937 個の結び目のそれぞれについて，リポジトリは，表の図式から始まり交点のない図式で終わる列を含んでいる．列は，4-move，弧の移動，および I 型と II 型の Reidemeister 移動からなる．
-\cref{subsec:reidemeister} の確認プログラムが，59937 個の列すべてを確認する．
+確認プログラムが，59937 個の列すべてを確認する．
 4-move の鏡像は 4-move であるから，1 つ目の主張が従う．
 連結和の一方の成分への 4-move は連結和への 4-move であるから，2 つ目の主張が従う．
 \end{proof}
 
-この証明は，表の完全性 \cite{HTW} と，SnapPy に収められた表の図式に依拠している．
-列の確認は SnapPy を使わず，1 コアで約 3 分かかる．
-12 交点以下の結び目については，この主張は知られている \cite{Przytycki16,DJKS}．これらの結び目も含めたのは，証明が以前の結果によらないようにするためである．
+この証明は，表 \cite{HTW} が完全であることと，SnapPy に収められた表の図式に依拠している．
+列の確認には SnapPy を使わず，1 コアで約 3 分かかる．
+12 交点以下の結び目については，この主張は知られている \cite{Przytycki16,DJKS}．証明が以前の結果に依存しないように，これらの結び目も含めた．
+記録した列のうち最も長いものは 23 回の 4-move からなり，手の間の図式は 18 交点以下である．これらの列は，一般には最短ではない．
 
-\begin{table}[ht]
-\centering
-\small
-\begin{tabular}{l r r r r r r r}
-\toprule
- & & \multicolumn{4}{c}{4-move の回数} & & \\
-\cmidrule(lr){3-6}
-交点数 & 結び目 & 1--2 & 3--5 & 6--10 & $11$ 以上 & 最長 & 最大の図式 \\
-\midrule
-12 以下 & 2977 & 619 & 1793 & 534 & 31 & 16 & 14 \\
-13 & 9988 & 1093 & 5839 & 2763 & 293 & 19 & 16 \\
-14 & 46972 & 3200 & 24492 & 16336 & 2944 & 23 & 18 \\
-\bottomrule
-\end{tabular}
-\medskip
-\caption{14 交点以下の素な結び目について記録した列．「4-move の回数」の列は，列の長さがその範囲にある結び目の個数である．最後の列は，これらの列の手と手の間に現れる図式の交点の個数の最大値である．}
-\label{tab:stats}
-\end{table}
-
-\cref{tab:stats} に，これらの列の長さを示す．
-列は，幅優先探索を繰り返して見つけた．いまの図式から，できるだけ少ない 4-move で，交点のより少ない図式を探し，そこからまた同じことを始める．
-したがって，4-move の総数は一般に最小ではない．
-ほとんどのステップは，$k\ge2$ 個の半ひねりからなるひねり領域への 4-move だけを使う．
-
-\subsection{ケーブルとトーラス結び目}\label{subsec:cables-torus}
-
-\begin{proof}[\cref{thm:further}\ref{item:T25} の証明]
+\begin{proof}[\cref{thm:main}\ref{item:T25} と \ref{item:torus} の証明]
 $n\in\{5,7\}$ とする．
-$T(2,n)$ の $n$ 交点の図式はねじれ数が $n$ であるから，これを 2 重にして半ひねりを 1 個入れたものは，$\cab{2}{2n+1}(T(2,n))$ と $\cab{2}{2n-1}(T(2,n))$ の $4n+1$ 交点の図式である．
+$T(2,n)$ の $n$ 交点の図式はねじれ数が $n$ である．
+したがって，これを 2 重にして半ひねりを 1 個入れたものは $4n+1$ 交点をもち，$\cab{2}{2n+1}(T(2,n))$ と $\cab{2}{2n-1}(T(2,n))$ の図式である．
 \cref{lem:allq} の証明と同様に，$T(2,n)$ の任意の 2-ケーブルは，この 2 つの結び目のどちらかと 4-move 同値である．
 リポジトリは，これらの図式のそれぞれから交点のない図式への列を含んでいる（\cref{tab:others}）．
+\ref{item:torus} の各トーラス結び目 $T(p,q)$ についても，ブレイド $(\sigma_1\cdots\sigma_{p-1})^q$ の閉包から交点のない図式への列を含んでいる．
 \end{proof}
 
-Askitas は \cite{Askitas99} で，三葉結び目の場合と同様の考え方でトーラス結び目 $T(2,5)$，$T(2,7)$，$T(2,9)$，$T(2,11)$ の 2-ケーブルをほどいたこと，また $T(2,2n+1)$ の任意の 2-ケーブルは 4-move 自明であるように思われることを述べている．ただし，そのノートにはこれらの手順は書かれていない（\cite[p.~89]{Askitas99b} と \cite[脚注 8]{Przytycki16} も参照）．
+Askitas は \cite{Askitas99} で，三葉結び目の場合と同様の考え方でトーラス結び目 $T(2,5)$，$T(2,7)$，$T(2,9)$，$T(2,11)$ の 2-ケーブルをほどいたと述べている．ただし，そのノートにはこれらの手順は書かれていない（\cite[p.~89]{Askitas99b} と \cite[脚注 8]{Przytycki16} も参照）．
 我々の列は，$T(2,5)$ と $T(2,7)$ の場合に，確認できる証明を与える．
-
-\cref{tab:others} に，記録した列のうち \cref{subsec:thirteen} のもの以外を挙げる．
-どの列も，あるブレイドの閉包から始まる．2-ケーブルの場合，このブレイドは \cref{subsec:reidemeister} のように 2 重化したものであり，トーラス結び目 $T(p,q)$ の場合は $(\sigma_1\cdots\sigma_{p-1})^q$ である．
-三葉結び目の 2 つのケーブルは，Askitas の結果 \cite{Askitas99,Askitas99b} の場合である．
 トーラス結び目 $T(3,q)$ は 3-ブレイドの閉包であるから，4-move 自明である \cite{Przytycki16}．
-\cref{tab:others} は，4 本または 5 本の紐のブレイドの閉包であるトーラス結び目を 6 個含んでいる．
 トーラス結び目 $T(4,13)$，$T(5,8)$，$T(5,9)$，$T(6,7)$ については，同じ探索は成功しなかった．到達した最小の図式は，順に 15，16，18，25 交点である．
-$T(4,13)$ については，$k\ge2$ という条件を外したすべての 4-move と，\cref{subsec:search} の弧の移動も施した．
-20 交点以下の図式だけを通ると，15 交点の図式から移れる図式は，同型を除いて 10{,}904{,}302 個であり，その中に 15 交点未満のものはない．
-次の注意は，$n$ が大きいとき，$T(4,n)$ を直接に 3-ブレイドの閉包に帰着することはできないことを示す．
-
-\begin{remark}\label{rem:T4n}
-$n$ を 9 以上の奇数とし，$\delta=\sigma_1\sigma_2\sigma_3\in B_4$ とおく．$T(4,n)$ は $\delta^n$ の閉包である．
-$\sigma_1$ と $\sigma_2$ で生成される $B_4$ の部分群を $H$ で表す．
-ブレイド $\delta^n$ を，次の 3 種類の操作だけで変えるとする．4 乗 $\sigma_j^{\pm4}$ の挿入と除去（閉包への平行な 4-move である），共役，および交換移動である．ここで交換移動とは，$\alpha,\beta\in H$ に対してブレイド $\alpha\sigma_3\beta\sigma_3^{-1}$ を $\alpha\sigma_3^{-1}\beta\sigma_3$ に取り替える操作，またはその逆である．
-このとき，$h\in H$ に対する $h\sigma_3^{\pm1}$ の形のブレイド，すなわち Markov 移動で紐を 1 本減らせるブレイドには決して達しない．
-
-実際，$\rho$ を \cref{rem:burau} のとおりとする．
-直接計算により $\rho(\delta^4)=I+N$ である．ここで $N\ne0$，$N^2=0$ であり，$I+N$ は各 $j\in\{1,2,3\}$ について $\rho(\sigma_j)$ と可換である．
-したがって $\rho(\delta^n)^4=I+nN$ であり，$\rho(\delta^n)$ のどの共役についても同じ等式が成り立つ．
-$\rho(\sigma_j)^4=I$ であるから，最初の 2 種類の操作は，$\rho$ による像の共役類を変えない．
-群 $\rho(H)$ の位数は 96 であるから，次のことは有限の計算で確かめられる．$y\in B_4$ がある整数 $m$ に対して $\rho(y)^4=I+mN$ をみたすとする．$h\in H$ に対して $y=h\sigma_3^{\pm1}$ ならば $|m|\le4$ であり，$\alpha,\beta\in H$ に対して $y=\alpha\sigma_3\beta\sigma_3^{-1}$ ならば $|m|\le8$ である．
-$n\ge9$ であるから，2 つ目の形のブレイドには達せず，交換移動が使われることはない．また，1 つ目の形のブレイドにも達しない．
-
-これは，他の 4-move の列を排除するものではない．実際，結び目 $T(4,9)$ と $T(4,11)$ は \cref{tab:others} により 4-move 自明である．
-したがって，それらの列は別の種類の操作を使っている．
-\end{remark}
 
 \begin{table}[ht]
 \centering
 \small
-\begin{tabular}{l r r r r}
+\begin{tabular}{l r r r}
 \toprule
-結び目 & 交点 & 4-move & 弧の移動 & 最大の図式 \\
+結び目 & 交点 & 4-move & 最大の図式 \\
 \midrule
-$\cab{2}{-1}(4_1)$ & 17 & 21 & 30 & 18 \\
-$\cab{2}{5}(T(2,3))$ & 13 & 6 & 37 & 16 \\
-$\cab{2}{7}(T(2,3))$ & 13 & 9 & 31 & 13 \\
-$\cab{2}{9}(T(2,5))$ & 21 & 13 & 33 & 23 \\
-$\cab{2}{11}(T(2,5))$ & 21 & 12 & 38 & 23 \\
-$\cab{2}{13}(T(2,7))$ & 29 & 27 & 54 & 31 \\
-$\cab{2}{15}(T(2,7))$ & 29 & 23 & 72 & 29 \\
+$\cab{2}{9}(T(2,5))$ & 21 & 13 & 23 \\
+$\cab{2}{11}(T(2,5))$ & 21 & 12 & 23 \\
+$\cab{2}{13}(T(2,7))$ & 29 & 27 & 31 \\
+$\cab{2}{15}(T(2,7))$ & 29 & 23 & 29 \\
 \midrule
-$T(4,5)$ & 15 & 5 & 12 & 16 \\
-$T(4,7)$ & 21 & 5 & 10 & 21 \\
-$T(4,9)$ & 27 & 11 & 33 & 27 \\
-$T(4,11)$ & 33 & 16 & 35 & 33 \\
-$T(5,6)$ & 24 & 12 & 21 & 24 \\
-$T(5,7)$ & 28 & 14 & 87 & 28 \\
+$T(4,5)$ & 15 & 5 & 16 \\
+$T(4,7)$ & 21 & 5 & 21 \\
+$T(4,9)$ & 27 & 11 & 27 \\
+$T(4,11)$ & 33 & 16 & 33 \\
+$T(5,6)$ & 24 & 12 & 24 \\
+$T(5,7)$ & 28 & 14 & 28 \\
 \bottomrule
 \end{tabular}
 \medskip
-\caption{\cref{subsec:thirteen} 以外の，記録した列．「交点」の列は最初の図式（ブレイドの閉包）の交点の個数であり，最後の列は手と手の間に現れる図式の交点の個数の最大値である．最初の行では，30 回の弧の移動のうち 1 回が，ブレイド \cref{eq:braid} の閉包を $D_1$ に移す．}
+\caption{\cref{thm:main}\ref{item:T25} と \ref{item:torus} のために記録した列．「交点」は最初の図式（ブレイドの閉包）の交点の個数，「最大の図式」は手の間の図式の交点の個数の最大値である．}
 \label{tab:others}
 \end{table}
 
-\section{\texorpdfstring{$5_2$}{5\_2} の 2-ケーブル：報告}\label{sec:five-two}
+\section{反平行な 4-move}\label{sec:anti}
 
-結び目 $5_2$ は，$4_1$ の次のツイスト結び目である．
-\cref{lem:allq} の議論により，$5_2$ の任意の 2-ケーブルは $\cab{2}{1}(5_2)$ または $\cab{2}{-1}(5_2)$ と 4-move 同値である．$5_2$ は両手型でないので，これらは 2 つの異なる場合である．
-$5_2$ の標準的な 5 交点の図式は，ねじれ数が $5$ または $-5$ である．
-したがって \cref{subsec:cables} により，2 つの場合のそれぞれが，$4\cdot5+1=21$ 交点の図式をもつ結び目を含む．探索はこの 2 つの図式から始める．
+逆向きの 2 本の弧の間のひねり領域では，4-move は 2 回転のひねりを入れるか，取り除く．
+より一般に，正の整数 $n$ に対して，反平行な $2n$-move は，このような 2 本の弧の間に同じ巻き方の $n$ 回転のひねりを入れるか，取り除く．
 
-これらの結び目が 4-move 自明かどうかは決定できなかった．
-5 回にわたって一連の探索を行った．
-成功しなかった探索が記録されることは少ないので，試したことと観察したことを報告する．
-まとめると，どの探索でも 17 交点未満の図式は見つからず，探索で出会う図式は $4_1$ の場合の図式と，数えられる形で違っている（下の (5) と (6)）．
-\begin{enumerate}[label=(\arabic*)]
-\item \emph{ビーム探索は台地にとどまる．}
-\cref{subsec:search} の第 1 段階と同じビーム探索は，2 時間の実行や，見つかった最良の図式からの再出発を含めて，19 交点以上の図式の類を $10^6$ 個以上通ったが，19 交点未満の図式には達しなかった．
-同じ類を 2 度訪れず，交点の個数を最良値の近くに保つような 4-move のランダムウォークは，一度だけ 18 交点に達し，その後また上がった．
-$4_1$ の場合，ビーム探索は約 67{,}000 個の類を訪れた後に台地を離れた．
-\item \emph{最良優先探索は，ひねり領域のない図式で行き止まりになる．}
-\cref{subsec:search} の第 2 段階の探索は，$4_1$ の場合は数秒で終わる．
-$5_2$ の場合，2 つの場合の一方では 17 交点に，もう一方では 19 交点に達した．
-この 17 交点の図式は交代図式であり，2 本の辺で囲まれた面をもたず，その結び目の行列式は 5611 である．
-この図式のひねり領域はすべて 1 個の半ひねりからなるので，交点の個数を減らす 4-move はない．
-そこで，残りのすべての 4-move，すなわち $k=1$ と $k=0$ の 4-move も許した．これらは，簡約の前に，交点の個数をそれぞれ 2，4 増やす．
-\cref{subsec:search} の弧の移動と合わせて，22 交点以下の図式だけを通ると，この図式から移れる図式は，同型を除いて 9{,}355{,}320 個であり，その中に 17 交点未満のものはない．
-もう一方の場合，19 交点の図式から同じ計算をすると 1{,}103{,}303 個の図式が得られ，その中に 19 交点未満のものはない．
-したがって，この 2 つの図式からこれらの手で交点の個数をさらに減らすには，23 交点以上の図式を通らなければならない．
-\item \emph{評価値を変えても効果がなかった．}
-評価値の中の交点の個数を，それと次の量との組合せに取り替えた：双曲体積，$|\Delta(\sqrt{-1})|$，Jones 多項式の幅，ブレイド指数に対する Morton--Franks--Williams の下界，図式の Seifert 円の個数，図式のうち代数的でない部分の大きさ．
-各類について複数の図式を残すことも試した．
-どの実行でも，ビームの図式は 19 交点以上のままであった．
-Morton--Franks--Williams の下界は $4$ より小さくならず，Seifert 円の個数は $5$ より小さくならなかった．
-\item \emph{目標の集合を広げても届かなかった．}
-図式が Conway の意味で代数的であるとき，図式の Seifert 円が 3 個以下であるとき（このとき山田の定理 \cite{Yamada} により結び目は 3-ブレイドの閉包である），または結び目が 2 橋結び目であるとき \cite{Przytycki16}，その図式の結び目は 4-move 自明であることが知られている．
-ビームの図式について，最初の 2 つの条件を調べた．
-また，ビームの図式の結び目を，14 交点以下の素な結び目，24 交点以下のすべての 2 橋結び目，および \cref{sec:further} の列に現れる図式の結び目と比較した．比較は，まず \cref{subsec:search} の不変量で行い，次に SnapPy で行った．
-2 つの条件のどちらかをみたす図式はなく，どのリストに入る結び目もなかった．
-3 回目の一連の探索だけで，約 $9\times10^6$ 個の図式の類を調べた．
-\item \emph{台地の結び目は，知られている場合から遠い．}
-最初の一連の探索のビームから抜き出した 3356 個の図式のうち，SnapPy が 14 交点以下の結び目と同定したものはなかった．
-台地の 404 個の結び目について，2 重分岐被覆の基本群を計算した．巡回群に簡約されたものはなく，したがって 2 橋結び目と認識された結び目はなかった．
-\item \emph{長いひねり領域が現れない．}
-$k\ge3$ 個の半ひねりからなるひねり領域への 4-move は，交点の個数を $2$ または $4$ 減らす（\cref{fig:4move}）．したがって，このような領域は交点を減らす最も単純な手段である．
-簡約後に交点の個数を増やさず，かつ 3 個以上の半ひねりからなるひねり領域をもつ図式に至る 4-move を数えた．
-$4_1$ の台地で抜き出した 3790 個の手のうち，このような手は 25 個ある．$5_2$ の台地で抜き出した 3648 個の手のうちには，1 個もない．
-\item \emph{交点の個数が理由ではない．}
-$5_2$ の場合と同様に，$T(2,5)$ の各 2-ケーブルは，21 交点の図式をもつ結び目と 4-move 同値である．
-これらの図式からは，同じ探索が自明な結び目に達した．$T(2,7)$ の 2-ケーブルの 29 交点の図式からも，同じように達した（\cref{thm:further}\ref{item:T25}）．
-\item \emph{ケーブルの構造に近い言い換えも成功しなかった．}
-ツイスト結び目どうしは，交差円に沿ったひねりで互いに移り合う．また，$5_2$ の 2-ケーブルは，4-move を法として，2 重化したブレイドの 4 本の紐を囲む円に沿ったひねりによって，$4_1$ の 2-ケーブルから得られる．
-このような円の補空間の中での 4-move の列を探索したが，成功しなかった．
+\subsection{必要条件}\label{subsec:necessary}
+はじめに，\cref{eq:star} が必要である理由を復習し，多項式 $P(K;\I,z)$ の簡単な性質をまとめる．
+
+\begin{lemma}\label{lem:Pi}
+$K$ を結び目とする．\nopagebreak
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*,nosep]
+\item\label{item:inv} 多項式 $P(K;\I,z)$ は反平行な 4-move で変わらない．
+\item\label{item:int} $P(K;\I,z)\in\Z[z]$ であり，$2$ を法として $P(K;\I,z)\equiv\nabla_K(z)$ である．
+\item\label{item:val} $P(K;\I,2\I)=1$ である．
 \end{enumerate}
-$6_1$，$6_2$，$6_3$ の 2-ケーブルについては，25 交点の図式から探索を始めたが，順に 21，22，25 交点より少ない図式には達しなかった．
-7 交点と 8 交点の他の結び目については，$7_1=T(2,7)$ を除いて，短い実行を行っただけであり，これも成功しなかった．
-これらの観察が $4_1$ と $5_2$ の実際の違いを反映しているのか，探索の弱さにすぎないのかは分からない．
+\end{lemma}
+
+\begin{proof}
+\ref{item:inv} これは \cite[Proposition~2(iii)]{ABFR} と \cite[Lemma~3.5]{KT} であるが，議論を復習する．
+各 $m\in\Z$ に対して，与えられた逆向きの 2 本の弧の間に $m$ 回転のひねりを入れた結び目を $K_m$ とする．
+このひねりの交点の 1 つを平滑化すると，ひねり領域の残りの交点は Reidemeister I 移動で取り除ける．
+したがって，すべての $m$ について同じ絡み目 $L_0$ が得られる．$m>0$ のとき交点が正であるとすると，スケイン関係式から $P(K_{m+1};t,z)=t^{2}P(K_m;t,z)+tzP(L_0;t,z)$ が得られる．
+$t=\I$ とおくと
+\[
+P(K_{m+1};\I,z)=-P(K_m;\I,z)+\I\,zP(L_0;\I,z)
+\]
+となり，$P(K_{m+2};\I,z)=P(K_m;\I,z)$ が従う．
+
+\ref{item:int} 結び目 $K$ について，多項式 $P(K;t,z)$ は整数係数であり，$z$ の負冪を含まず，$t$ の偶数冪だけを含む．
+各 $j\in\Z$ について $2$ を法として $\I^{\,2j}=\pm1\equiv1$ であるから，$\nabla_K(z)=P(K;1,z)$ により主張が従う．
+
+\ref{item:val} $t=\I$，$z=2\I$ とおくと，スケイン関係式は $P(L_+)+P(L_-)=-2P(L_0)$ となる．
+絡み目 $L$ の成分の個数を $c(L)$ で表す．
+関数 $L\mapsto(-1)^{c(L)-1}$ は同じ関係式をみたし，自明な結び目で値 $1$ をとる．
+$P$ はスケイン関係式と自明な結び目での値で決まるから，すべての絡み目 $L$ について $P(L;\I,2\I)=(-1)^{c(L)-1}$ である．
+\end{proof}
+
+\cref{lem:Pi}\ref{item:inv} により，反平行 4-move 自明な結び目はすべて \cref{eq:star} をみたす．
+\cref{lem:Pi}\ref{item:int} により，条件 \cref{eq:star} から，$2$ を法として $\Delta_K(t)\equiv1$ であることが従う．
+特に，$K$ の Alexander 多項式は，正の次数をもつモニックな多項式ではない．したがって，$K$ は非自明なファイバー結び目ではない．これは \cite[Theorem~1]{ABFR} の議論である．
+
+\begin{lemma}\label{lem:sum}
+$K_1$ と $K_2$ を結び目とする．
+連結和 $K_1\# K_2$ が \cref{eq:star} をみたすための必要十分条件は，$K_1$ と $K_2$ の両方が \cref{eq:star} をみたすことである．
+\end{lemma}
+
+\begin{proof}
+環 $\Z[z]$ で $P(K_1\#K_2;\I,z)=P(K_1;\I,z)\,P(K_2;\I,z)$ である．
+この積が $1$ ならば，2 つの因子はともに $1$ であるか，ともに $-1$ である．\cref{lem:Pi}\ref{item:val} により，後者は起こらない．
+逆は明らかである．
+\end{proof}
+
+\subsection{Alexander 多項式}\label{subsec:alexander}
+Askitas は，すべての結び目が 4-move によって Alexander 多項式が自明な結び目に移ることを示した \cite{Askitas26}．\cref{prop:alexander} の $p=2$ の場合は，反平行な 4-move についてこれに対応する主張である．
+この節では \cref{prop:alexander} を証明する．
+次の記号を用いる．
+$F$ を $K$ の種数 $g$ の Seifert 曲面とし，$H=H_1(F;\Z)$ とおく．
+$\theta\colon H\times H\to\Z$ を Seifert 形式とする．$x,y\in H$ の交叉数を $x\cdot y$ で表し，符号は $\theta(x,y)-\theta(y,x)=x\cdot y$ となるように選ぶ．
+$H$ の基底に関する $\theta$ の行列を $V$ とすると，符号を除いて $\det(V-tV^{\mathsf T})=t^{g}\Delta_K(t)$ である．
+
+\begin{lemma}\label{lem:surface}
+$n$ を正の整数とする．$\theta_0\colon H\times H\to\Z$ を双線形形式とし，$\theta-\theta_0$ は対称で，その値はすべて $n$ で割り切れるとする．
+このとき，$K$ は有限回の反平行な $2n$-move と Reidemeister 移動によって，$\theta_0$ と同型な Seifert 形式をもつ Seifert 曲面の境界である結び目に移る．
+\end{lemma}
+
+\begin{proof}
+$\alpha$ を $F$ に真に埋め込まれた弧とする．
+$F$ を $\alpha$ に沿って切り，$n$ 回転ひねってから貼り直す．
+$\alpha$ の両端での $\partial F$ の 2 つの部分は逆向きであるから，結び目は反平行な $2n$-move で変わる．
+新しい曲面は同じホモロジー群 $H$ と同じ交叉形式をもち，その Seifert 形式は $\theta(x,y)+\varepsilon n\,v(x)v(y)$ である．ここで $x\in H$ に対して $v(x)=x\cdot\alpha$ であり，$\varepsilon\in\{1,-1\}$ はひねりの巻き方である．
+
+$\operatorname{Hom}(H,\Z)$ の原始的な元 $v$ は，すべてこのようにして得られる．
+実際，$v$ は $H$ のある原始的な類との交叉数であり，この類は $F$ 上の単純閉曲線 $c$ で表される．
+$\partial F$ は空でないから，$\partial F$ から $c$ への弧で，内部が $c$ と交わらないものを選べる．
+この弧に沿って進み，$c$ の同じ側を 1 周し，同じ弧に沿って戻る．こうして，すべての $x\in H$ について $x\cdot\alpha=v(x)$ となる，真に埋め込まれた弧 $\alpha$ が得られる．
+
+最後に，整数係数の対称行列はすべて，原始的な整数ベクトル $v$ についての行列 $\pm vv^{\mathsf T}$ の和である．実際，$i\ne j$ に対して $e_ie_j^{\mathsf T}+e_je_i^{\mathsf T}=(e_i+e_j)(e_i+e_j)^{\mathsf T}-e_ie_i^{\mathsf T}-e_je_j^{\mathsf T}$ である．
+これを $(\theta_0-\theta)/n$ の行列に適用し，対応するひねりを順に施せばよい．
+\end{proof}
+
+\begin{proof}[\cref{prop:alexander} の証明]
+まず，十分であることを示す．
+$K_m$ と $L_0$ を \cref{lem:Pi}\ref{item:inv} の証明のとおりとする．
+$t=1$ でのスケイン関係式から $\nabla_{K_{m+1}}=\nabla_{K_m}+z\nabla_{L_0}$ が得られ，$L_0$ は $m$ によらない．
+したがって，反平行な $2p$-move は Conway 多項式を $\pm pz\nabla_{L_0}$ だけ変え，$p$ を法とする $\Delta_K(t)$ を変えない．
+
+次に，必要であることを示す．$p$ を法として $\Delta_K(t)\equiv1$ であるとする．
+$p$ 個の元からなる体を $\F_p$ で表し，$\bar H=H_1(F;\F_p)$ とおく．$\theta$ の還元を $\bar\theta\colon\bar H\times\bar H\to\F_p$ とする．
+$\bar H$ の基底 $x_1,\dots,x_g,y_1,\dots,y_g$ で，次をみたすものが存在することを示す．すべての $i,j\in\{1,\dots,g\}$ について $x_i\cdot x_j=y_i\cdot y_j=0$，$x_i\cdot y_j=\delta_{ij}$ であり，
+\begin{equation}\label{eq:basis}
+\text{すべての }i,j\text{ について }\bar\theta(x_i,x_j)=0,\qquad
+i\ge j\text{ ならば }\bar\theta(y_i,x_j)=0
+\end{equation}
+である．
+
+$g$ についての帰納法で示す．
+$g\ge1$ とし，$\bar V$ を $\bar\theta$ の行列とする．
+仮定により $\det(\bar V-t\bar V^{\mathsf T})=\pm t^{g}$ であるから，$\det\bar V=0$ である．よって，元 $x_1\in\bar H$ で，$x_1\ne0$ かつすべての $w\in\bar H$ について $\bar\theta(w,x_1)=0$ となるものが存在する．
+$x_1\cdot y_1=1$ となる $y_1\in\bar H$ を選ぶ．
+このとき $\bar\theta(y_1,x_1)=0$，$\bar\theta(x_1,y_1)=1$ である．
+$x_1\cdot w=y_1\cdot w=0$ となる $w\in\bar H$ 全体の集合を $W$ とする．
+$w\in W$ について，$\bar\theta(w,x_1)=0$ であり，$\bar\theta(x_1,w)=\bar\theta(w,x_1)+x_1\cdot w=0$ である．
+$x_1$，$y_1$ と $W$ の基底からなる基底について，$\bar V-t\bar V^{\mathsf T}$ の第 1 行の $0$ でない成分は第 2 列の $1$ だけであり，第 1 列の $0$ でない成分は第 2 行の $-t$ だけである．
+したがって $\det(\bar V-t\bar V^{\mathsf T})=t\det(\bar V_W-t\bar V_W^{\mathsf T})$ である．ここで $\bar V_W$ は $\bar\theta$ の $W$ への制限の行列である．
+よって帰納法の仮定が $W$ に適用でき，$x_2,\dots,x_g,y_2,\dots,y_g\in W$ が得られる．
+すべての $w\in W$ について $\bar\theta(w,x_1)=\bar\theta(x_1,w)=0$ であるから，主張が従う．
+
+還元写像 $\operatorname{Sp}(2g,\Z)\to\operatorname{Sp}(2g,\F_p)$ は全射である．
+したがって，上の基底は，同じ交叉数をもつ $H$ の基底に持ち上がる．これも同じ文字で表す．
+$H$ 上の双線形形式 $\theta_0$ を，この基底の元の組での値によって次のように定める．すべての $i,j$ について組 $(x_i,x_j)$ での値を $0$，$i\ge j$ のとき組 $(y_i,x_j)$ での値を $0$，$i>j$ のとき組 $(x_j,y_i)$ での値を $0$ とし，すべての $i$ について $\theta_0(x_i,y_i)=1$ とする．その他の組では $\theta_0$ は $\theta$ に等しいとする．
+このとき，すべての $a,b\in H$ について $\theta_0(a,b)-\theta_0(b,a)=a\cdot b$ であるから，$\theta-\theta_0$ は対称である．
+\cref{eq:basis} により，$\theta-\theta_0$ の値はすべて $p$ で割り切れる．
+\cref{lem:surface} により，$K$ は反平行な $2p$-move によって，Seifert 形式が $\theta_0$ である結び目 $K_0$ に移る．
+
+残っているのは $\Delta_{K_0}(t)$ の計算である．
+$\theta_0(y_i,x_j)$ を成分とする $g\times g$ 行列を $C$ とする．
+$C$ の対角線上とその下の成分はすべて $0$ であり，$\theta_0(x_i,y_j)$ を成分とする行列は $C^{\mathsf T}+I$ である．
+したがって，$\theta_0$ の行列 $V_0$ は
+\[
+V_0-tV_0^{\mathsf T}=\begin{pmatrix}0&I+(1-t)C^{\mathsf T}\\ -tI+(1-t)C&*\end{pmatrix}
+\]
+をみたす．2 つのブロックは三角行列で，対角成分はそれぞれ $1$ と $-t$ であるから，この行列式は $\pm t^{g}$ である．
+よって $\Delta_{K_0}(t)=1$ である．
+\end{proof}
+
+\cref{prop:alexander} の十分性は Fox \cite{Fox58} に遡る．また，反平行な $2n$-move で移り合う 2 つの結び目が，$n$ を法として合同な Seifert 行列をもつことも知られている \cite[Theorem~3.2]{Przytycki88}．
+この種のひねりによって Alexander 多項式が自明な結び目に移る結び目は，1 回の場合が \cite{Borodzik} で，ひねりの回数については \cite{McCoy} で調べられている．
+\cref{prop:alexander} の必要性は，文献の中には見つからなかった．
+
+\subsection{\texorpdfstring{\cref{thm:anti}}{定理} の証明}\label{subsec:proofanti}
+必要であることは \cref{lem:Pi}\ref{item:inv} である．
+十分であることを示す．まず $K$ を 14 交点以下の素な結び目とする．
+多項式 $P(K;\I,z)$ は結び目とその鏡像で等しく，反平行な 4-move の鏡像は反平行な 4-move である．したがって，$K$ は \cref{sec:further} で用いた表の 59937 個の結び目の 1 つであるとしてよい．
+これらの結び目の HOMFLYPT 多項式を Regina \cite{Regina} で計算した．
+\cref{eq:star} をみたすものはちょうど 4734 個であり，そのうち交点が最も少ないものは $5_2$ と $6_1$ である．
+この 4734 個の結び目のそれぞれについて，リポジトリ \cite{UekiCode} は，表の図式から始まり交点のない図式で終わる列を含んでいる．列は，反平行な 4-move，弧の移動，および I 型と II 型の Reidemeister 移動からなる．
+\cref{subsec:reidemeister} のプログラムはこれらの列を確認し，さらに，すべての 4-move の 2 本の紐が逆向きであることも確認する．これには約 10 秒かかる．
+これで，素な結び目について定理が証明された．
+\cref{lem:sum} により，連結和が \cref{eq:star} をみたすならば，各成分も \cref{eq:star} をみたす．
+したがって，各成分は反平行 4-move 自明であり，連結和も反平行 4-move 自明である．\qed
+
+\medskip
+\cref{tab:anti} に結び目の個数を示す．
+記録した列のうち最も長いものは 12 回の 4-move からなり，手の間の図式は 16 交点以下である．
+
+\begin{table}[ht]
+\centering
+\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{l r r r r r r r r r r r r}
+\toprule
+交点数 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 & 13 & 14 \\
+\midrule
+素な結び目 & 1 & 1 & 2 & 3 & 7 & 21 & 49 & 165 & 552 & 2176 & 9988 & 46972 \\
+$\Delta_K\equiv1\pmod 2$ & 0 & 0 & 1 & 1 & 2 & 4 & 9 & 31 & 86 & 310 & 1030 & 4189 \\
+$P(K;\I,z)=1$ & 0 & 0 & 1 & 1 & 2 & 4 & 9 & 31 & 76 & 252 & 875 & 3483 \\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{2 つの性質をもつ素な結び目の個数．\cref{prop:alexander} と \cref{thm:anti} により，2 行目は，反平行な 4-move によって Alexander 多項式が自明な結び目に移る結び目の個数であり，最後の行は，自明な結び目に移る結び目の個数である．}
+\label{tab:anti}
+\end{table}
+
+\subsection{例と予想}\label{subsec:conjecture}
+
+\begin{example}\label{ex:double}
+$a,b\in\Z$ とし，$K$ を，$a$ 回転と $b$ 回転のひねりをもつ結ばれていない 2 本の帯の鉛管接合の境界とする．
+このとき $\nabla_K(z)=1\pm ab\,z^2$ である．
+帯の 2 本の境界の弧は逆向きであるから，反平行な 4-move で $a$ または $b$ を $\pm2$ だけ変えられる．
+$ab$ が偶数ならば，$a$ と $b$ の一方を $0$ にできるので，$K$ は反平行 4-move 自明である．
+$ab$ が奇数ならば，\cref{prop:alexander} により，$K$ は反平行 4-move 自明でない．
+たとえば $5_2$，$6_1$，$7_4$，$8_3$ は反平行 4-move 自明であり，$3_1$ と $4_1$ はそうではない．
+\end{example}
+
+\begin{example}\label{ex:trivial}
+結び目 K12n313 の Alexander 多項式は自明であり，3 回の反平行な 4-move でこの結び目は自明な結び目に移る．
+Conway 結び目 K11n34 と木下--寺阪結び目 K11n42 の Alexander 多項式も自明であるが，これらは
+\[
+P(K;\I,z)=17+28z^2+14z^4+2z^6
+\]
+をみたすので，反平行 4-move 自明でない．
+この例では，互いに鏡像である 2 つの結び目のうち，5 個の交点がすべて正である図式をもつほうを $5_2$ とする．
+2-ケーブル $\cab{2}{1}(5_2)$ と $\cab{2}{-1}(5_2)$ は，$2$ を法として $\Delta(t)=2t^2-3+2t^{-2}\equiv1$ をみたすが，この 2 つの結び目での $P(K;\I,0)$ の値は，それぞれ $-31$ と $33$ である．したがって，どちらも反平行 4-move 自明でない．
+$5_2$ をその鏡像に取り替えると，2 つの値は入れ替わる．$P(K;\I,z)$ は結び目とその鏡像で等しく，$\cab{2}{q}(K)$ の鏡像は $K$ の鏡像の $(2,-q)$-ケーブルだからである．
+\end{example}
+
+\cref{conj:anti} と \cref{conj:nakanishi} を比べる．
+反平行な 4-move については，不変量 $P(K;\I,z)$ が強い障害である．\cref{conj:anti} は，そのほかに障害がないと主張している．
+2 つの予想の一方から他方が従うかどうかは分からない．
+$K$ が \cref{eq:star} をみたすとする．
+このとき $2$ を法として $\Delta_K(t)\equiv1$ であるから，\cref{prop:alexander} により，$K$ は反平行な 4-move によって Alexander 多項式が自明な結び目 $K_0$ に移り，$K_0$ も \cref{eq:star} をみたす．
+したがって，Alexander 多項式が自明なすべての結び目について \cref{conj:anti} が成り立てば，すべての結び目について成り立つ．
+
+\section{\texorpdfstring{$5_2$}{5\_2} の 2-ケーブルはなぜ難しいのか}\label{sec:five-two}
+
+\cref{lem:allq} の議論により，$5_2$ の任意の 2-ケーブルは $\cab{2}{1}(5_2)$ または $\cab{2}{-1}(5_2)$ と 4-move 同値である．
+$5_2$ の標準的な 5 交点の図式は，ねじれ数が $5$ または $-5$ である．したがって，2 つの場合のそれぞれが，$4\cdot5+1=21$ 交点の図式をもつ結び目を含む．探索はこの 2 つの図式から始める．
+これらの結び目が 4-move 自明かどうかは決定できなかった．
+
+$4_1$ の 2-ケーブルを数秒でほどく \cref{subsec:search} の探索は，2 つの場合の一方では 17 交点の図式，もう一方では 19 交点の図式までしか達しなかった．
+この 2 つの図式から，交点の個数を増やすものも含めたすべての 4-move と，\cref{subsec:search} の弧の移動を施した．
+22 交点以下の図式だけを通ると，移れる図式は，同型を除いてそれぞれ $9{,}355{,}320$ 個と $1{,}103{,}303$ 個であり，その中に最初の図式より交点の少ないものはない．
+出発図式の交点の個数が理由ではない．実際，同じ探索は $T(2,5)$ の 2-ケーブルをほどくが，これも 21 交点の図式から始まる．
+観察できるのは，3 個以上の半ひねりからなるひねり領域が現れないことである．\cref{fig:4move} により，このような領域への 4-move は交点の個数を減らす．
+探索のうち交点の個数が減らなかった部分から，交点の個数を増やさない手を抜き出した．
+$4_1$ の場合，そのような 3790 個の手のうち 25 個が，3 個以上の半ひねりからなるひねり領域をもつ図式に至る．$5_2$ の場合，3648 個の手のうちには 1 個もない．
 
 \begin{question}\label{q:next}
-2-ケーブル $\cab{2}{1}(5_2)$ と $\cab{2}{-1}(5_2)$ は 4-move 自明か．
-より一般に，すべてのツイスト結び目の 2-ケーブル，あるいは 10 交点以下のすべての結び目の 2-ケーブルは 4-move 自明か．
+$5_2$ の 2-ケーブルは 4-move 自明か．
 \end{question}
 
-\begin{question}\label{q:cable}
-2-ケーブル $\cab{2}{q}(K)$ を，4-move によって $K$ に，あるいは $\cab{2}{q}(K)$ より簡単な結び目に移す一般的な議論はあるか．
-\cref{fig:atlas} の最初の 13 手は，そのような議論を隠れた形で含んでいるかもしれないが，取り出すことはできていない．
+これは我々の探索の弱さにすぎないのかもしれないが，数学的な理由があるのかどうかを知りたい．
+Askitas \cite{Askitas26} は，結び目の \emph{4-move 高さ}を次のように定義している．結び目を自明な結び目に移す 4-move と Reidemeister 移動の列のそれぞれについて，列に現れる図式の交点の個数の最大値をとる．高さとは，これらの値の最小値から結び目の交点数を引いたものである．
+4-move 自明でない結び目の高さは無限大である．
+
+\begin{question}\label{q:structure}
+$5_2$ の 2-ケーブルを 4-move でほどくことが，$4_1$ の 2-ケーブルをほどくことより難しいのはなぜか．それを説明する数学的な構造はあるか．
+たとえば，4-move 高さの下界で，結び目の不変量によって与えられ，$\cab{2}{\pm1}(4_1)$ よりも $\cab{2}{\pm1}(5_2)$ で大きくなるものはあるか．
 \end{question}
 
-\begin{question}\label{q:u4}
-$\cab{2}{1}(4_1)$ の 4-move 結び目解消数はいくつか．\cref{rem:u4} により，それは $3$ 以上 $20$ 以下である．
-\end{question}
+このような構造は，\cref{conj:nakanishi} が正しいとしても興味がある．高さの下界を得ることは，4-move 自明であることへの障害を得ることよりも弱い目標である．
+Guerville-Ball\'e と Viu-Sos の定理（\cref{subsec:history}）により，4-move で保たれ，基本群から得られる不変量では，これらの結び目を区別できない．
+2 つの場合の違いとして，次の 2 つを述べることができる．
+第 1 に，2-ケーブルが 4-move 自明である結び目 $3_1$，$4_1$，$T(2,5)$，$T(2,7)$ はファイバー結び目であり，その 2-ケーブルもファイバー結び目であるが，$5_2$ はファイバー結び目ではない．
+ただし，これが理由のすべてではない．我々の探索では，ファイバー結び目である $6_2$ と $6_3$ の 2-ケーブルもほどけなかった．
+第 2 に，$4_1$ の 2-ケーブルと $\cab{2}{\pm1}(5_2)$ は，反平行な 4-move について異なるふるまいをする．\cref{prop:alexander} により，後者はこのような手によって Alexander 多項式が自明な結び目に移るが，前者は移らない．
 
 \section{プログラムとデータ}\label{sec:files}
 
-プログラムと記録した列は，リポジトリ \cite{UekiCode} に保存してあり，\url{https://github.com/uekijun46/fourmove-search} で開発している．
-\cref{subsec:animation} のアニメーションは \cite{UekiVideo} に保存してある．
-リポジトリには，本稿の列の記録，\cref{subsec:reidemeister} の確認プログラム，アニメーションを作るプログラム，\cref{rem:geometric} のプログラム，探索プログラム，および \cref{sec:five-two} の探索についてのノートが含まれている．
+プログラムと記録した列は，リポジトリ \cite{UekiCode} に保存してある．
+リポジトリには，本稿のすべての列の記録，\cref{subsec:reidemeister} の確認プログラム，および探索プログラムが含まれている．
 ファイルの説明と確認の実行方法は README にある．
 確認プログラムは Python だけで動く．
-結び目の表の図式，結び目の同定，および \cref{sec:observations} の不変量には SnapPy~3.3.2（\texttt{spherogram}~2.4.1 を含む）を，\cref{rem:u4} の HOMFLYPT 多項式には Regina~7.4.1 を用いた．
-
-\subsection*{AI ツールの利用}
-本稿の結果は，2026 年 10 月から 12 月にかけて，Claude Opus~5.5（Anthropic）との協働によって得られた．探索プログラムと確認プログラムは，このモデルとの対話の中で書かれ，実行された．列もこうして見つかった．
-第 2 段階の探索（\cref{subsec:search}），現在の形の列，その確認プログラム，および現在の版のアニメーションは，Claude Opus~5.6（Anthropic）を用いて作成した．
-文章と図の準備と推敲には Claude Fable~5.2（Anthropic）を用いた．
-本稿の内容についての責任はすべて著者が負う．
+結び目の表の図式と結び目の同定には SnapPy~3.3.2 を，HOMFLYPT 多項式には Regina~7.4.1 を用いた．
 
 \subsection*{謝辞}
-滝岡英雄氏には，本研究についてご意見をいただき，論文 \cite{KT} と講演のスライドを共有していただき，次の問題としてツイスト結び目の 2-ケーブルを示唆していただいた．ここに感謝する．
-門上晃久氏と金信泰造氏にも，有益なやりとりに感謝する．
+4-move 予想は滝岡英雄氏に教わった．同氏は論文 \cite{KT} と講演のスライドを共有し，本研究に意見を寄せ，次の問題としてツイスト結び目の 2-ケーブルを挙げてくださった．
+交点の個数を増やさない 4-move を主体にするという方針は平澤美可三氏の示唆によるもので，これによって本稿の方法は改善された．逆向きの 2 本の弧の間の 4-move だけで足りるかという問いも，同氏によるものである．
+門上晃久氏と金信泰造氏とのやりとりも有益であった．以上の方々に感謝する．
+本研究は JSPS 科研費 JP23K12969 の助成を受けたものである．
 
+\subsection*{AI Declaration}
+本研究は，2026 年 10 月から 12 月にかけて，Claude（Anthropic．モデルは Opus 5.5，Opus 5.6，Fable 5.2）との広範な協働によって行われた．
+探索プログラムと確認プログラムは，Opus 5.5 および Opus 5.6 との対話の中で書かれ，実行された．列もこうして見つかった．
+現在の形の列，その確認プログラム，および \cref{sec:anti} の結果は，\cref{prop:alexander} の証明を含めて，Opus 5.6 を用いて得られた．
+文章と図の準備には，Fable 5.2 と Opus 5.6 を用いた．
+本稿の内容についての責任はすべて著者が負う．
 
+{\small
 \bibliographystyle{amsalpha}
 \bibliography{refs}
+}
+
+\medskip
+\noindent お茶の水女子大学理学部数学科\\
+〒112-8610 東京都文京区大塚 2-1-1
+
+\noindent\textit{E-mail address}: \texttt{uekijun46@gmail.com}
 
 \end{document}

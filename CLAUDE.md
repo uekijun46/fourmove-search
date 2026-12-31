@@ -6,13 +6,24 @@ and every claim of 4-move triviality must come with a certificate that passes an
 
 ## Main result and files
 
+- `results/moves/fig8_2cable_16moves_merged.txt`: 16 four-moves and 34 arc moves (after one arc move from the braid
+  closure) taking the (2,-1)-cable of 4_1 (17 crossings) to the diagram without crossings. This is the sequence of the
+  paper (`paper/`, "Unknotting by 4-moves", since 2026-12-30). `..._merged2.txt` is the same sequence with the first two
+  Reidemeister II moves after the last 4-move replaced by one arc move; the animation (`animation16/`) uses it.
+  `fig8_2cable_16moves.txt` is the sequence before three pairs of arc moves were merged (37 arc moves).
+- `results/moves/table/antiparallel.txt.xz`: sequences of antiparallel 4-moves for the 4734 prime knots with at most
+  14 crossings that satisfy P(K; i, z) = 1 (Theorem B of the paper). Check: `xz -dk`, then
+  `python3 check_moves.py --table --antiparallel FILE` (10 seconds).
 - `results/moves/fig8_2cable.txt`: 21 four-moves and 29 arc moves (after one arc move from the braid closure) taking the
-  (2,-1)-cable of 4_1 (17 crossings) to the diagram without crossings. This is the sequence of the paper and of the animation.
+  (2,-1)-cable of 4_1 (17 crossings) to the diagram without crossings. This was the sequence of the paper and of the
+  animation until 2026-12-26 (`animation21/`); `fig8_2cable_27moves.txt` is the first sequence in the same format.
 - `results/moves/*.txt` and `results/moves/table/*.xz`: the other sequences of the paper, among them all 59937 prime knots with at
   most 14 crossings. `python3 check_moves.py results/moves/*.txt` checks them (standard library only, seconds; the tables with
   `--table` after `xz -dk`, 3 minutes). Run this first in a new session.
 - `search21/`: the current search (4-moves on twist regions with k >= 2, arc moves, best-first with a weight on the class of the
-  Alexander polynomial). `animation21/`: the current animation. `paper/`: the current paper (English and Japanese).
+  Alexander polynomial). `search21/short/`: the search for short sequences and the programs for the antiparallel
+  results. `animation16/`: the current animation (16 moves; `animation21/`: the one with 21 moves). `paper/`: the current
+  paper (English and Japanese).
 - Unsolved, fewest crossings reached: T(4,13) 15, T(5,8) 16, T(5,9) 18, T(6,7) 25, 2-cables of 5_2 17 and 19, of 6_1 21,
   of 6_2 22; see `notes/night_2026-12-26.md`.
 - A new sequence goes to `results/moves/` in the format of `check_moves.py` and counts only if that program prints OK.
