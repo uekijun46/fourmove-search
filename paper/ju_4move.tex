@@ -132,8 +132,9 @@ We also prove that such moves change $K$ into a knot with trivial Alexander poly
 
 \section{Introduction}\label{sec:intro}
 
-A \emph{4-move} on a diagram of a knot replaces two arcs that run side by side by four half twists, or it replaces four half twists by two such arcs (\Cref{fig:4move}, left).
-A knot is \emph{4-move trivial} if a diagram of it is changed into a diagram of the trivial knot by a finite sequence of 4-moves and Reidemeister moves.
+A \emph{4-move} on a knot $K$ is the following change of a diagram of $K$: two arcs that run side by side are replaced by four half twists, or four half twists are replaced by two such arcs (\Cref{fig:4move}, left).
+The new diagram is a diagram of a knot $K'$, and we say that the 4-move changes $K$ into $K'$.
+A knot is \emph{4-move trivial} if it is changed into the trivial knot by a finite sequence of 4-moves.
 
 \begin{conj}[Nakanishi, 1979; see {\cite[Conjecture~A]{Nakanishi84}, \cite[Conjecture~A]{NakanishiSuzuki}, \cite[Problem~1.59(3)]{Kirby}, \cite{Przytycki16}}]\label{conj:nakanishi}
 Every knot is 4-move trivial.
@@ -169,7 +170,7 @@ The statement \ref{item:fig8} was also proved by Ali \cite{Ali26}, independently
 
 If we orient the knot, then the two arcs of a 4-move have the same direction or opposite directions, and we call the 4-move \emph{parallel} or \emph{antiparallel} accordingly.
 This does not depend on the choice of the orientation.
-A knot is \emph{antiparallel 4-move trivial} if a diagram of it is changed into a diagram of the trivial knot by a finite sequence of antiparallel 4-moves and Reidemeister moves.
+A knot is \emph{antiparallel 4-move trivial} if it is changed into the trivial knot by a finite sequence of antiparallel 4-moves.
 Let $P(K;t,z)$ denote the HOMFLYPT polynomial of a knot $K$, with the skein relation $t^{-1}P(L_+)-tP(L_-)=zP(L_0)$.
 It is known that $P(K;\I,z)$ is not changed by antiparallel 4-moves \cite[Proposition~2(iii)]{ABFR}, \cite[Lemma~3.5]{KT}, so every antiparallel 4-move trivial knot $K$ satisfies
 \begin{equation}\label{eq:star}
@@ -184,12 +185,12 @@ Then $K$ is antiparallel 4-move trivial if and only if $P(K;\I,z)=1$.
 The condition \eqref{eq:star} implies that the Alexander polynomial $\Delta_K(t)$ is congruent to $1$ modulo $2$, but not conversely: the Conway knot has trivial Alexander polynomial, and it does not satisfy \eqref{eq:star}.
 On the level of the Alexander polynomial, there is no obstruction other than this congruence.
 We state this for a slightly more general move.
-For a positive integer $n$, an \emph{antiparallel $2n$-move} inserts or removes $2n$ half twists of the same handedness between two arcs with opposite directions.
+For a positive integer $n$, an \emph{antiparallel $2n$-move} on a knot inserts or removes, in a diagram of the knot, $2n$ half twists of the same handedness between two arcs with opposite directions.
 Thus an antiparallel 4-move is the case $n=2$.
 
 \begin{thmA}\label{thm:alexander}
 Let $p$ be a prime number and let $K$ be a knot.
-Then $\Delta_K(t)\equiv1$ modulo $p$ if and only if a diagram of $K$ is changed into a diagram of a knot with trivial Alexander polynomial by a finite sequence of antiparallel $2p$-moves and Reidemeister moves.
+Then $\Delta_K(t)\equiv1$ modulo $p$ if and only if $K$ is changed into a knot with trivial Alexander polynomial by a finite sequence of antiparallel $2p$-moves.
 \end{thmA}
 
 The ``if'' part of \Cref{thm:alexander} goes back to Fox \cite{Fox58}; our contribution is the ``only if'' part.
@@ -218,7 +219,7 @@ In the definition of a 4-move, the two arcs are the intersection of the diagram 
 Two half twists of opposite handedness cancel by a Reidemeister~II move.
 Hence, for every integer $k$, a 4-move changes a twist region with $k$ half twists into a twist region with $k-4$ half twists, where a negative number means half twists of the opposite handedness.
 \Cref{fig:4move} also shows the cases $k=3$ and $k=2$; in the case $k=2$, the move reverses both crossings of a clasp.
-Two knots are \emph{4-move equivalent} if a diagram of one is changed into a diagram of the other by a finite sequence of 4-moves and Reidemeister moves.
+Two knots are \emph{4-move equivalent} if one is changed into the other by a finite sequence of 4-moves.
 
 The first two knots of the table show how the move works (\Cref{fig:examples}; see also \cite[Fig.~1]{KT}).
 The trefoil $3_1$ is the closure of a twist region with three half twists, and the 4-move with $k=3$ changes it into a diagram of the trivial knot $\unknot$ with one crossing.
@@ -424,7 +425,7 @@ Hence \Cref{lem:conway} gives the following rules: a parallel move does not chan
 
 \begin{cor}\label{cor:both}
 Let $q$ be an odd integer.
-Every sequence of 4-moves and Reidemeister moves that changes $\cab{2}{q}(4_1)$ into the trivial knot contains a parallel 4-move and an antiparallel 4-move.
+Every finite sequence of 4-moves that changes $\cab{2}{q}(4_1)$ into the trivial knot contains a parallel 4-move and an antiparallel 4-move.
 If $q=\pm1$, then it contains at least two parallel 4-moves.
 In particular, we have $3\le u_4(\cab{2}{\pm1}(4_1))\le16$.
 \end{cor}
@@ -607,7 +608,7 @@ If $V$ is the matrix of $\theta$ with respect to a basis of $H$, then $\det(V-tV
 
 \begin{lem}\label{lem:surface}
 Let $n$ be a positive integer, and let $\theta_0\colon H\times H\to\Z$ be a bilinear form such that $\theta-\theta_0$ is symmetric and all values of $\theta-\theta_0$ are divisible by $n$.
-Then a finite sequence of antiparallel $2n$-moves and Reidemeister moves changes a diagram of $K$ into a diagram of a knot that has a Seifert surface with Seifert form isomorphic to $\theta_0$.
+Then a finite sequence of antiparallel $2n$-moves changes $K$ into a knot that has a Seifert surface with Seifert form isomorphic to $\theta_0$.
 \end{lem}
 
 \begin{proof}
@@ -752,7 +753,7 @@ Are the 2-cables of $5_2$ 4-move trivial?
 \end{q}
 
 This may be only a weakness of our searches, but we would like to know whether there is a mathematical reason.
-Askitas \cite{Askitas26} defines the \emph{4-move height} of a knot as follows: for each sequence of 4-moves and Reidemeister moves that changes the knot into the trivial knot, take the largest number of crossings of a diagram in the sequence; the height is the least of these numbers minus the crossing number of the knot.
+Askitas \cite{Askitas26} defines the \emph{4-move height} of a knot as follows: for each sequence of 4-moves and Reidemeister moves that changes a diagram of the knot into a diagram of the trivial knot, take the largest number of crossings of a diagram in the sequence; the height is the least of these numbers minus the crossing number of the knot.
 The height of a knot that is not 4-move trivial is infinite.
 
 \begin{q}\label{q:structure}
