@@ -215,8 +215,10 @@ $p$ を素数とし，$K$ を結び目とする．
 $p$ を法として $\Delta_K(t)\equiv1$ であるための必要十分条件は，$K$ が有限回の反平行な $2p$-move と Reidemeister 移動によって，Alexander 多項式が自明な結び目に移ることである．
 \end{thmA}
 
-\cref{thm:alexander} の十分性は Fox \cite{Fox58} に遡る．
-必要性は，文献の中には見つからなかった（\cref{subsec:history}）．
+\cref{thm:alexander} の十分性は Fox \cite{Fox58} に遡る．本稿で新たに示すのは必要性である．
+$p=2$ のとき，\cref{thm:alexander} の操作は反平行な 4-move である．
+最近 Askitas は，すべての結び目が 4-move によって Alexander 多項式が自明な結び目に移ることを示した \cite{Askitas26}．
+\cref{thm:alexander} により，反平行な 4-move だけでこれができるための必要十分条件は，$2$ を法として $\Delta_K(t)\equiv1$ であることである．それ以外の結び目では，平行な 4-move が必要である．
 
 \begin{conjecture}\label{conj:anti}
 結び目 $K$ が反平行 4-move 自明であるための必要十分条件は $P(K;\I,z)=1$ である．
@@ -620,7 +622,6 @@ $K_1$ と $K_2$ を結び目とする．
 
 \subsection{Alexander 多項式}\label{subsec:alexander}
 この節では \cref{thm:alexander} を証明する．
-その $p=2$ の場合は，Askitas の結果 \cite{Askitas26} に対応する，反平行な 4-move についての主張である．
 次の記号を用いる．
 $F$ を $K$ の種数 $g$ の Seifert 曲面とし，$H=H_1(F;\Z)$ とおく．
 $\theta\colon H\times H\to\Z$ を Seifert 形式とする．$x,y\in H$ の交叉数を $x\cdot y$ で表し，符号は $\theta(x,y)-\theta(y,x)=x\cdot y$ となるように選ぶ．

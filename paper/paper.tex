@@ -192,8 +192,10 @@ Let $p$ be a prime number and let $K$ be a knot.
 Then $\Delta_K(t)\equiv1$ modulo $p$ if and only if $K$ is changed into a knot with trivial Alexander polynomial by a finite sequence of antiparallel $2p$-moves and Reidemeister moves.
 \end{thmA}
 
-The ``if'' part of \Cref{thm:alexander} goes back to Fox \cite{Fox58}.
-We did not find the ``only if'' part in the literature (\Cref{subsec:history}).
+The ``if'' part of \Cref{thm:alexander} goes back to Fox \cite{Fox58}; our contribution is the ``only if'' part.
+For $p=2$, the moves of \Cref{thm:alexander} are the antiparallel 4-moves.
+Askitas recently showed that every knot is changed into a knot with trivial Alexander polynomial by 4-moves \cite{Askitas26}.
+By \Cref{thm:alexander}, antiparallel 4-moves suffice for this if and only if $\Delta_K(t)\equiv1$ modulo $2$; for all other knots, parallel 4-moves are needed.
 
 \begin{conj}\label{conj:anti}
 A knot $K$ is antiparallel 4-move trivial if and only if $P(K;\I,z)=1$.
@@ -598,7 +600,6 @@ The other direction is clear.
 
 \subsection{The Alexander polynomial}\label{subsec:alexander}
 In this subsection, we prove \Cref{thm:alexander}.
-Its case $p=2$ is the statement for antiparallel 4-moves that corresponds to the result of Askitas \cite{Askitas26}.
 We use the following notation.
 Let $F$ be a Seifert surface of $K$ of genus $g$, and let $H=H_1(F;\Z)$.
 Let $\theta\colon H\times H\to\Z$ be the Seifert form, and let $x\cdot y$ denote the intersection number of $x,y\in H$, with the signs chosen so that $\theta(x,y)-\theta(y,x)=x\cdot y$.
