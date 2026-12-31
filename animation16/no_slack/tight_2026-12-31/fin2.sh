@@ -1,0 +1,1 @@
+cd /home/claude/w16; W=$1; O=$2; rm -rf ${W}e g16 $O; python3 explain16.py $W && cp -r $W ${W}e && python3 arcs21.py embed ${W}e | tail -3 && python3 arcs21.py pace ${W}e g16 1 | tail -3 && python3 annotate22.py g16 $O | tail -20 && python3 check16.py $O; python3 ud20.py $O | tail -4; python3 /tmp/tight/times.py $O

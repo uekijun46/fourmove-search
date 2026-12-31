@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Checks sequences of 4-moves and Reidemeister moves between knot diagrams.  Python standard library only.
 
-    python3 check_moves.py FILE [FILE ...] [--start NAME] [--table]
+    python3 check_moves.py FILE [FILE ...] [--start NAME] [--table] [--antiparallel]
 
 A diagram with n crossings is a list a of length 4n: the crossing c has the darts 4c, 4c+1, 4c+2, 4c+3 in counterclockwise
 order, the strand through 4c and 4c+2 is the under strand, and a[d] is the dart that is joined to d by an edge.
@@ -14,7 +14,8 @@ Lines of a file:
     P s m t k n a...             an arc move: the arc with m crossings that begins at the dart s and is over (or under) at all of them is replaced by
                                  an arc with k crossings of the same kind; n a... is the new diagram, in which the new arc begins at the dart t
     I n a...                     the same diagram on the sphere with other numbers (seen from the front or from behind)
-Every sequence has to end at the diagram without crossings."""
+Every sequence has to end at the diagram without crossings.
+With --antiparallel, the program also checks that the two strands of every 4-move have opposite directions."""
 import sys
 from collections import Counter
 
@@ -136,7 +137,17 @@ def four_move(a, d1, d2, s):
     return b
 
 
-def check(lines):
+def antiparallel(a, d1, d2):
+    """d1 and d2 are darts of a common face, walked along in the same sense; the strands have opposite directions if and only if
+    the knot, with some orientation, runs from d1 to a[d1] and from d2 to a[d2], or from a[d1] to d1 and from a[d2] to d2"""
+    ent, d = set(), 0
+    while True:                                                     # ent: the darts at which the knot enters a crossing
+        ent.add(a[d]); d = opp(a[d])
+        if d == 0:
+            return (d1 in ent) == (d2 in ent)
+
+
+def check(lines, anti=False):
     """replays one sequence; returns the first diagram and some numbers"""
     cur = start = braid = None; prev = ''; st = Counter(); top = low = 0
     for ln in lines:
@@ -150,6 +161,7 @@ def check(lines):
             cur = start = v[1:]; assert len(cur) == 4 * v[0]
             assert braid is None or isomorphic(braid, cur), 'the first diagram is not the closure of the braid'
         elif k == 'M':
+            assert not anti or antiparallel(cur, v[0], v[1]), 'a parallel 4-move'; st['anti'] += antiparallel(cur, v[0], v[1])
             cur = four_move(cur, *v)
         elif k == 'R1':
             d = v[0]; p = cur[d]; assert p // 4 == d // 4 and (p - d) % 2 == 1, 'R1'; cur = renumber(delete(cur, {d // 4}))
@@ -187,12 +199,12 @@ if __name__ == '__main__':
     A = [x for x in sys.argv[1:] if x[0] != '-']; names = set(); R = {}
     for fn in A:
         for nm, b in sequences(fn):
-            s, st, top, low = check(b); nm = nm or fn; assert nm not in names; names.add(nm); n = len(s) // 4
+            s, st, top, low = check(b, '--antiparallel' in sys.argv); nm = nm or fn; assert nm not in names; names.add(nm); n = len(s) // 4
             if '--table' in sys.argv:
                 R.setdefault(n, []).append((st['M'], st['P'], top, low))
             else:
-                print(f'OK {nm}: {n} crossings' + (' (closure of the braid)' if any(l[0] == 'B' for l in b) else '') + f", {st['M']} four-moves, {st['P']} arc moves, "
+                print(f'OK {nm}: {n} crossings' + (' (closure of the braid)' if any(l[0] == 'B' for l in b) else '') + f", {st['M']} four-moves ({st['anti']} antiparallel), {st['P']} arc moves, "
                       f"{st['R2']} R2, {st['R1']} R1, at most {low} crossings between the moves, {top} during a 4-move")
     for n, L in sorted(R.items()):
         M = Counter(x[0] for x in L); print(f"OK {n} crossings: {len(L)} knots; 4-moves {dict(sorted(M.items()))}; at most {max(x[3] for x in L)} crossings between the moves, {max(x[2] for x in L)} during a 4-move")
-    print('OK', len(names), 'sequences, each ends at the diagram without crossings')
+    print('OK', len(names), 'sequences, each ends at the diagram without crossings' + (', all 4-moves are antiparallel' if '--antiparallel' in sys.argv else ''))

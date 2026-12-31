@@ -1,0 +1,91 @@
+import sys; sys.path.insert(0,'/home/claude/w16')
+import numpy as np, pickle, os
+from relax2 import forces
+from geom import extract, code, cumlen, zprofile, resample, extract_track_by_position
+from scipy.spatial import cKDTree
+SP=0.02
+dg=lambda P,z:(lambda e:(e,code(e)))(extract(P,z))
+def even(P,h):
+    Q=np.vstack([P,P[:1]]); d=np.linalg.norm(np.diff(Q,axis=0),axis=1); S=np.r_[0,np.cumsum(d)]; N=int(round(S[-1]/h)); u=np.arange(N)*S[-1]/N
+    return np.c_[np.interp(u,S,Q[:,0]),np.interp(u,S,Q[:,1])],u,S[-1]
+def lift(P,z,Q):
+    """heights of the resampled curve from those of P (same curve, same start)"""
+    ex=extract(P,z); return zprofile(Q,[(p[0],)+tuple(p[1:]) for p in ex['passes']],ex['total']) if ex['n'] else np.zeros(len(Q))
+def implicit(T,lam):
+    """one implicit step of the string tension on an evenly sampled closed curve (stable for every lam)"""
+    n=len(T); f=1/(1+lam*(2-2*np.cos(2*np.pi*np.fft.rfftfreq(n)))); return np.fft.irfft(np.fft.rfft(T,axis=0)*f[:,None],n,axis=0)
+def rigid(A,B):
+    a,b=A.mean(0),B.mean(0); U,_,V=np.linalg.svd((B-b).T@(A-a)); D=np.diag([1,np.sign(np.linalg.det(U@V))]); return (B-b)@(U@D@V)+a
+def close(T,ex):
+    D=np.roll(T,-1,0)-T; X={}
+    for p in ex['passes']: X[p[1]]=T[p[3]]+p[4]*D[p[3]]
+    return cKDTree(np.array(list(X.values()))).query(np.array(list(X.values())),k=2)[0][:,1].min()
+def first(P,z):
+    """the picture with evenly spaced points, as the tightening starts from it"""
+    c0=dg(P,z)[1]
+    for h in (0.5*SP,0.35*SP,0.25*SP,0.15*SP):
+        T,u,L=even(P,h); zz=lift(P,z,T)
+        if dg(T,zz)[1]==c0: return T,zz
+    raise AssertionError('resampling')
+def tighten(P,z,steps=1500,rep=2.6,mask=None,tol=1e-4,phases=((0.44,0.06,160),(1.3,0.13,2400),(0.44,0.05,600)),xx=4.2,ang=float(os.environ.get('ANG','0'))):
+    """string tension plus repulsion at distance rep*SP; a batch is taken only if the diagram is unchanged"""
+    ex0,c0=dg(P,z)
+    for h in (0.5*SP,0.35*SP,0.25*SP,0.15*SP):
+        T,u,L=even(P,h); zz=lift(P,z,T)
+        if dg(T,zz)[1]==c0: break
+    else: raise AssertionError('resampling')
+    h=0.5*SP; out=[(T,zz)]; Ls=[L]
+    lone=False
+    for lam,fr,steps in phases:
+        if lone: break
+        a=1.0; n0=len(Ls); it=0
+        while it<steps:
+            ex=extract(T,zz); T0,z0=T.copy(),zz.copy()
+            for _ in range(8):
+                s=np.r_[0,np.cumsum(np.linalg.norm(np.diff(np.vstack([T,T[:1]]),axis=0),axis=1))]; tot=s[-1]; s=s[:-1]
+                F,G=forces(T,s,tot,ex,SP,rep,rep+.6,ang,(),3.0,xx=xx); V=implicit(T,lam)-T+fr*F+G; m=np.linalg.norm(V,axis=1); V*=np.minimum(1,0.25*SP/np.maximum(m,1e-12))[:,None]; T=T+a*V
+            it+=8; e2=extract(T,zz); ok=e2['n']==ex['n'] and code(e2)==c0
+            if ok and ex['n']>1:                                   # crossings that come too close: smaller steps
+                g0,g1=close(T0,ex),close(T,e2); ok=g1>1.9*SP or g1>=g0*0.999
+            if ok:
+                Q,u,L=even(T,h); zq=zprofile(Q,e2['passes'],e2['total']); ok=dg(Q,zq)[1]==c0
+            if not ok:
+                T,zz=T0,z0; a*=0.6
+                if a<0.05: break
+                continue
+            if len(Q)==len(T0): Q=rigid(T0,Q)
+            T,zz=Q,zq; Ls.append(L); a=min(1.0,a*1.15)
+            if ex0['n']==1:                                        # one crossing: both loops stay visible
+                p_=[p[0] for p in e2['passes']]; x_=abs(p_[1]-p_[0])/e2['total']
+                if min(x_,1-x_)<0.33 and L<0.8*Ls[0]: T,zz=T0,z0; lone=True; break
+            if it%16==0: out.append((T,zz))
+            if len(Ls)-n0>25 and abs(Ls[-25]-L)<0.004*L: break
+    from scipy.ndimage import gaussian_filter1d
+    Q=gaussian_filter1d(T,1.6,axis=0,mode='wrap'); e2=extract(Q,zz)
+    if e2['n']==ex0['n'] and code(e2)==c0:
+        zq=zprofile(Q,e2['passes'],e2['total'])
+        if dg(Q,zq)[1]==c0: T,zz=Q,zq
+    out.append((T,zz)); return out,Ls
+
+
+def taut_arc(Rr, rest, zrest, lifted, rep=2.7, iters=900):
+    """the arc Rr (ends fixed) made taut while the rest of the curve stays where it is; the diagram does not change.  Natural scale"""
+    from move import resample_open
+    h=0.5*SP; ln=lambda q: np.linalg.norm(np.diff(q,axis=0),axis=1).sum()
+    def build(arc): return np.vstack([arc[:-1],rest[:-1]]), np.r_[lifted(len(arc))[:-1],zrest[:-1]]
+    arc=resample_open(Rr,max(8,int(ln(Rr)/h)+1)); P,z=build(arc); ex0=extract(P,z); c0=code(ex0); a=1.0; L=[ln(arc)]; first=arc.copy()
+    for it in range(iters//6):
+        arc0=arc.copy(); P,z=build(arc); ex=extract(P,z); m=len(arc)-1
+        if ex['n']!=ex0['n']: break
+        for _ in range(6):
+            P,z=build(arc); s=np.r_[0,np.cumsum(np.linalg.norm(np.diff(np.vstack([P,P[:1]]),axis=0),axis=1))]; tot=s[-1]; s=s[:-1]
+            F,G=forces(P,s,tot,ex,SP,rep,rep+.6,0.0,(),3.0,xx=4.2); V=0.5*((arc[:-2]+arc[2:])/2-arc[1:-1])+0.10*F[1:m]; V[0]=V[-1]=0          # the directions at the two ends stay
+            n_=np.linalg.norm(V,axis=1); V*=np.minimum(1,0.25*SP/np.maximum(n_,1e-12))[:,None]; arc[1:-1]+=a*V
+        new=resample_open(arc,max(8,int(ln(arc)/h)+1)); P,z=build(new); e2=extract(P,z)
+        if e2['n']!=ex0['n'] or code(e2)!=c0:
+            arc=arc0; a*=0.6
+            if a<0.05: break
+            continue
+        arc=new; L.append(ln(arc)); a=min(1.0,a*1.15)
+        if len(L)>12 and L[-12]-L[-1]<0.004*L[-1]: break
+    return arc, L[0]/SP, L[-1]/SP
