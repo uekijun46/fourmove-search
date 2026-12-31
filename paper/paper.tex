@@ -24,7 +24,6 @@
 \theoremstyle{plain}
 \newtheorem{thmA}{Theorem}
 \renewcommand{\thethmA}{\Alph{thmA}}
-\newtheorem{propA}[thmA]{Proposition}
 
 \numberwithin{equation}{section}
 \renewcommand{\labelenumi}{\textup{(\arabic{enumi})}}
@@ -126,6 +125,7 @@ We also prove that such moves change $K$ into a knot with trivial Alexander poly
 
 {\renewcommand{\thefootnote}{}\footnotetext{\textit{Date:} \today \ \ \now \ (GMT=JST$-9$). \\
 \textit{2020 Mathematics Subject Classification.} 57K10 (primary); 57K14, 57-08 (secondary).\\
+% MSC2020: 57K10 Knot theory; 57K14 Knot polynomials; 57-08 Computational methods for problems pertaining to manifolds and cell complexes
 \textit{Keywords.} 4-move, antiparallel 4-move, Nakanishi's conjecture, cable knot, figure-eight knot, HOMFLYPT polynomial, Alexander polynomial.}}
 
 {\small \setcounter{tocdepth}{1}\tableofcontents}
@@ -187,22 +187,25 @@ We state this for a slightly more general move.
 For a positive integer $n$, an \emph{antiparallel $2n$-move} inserts or removes $2n$ half twists of the same handedness between two arcs with opposite directions.
 Thus an antiparallel 4-move is the case $n=2$.
 
-\begin{propA}\label{prop:alexander}
+\begin{thmA}\label{thm:alexander}
 Let $p$ be a prime number and let $K$ be a knot.
 Then $\Delta_K(t)\equiv1$ modulo $p$ if and only if $K$ is changed into a knot with trivial Alexander polynomial by a finite sequence of antiparallel $2p$-moves and Reidemeister moves.
-\end{propA}
+\end{thmA}
+
+The ``if'' part of \Cref{thm:alexander} goes back to Fox \cite{Fox58}.
+We did not find the ``only if'' part in the literature (\Cref{subsec:history}).
 
 \begin{conj}\label{conj:anti}
 A knot $K$ is antiparallel 4-move trivial if and only if $P(K;\I,z)=1$.
 \end{conj}
 
-By the case $p=2$ of \Cref{prop:alexander}, it is enough to prove \Cref{conj:anti} for knots with trivial Alexander polynomial (\Cref{subsec:conjecture}).
+By the case $p=2$ of \Cref{thm:alexander}, it is enough to prove \Cref{conj:anti} for knots with trivial Alexander polynomial (\Cref{subsec:conjecture}).
 
 This article is organized as follows.
 In \Cref{sec:background}, we recall the 4-move and the known results.
 In \Cref{sec:sequence}, we give the sequence of 16 four-moves for a 2-cable of $4_1$, we describe the recorded moves and the program that checks them, and we explain how the sequence was found.
 In \Cref{sec:further}, we prove the other parts of \Cref{thm:main}.
-In \Cref{sec:anti}, we study antiparallel moves, and we prove \Cref{thm:anti} and \Cref{prop:alexander}.
+In \Cref{sec:anti}, we study antiparallel moves, and we prove \Cref{thm:anti} and \Cref{thm:alexander}.
 In \Cref{sec:five-two}, we report on the 2-cables of $5_2$, which our searches did not unknot, and we ask why they seem to be harder than those of $4_1$.
 In \Cref{sec:files}, we describe the programs and the data.
 
@@ -251,6 +254,13 @@ More generally, Guerville-Ball\'e and Viu-Sos showed that every invariant of kno
 
 Twists between two strands with opposite directions are a special case of the congruence of knots in the sense of Fox \cite{Fox58,NakanishiSuzuki}, and Przytycki studied them systematically under the name of $\bar t_{2n}$-moves \cite{Przytycki88}; in this notation, a parallel 4-move is a $t_4$-move, and an antiparallel $2n$-move is a $\bar t_{2n}$-move.
 It is known that $5_2$ is antiparallel 4-move trivial \cite[Example~3.3]{Przytycki88}, that among the twist knots $4_1,6_1,8_1,\dots$, exactly those with an even number of full twists are antiparallel 4-move trivial \cite[Proposition~4]{ABFR}, and that no nontrivial fibered knot is antiparallel 4-move trivial \cite[Theorem~1]{ABFR}.
+
+For the Alexander polynomial, the following is known.
+It goes back to Fox \cite{Fox58} that an antiparallel $2n$-move does not change the Alexander polynomial modulo $n$, and two knots that differ by such a move have Seifert matrices that are congruent modulo $n$ \cite[Theorem~3.2]{Przytycki88}.
+For $n=1$, an antiparallel 2-move is a crossing change, so the question which knots are unknotted is of interest only for $n\ge2$.
+Knots that become knots with trivial Alexander polynomial by twists of this kind are studied in \cite{Borodzik} for one move, and in \cite{McCoy} with respect to the number of twists.
+For 4-moves without a condition on the directions, Askitas showed that every knot is changed into a knot with trivial Alexander polynomial \cite{Askitas26}.
+\Cref{thm:alexander} determines, for every prime number $p$, the knots that are changed into a knot with trivial Alexander polynomial by antiparallel $2p$-moves.
 
 \section{The 2-cables of the figure-eight knot}\label{sec:sequence}
 
@@ -587,8 +597,8 @@ The other direction is clear.
 \end{proof}
 
 \subsection{The Alexander polynomial}\label{subsec:alexander}
-Askitas showed that every knot is changed into a knot with trivial Alexander polynomial by 4-moves \cite{Askitas26}; the case $p=2$ of \Cref{prop:alexander} is the corresponding statement for antiparallel 4-moves.
-In this subsection, we prove \Cref{prop:alexander}.
+In this subsection, we prove \Cref{thm:alexander}.
+Its case $p=2$ is the statement for antiparallel 4-moves that corresponds to the result of Askitas \cite{Askitas26}.
 We use the following notation.
 Let $F$ be a Seifert surface of $K$ of genus $g$, and let $H=H_1(F;\Z)$.
 Let $\theta\colon H\times H\to\Z$ be the Seifert form, and let $x\cdot y$ denote the intersection number of $x,y\in H$, with the signs chosen so that $\theta(x,y)-\theta(y,x)=x\cdot y$.
@@ -614,7 +624,7 @@ Finally, every symmetric integer matrix is a sum of matrices $\pm vv^{\mathsf T}
 We apply this to the matrix of $(\theta_0-\theta)/n$, and we carry out the corresponding twists one after another.
 \end{proof}
 
-\begin{proof}[Proof of \Cref{prop:alexander}]
+\begin{proof}[Proof of \Cref{thm:alexander}]
 We first prove the ``if'' part.
 Let $K_m$ and $L_0$ be as in the proof of \Cref{lem:Pi}\ref{item:inv}.
 The skein relation at $t=1$ gives $\nabla_{K_{m+1}}=\nabla_{K_m}+z\nabla_{L_0}$, where $L_0$ does not depend on $m$.
@@ -658,10 +668,6 @@ and its determinant is $\pm t^{g}$, since the two blocks are triangular with $1$
 Therefore $\Delta_{K_0}(t)=1$.
 \end{proof}
 
-The ``if'' part of \Cref{prop:alexander} goes back to Fox \cite{Fox58}, and it is known that two knots that differ by an antiparallel $2n$-move have Seifert matrices that are congruent modulo $n$ \cite[Theorem~3.2]{Przytycki88}.
-Knots that become knots with trivial Alexander polynomial by twists of this kind are studied in \cite{Borodzik} for one move, and in \cite{McCoy} with respect to the number of twists.
-We did not find the ``only if'' part of \Cref{prop:alexander} in the literature.
-
 \subsection{Proof of \texorpdfstring{\Cref{thm:anti}}{Theorem}}\label{subsec:proofanti}
 The ``only if'' part is \Cref{lem:Pi}\ref{item:inv}.
 For the ``if'' part, let $K$ first be a prime knot with at most 14 crossings.
@@ -692,7 +698,7 @@ $P(K;\I,z)=1$ & 0 & 0 & 1 & 1 & 2 & 4 & 9 & 31 & 76 & 252 & 875 & 3483 \\
 \bottomrule
 \end{tabular}
 \medskip
-\caption{The numbers of prime knots with the two properties. By \Cref{prop:alexander} and \Cref{thm:anti}, the second row counts the knots that are changed into a knot with trivial Alexander polynomial by antiparallel 4-moves, and the last row counts the knots that are changed into the trivial knot.}
+\caption{The numbers of prime knots with the two properties. By \Cref{thm:alexander} and \Cref{thm:anti}, the second row counts the knots that are changed into a knot with trivial Alexander polynomial by antiparallel 4-moves, and the last row counts the knots that are changed into the trivial knot.}
 \label{tab:anti}
 \end{table}
 
@@ -703,7 +709,7 @@ Let $a,b\in\Z$, and let $K$ be the boundary of the plumbing of two unknotted ban
 Then $\nabla_K(z)=1\pm ab\,z^2$.
 The two boundary arcs of a band have opposite directions, so an antiparallel 4-move changes $a$ or $b$ by $\pm2$.
 If $ab$ is even, then we can change one of the two numbers into $0$, and $K$ is antiparallel 4-move trivial.
-If $ab$ is odd, then $K$ is not antiparallel 4-move trivial by \Cref{prop:alexander}.
+If $ab$ is odd, then $K$ is not antiparallel 4-move trivial by \Cref{thm:alexander}.
 For example, $5_2$, $6_1$, $7_4$, and $8_3$ are antiparallel 4-move trivial, and $3_1$ and $4_1$ are not.
 \end{eg}
 
@@ -723,7 +729,7 @@ We compare \Cref{conj:anti} with \Cref{conj:nakanishi}.
 For antiparallel 4-moves, the invariant $P(K;\I,z)$ is a strong obstruction, and \Cref{conj:anti} states that there is no other one.
 We do not know whether one of the two conjectures implies the other.
 Suppose that $K$ satisfies \eqref{eq:star}.
-Then $\Delta_K(t)\equiv1$ modulo $2$, and by \Cref{prop:alexander}, antiparallel 4-moves change $K$ into a knot $K_0$ with trivial Alexander polynomial, which also satisfies \eqref{eq:star}.
+Then $\Delta_K(t)\equiv1$ modulo $2$, and by \Cref{thm:alexander}, antiparallel 4-moves change $K$ into a knot $K_0$ with trivial Alexander polynomial, which also satisfies \eqref{eq:star}.
 Hence \Cref{conj:anti} holds for all knots if it holds for all knots with trivial Alexander polynomial.
 
 \section{Why are the 2-cables of \texorpdfstring{$5_2$}{5\_2} harder?}\label{sec:five-two}
@@ -758,7 +764,7 @@ By the theorem of Guerville-Ball\'e and Viu-Sos (\Cref{subsec:history}), an inva
 We can state two differences between the two families.
 First, the knots $3_1$, $4_1$, $T(2,5)$, and $T(2,7)$, whose 2-cables are 4-move trivial, are fibered, and so are their 2-cables, whereas $5_2$ is not fibered.
 However, this is not the whole reason, since our searches did not unknot the 2-cables of the fibered knots $6_2$ and $6_3$ either.
-Second, the 2-cables of $4_1$ and $\cab{2}{\pm1}(5_2)$ behave differently under antiparallel 4-moves: by \Cref{prop:alexander}, the latter are changed by such moves into knots with trivial Alexander polynomial, and the former are not.
+Second, the 2-cables of $4_1$ and $\cab{2}{\pm1}(5_2)$ behave differently under antiparallel 4-moves: by \Cref{thm:alexander}, the latter are changed by such moves into knots with trivial Alexander polynomial, and the former are not.
 
 \section{Code and data}\label{sec:files}
 
@@ -777,7 +783,7 @@ The author has been partially supported by JSPS KAKENHI Grant Number JP23K12969.
 \subsection*{AI Declaration}
 This work was carried out between October and December 2026 in extensive collaboration with Claude (Anthropic; models Opus 5.5, Opus 5.6, and Fable 5.2).
 The search programs and the checking programs were written and run in dialogue with Opus 5.5 and Opus 5.6, and the sequences were found in this way.
-The sequences in their present form, the program that checks them, and the results of \Cref{sec:anti}, including the proof of \Cref{prop:alexander}, were obtained with Opus 5.6.
+The sequences in their present form, the program that checks them, and the results of \Cref{sec:anti}, including the proof of \Cref{thm:alexander}, were obtained with Opus 5.6.
 Fable 5.2 and Opus 5.6 were used to prepare the text and the figures.
 The author takes full responsibility for the contents of this article.
 

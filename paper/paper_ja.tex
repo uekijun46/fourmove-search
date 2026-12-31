@@ -14,7 +14,6 @@
 \crefformat{theorem}{定理~#2#1#3}
 \crefformat{proposition}{命題~#2#1#3}
 \crefformat{thmA}{定理~#2#1#3}
-\crefformat{propA}{命題~#2#1#3}
 \crefformat{lemma}{補題~#2#1#3}
 \crefformat{corollary}{系~#2#1#3}
 \crefformat{remark}{注意~#2#1#3}
@@ -37,7 +36,6 @@
 \newtheorem{conjecture}[theorem]{予想}
 \newtheorem{thmA}{定理}
 \renewcommand{\thethmA}{\Alph{thmA}}
-\newtheorem{propA}[thmA]{命題}
 \numberwithin{equation}{section}
 \emergencystretch=2em
 \theoremstyle{definition}
@@ -148,6 +146,7 @@
 
 {\renewcommand{\thefootnote}{}\footnotetext{\textit{Date:} \today \ \ \now \ (GMT=JST$-9$). \\
 \textit{2020 Mathematics Subject Classification.} 57K10 (primary); 57K14, 57-08 (secondary).\\
+% MSC2020: 57K10 Knot theory; 57K14 Knot polynomials; 57-08 Computational methods for problems pertaining to manifolds and cell complexes
 \textit{Keywords.} 4-move, antiparallel 4-move, Nakanishi's conjecture, cable knot, figure-eight knot, HOMFLYPT polynomial, Alexander polynomial.}}
 
 {\small \setcounter{tocdepth}{1}\tableofcontents}
@@ -211,22 +210,25 @@ Alexander 多項式の段階では，この合同式のほかに障害はない�
 正の整数 $n$ に対して，\emph{反平行な $2n$-move} とは，逆向きの 2 本の弧の間に同じ巻き方の $2n$ 個の半ひねりを入れる，または取り除く操作である．
 反平行な 4-move は $n=2$ の場合である．
 
-\begin{propA}\label{prop:alexander}
+\begin{thmA}\label{thm:alexander}
 $p$ を素数とし，$K$ を結び目とする．
 $p$ を法として $\Delta_K(t)\equiv1$ であるための必要十分条件は，$K$ が有限回の反平行な $2p$-move と Reidemeister 移動によって，Alexander 多項式が自明な結び目に移ることである．
-\end{propA}
+\end{thmA}
+
+\cref{thm:alexander} の十分性は Fox \cite{Fox58} に遡る．
+必要性は，文献の中には見つからなかった（\cref{subsec:history}）．
 
 \begin{conjecture}\label{conj:anti}
 結び目 $K$ が反平行 4-move 自明であるための必要十分条件は $P(K;\I,z)=1$ である．
 \end{conjecture}
 
-\cref{prop:alexander} の $p=2$ の場合により，\cref{conj:anti} は Alexander 多項式が自明な結び目について証明すれば十分である（\cref{subsec:conjecture}）．
+\cref{thm:alexander} の $p=2$ の場合により，\cref{conj:anti} は Alexander 多項式が自明な結び目について証明すれば十分である（\cref{subsec:conjecture}）．
 
 本稿の構成は次のとおりである．
 \cref{sec:background} では，4-move と知られている結果を復習する．
 \cref{sec:sequence} では，$4_1$ の 2-ケーブルに対する 16 回の 4-move の列を与え，記録した手とそれを確認するプログラムを説明し，列の見つけ方を述べる．
 \cref{sec:further} では，\cref{thm:main} の残りの部分を証明する．
-\cref{sec:anti} では，反平行な操作を調べ，\cref{thm:anti} と \cref{prop:alexander} を証明する．
+\cref{sec:anti} では，反平行な操作を調べ，\cref{thm:anti} と \cref{thm:alexander} を証明する．
 \cref{sec:five-two} では，我々の探索ではほどけなかった $5_2$ の 2-ケーブルについて報告し，それらが $4_1$ の 2-ケーブルより難しいように見えるのはなぜかを問う．
 \cref{sec:files} では，プログラムとデータについて述べる．
 
@@ -275,6 +277,13 @@ D\k{a}bkowski と Sahi は，補空間の基本群の商で 4-move で保たれ�
 
 逆向きの 2 本の紐の間のひねりは，Fox の意味での結び目の合同 \cite{Fox58,NakanishiSuzuki} の特別な場合であり，Przytycki はこれを $\bar t_{2n}$-move の名で系統的に調べた \cite{Przytycki88}．この記号では，平行な 4-move は $t_4$-move，反平行な $2n$-move は $\bar t_{2n}$-move である．
 次のことが知られている．$5_2$ は反平行 4-move 自明である \cite[Example~3.3]{Przytycki88}．ツイスト結び目 $4_1,6_1,8_1,\dots$ のうち反平行 4-move 自明なものは，ひねりの回転数が偶数のものに限る \cite[Proposition~4]{ABFR}．非自明なファイバー結び目は反平行 4-move 自明でない \cite[Theorem~1]{ABFR}．
+
+Alexander 多項式については，次のことが知られている．
+反平行な $2n$-move が $n$ を法とする Alexander 多項式を変えないことは，Fox \cite{Fox58} に遡る．また，このような操作で移り合う 2 つの結び目は，$n$ を法として合同な Seifert 行列をもつ \cite[Theorem~3.2]{Przytycki88}．
+$n=1$ のとき，反平行な 2-move は交差交換である．したがって，どの結び目がほどけるかという問いに意味があるのは，$n\ge2$ の場合である．
+この種のひねりによって Alexander 多項式が自明な結び目に移る結び目は，1 回の場合が \cite{Borodzik} で，ひねりの回数については \cite{McCoy} で調べられている．
+弧の向きに条件を付けない 4-move については，Askitas が，すべての結び目が Alexander 多項式が自明な結び目に移ることを示した \cite{Askitas26}．
+\cref{thm:alexander} は，各素数 $p$ について，反平行な $2p$-move によって Alexander 多項式が自明な結び目に移る結び目を決定する．
 
 \section{8 の字結び目の 2-ケーブル}\label{sec:sequence}
 
@@ -610,8 +619,8 @@ $K_1$ と $K_2$ を結び目とする．
 \end{proof}
 
 \subsection{Alexander 多項式}\label{subsec:alexander}
-Askitas は，すべての結び目が 4-move によって Alexander 多項式が自明な結び目に移ることを示した \cite{Askitas26}．\cref{prop:alexander} の $p=2$ の場合は，反平行な 4-move についてこれに対応する主張である．
-この節では \cref{prop:alexander} を証明する．
+この節では \cref{thm:alexander} を証明する．
+その $p=2$ の場合は，Askitas の結果 \cite{Askitas26} に対応する，反平行な 4-move についての主張である．
 次の記号を用いる．
 $F$ を $K$ の種数 $g$ の Seifert 曲面とし，$H=H_1(F;\Z)$ とおく．
 $\theta\colon H\times H\to\Z$ を Seifert 形式とする．$x,y\in H$ の交叉数を $x\cdot y$ で表し，符号は $\theta(x,y)-\theta(y,x)=x\cdot y$ となるように選ぶ．
@@ -637,7 +646,7 @@ $\partial F$ は空でないから，$\partial F$ から $c$ への弧で，内�
 これを $(\theta_0-\theta)/n$ の行列に適用し，対応するひねりを順に施せばよい．
 \end{proof}
 
-\begin{proof}[\cref{prop:alexander} の証明]
+\begin{proof}[\cref{thm:alexander} の証明]
 まず，十分であることを示す．
 $K_m$ と $L_0$ を \cref{lem:Pi}\ref{item:inv} の証明のとおりとする．
 $t=1$ でのスケイン関係式から $\nabla_{K_{m+1}}=\nabla_{K_m}+z\nabla_{L_0}$ が得られ，$L_0$ は $m$ によらない．
@@ -682,10 +691,6 @@ V_0-tV_0^{\mathsf T}=\begin{pmatrix}0&I+(1-t)C^{\mathsf T}\\ -tI+(1-t)C&*\end{pm
 よって $\Delta_{K_0}(t)=1$ である．
 \end{proof}
 
-\cref{prop:alexander} の十分性は Fox \cite{Fox58} に遡る．また，反平行な $2n$-move で移り合う 2 つの結び目が，$n$ を法として合同な Seifert 行列をもつことも知られている \cite[Theorem~3.2]{Przytycki88}．
-この種のひねりによって Alexander 多項式が自明な結び目に移る結び目は，1 回の場合が \cite{Borodzik} で，ひねりの回数については \cite{McCoy} で調べられている．
-\cref{prop:alexander} の必要性は，文献の中には見つからなかった．
-
 \subsection{\texorpdfstring{\cref{thm:anti}}{定理} の証明}\label{subsec:proofanti}
 必要であることは \cref{lem:Pi}\ref{item:inv} である．
 十分であることを示す．まず $K$ を 14 交点以下の素な結び目とする．
@@ -716,7 +721,7 @@ $P(K;\I,z)=1$ & 0 & 0 & 1 & 1 & 2 & 4 & 9 & 31 & 76 & 252 & 875 & 3483 \\
 \bottomrule
 \end{tabular}
 \medskip
-\caption{2 つの性質をもつ素な結び目の個数．\cref{prop:alexander} と \cref{thm:anti} により，2 行目は，反平行な 4-move によって Alexander 多項式が自明な結び目に移る結び目の個数であり，最後の行は，自明な結び目に移る結び目の個数である．}
+\caption{2 つの性質をもつ素な結び目の個数．\cref{thm:alexander} と \cref{thm:anti} により，2 行目は，反平行な 4-move によって Alexander 多項式が自明な結び目に移る結び目の個数であり，最後の行は，自明な結び目に移る結び目の個数である．}
 \label{tab:anti}
 \end{table}
 
@@ -727,7 +732,7 @@ $a,b\in\Z$ とし，$K$ を，$a$ 回転と $b$ 回転のひねりをもつ結�
 このとき $\nabla_K(z)=1\pm ab\,z^2$ である．
 帯の 2 本の境界の弧は逆向きであるから，反平行な 4-move で $a$ または $b$ を $\pm2$ だけ変えられる．
 $ab$ が偶数ならば，$a$ と $b$ の一方を $0$ にできるので，$K$ は反平行 4-move 自明である．
-$ab$ が奇数ならば，\cref{prop:alexander} により，$K$ は反平行 4-move 自明でない．
+$ab$ が奇数ならば，\cref{thm:alexander} により，$K$ は反平行 4-move 自明でない．
 たとえば $5_2$，$6_1$，$7_4$，$8_3$ は反平行 4-move 自明であり，$3_1$ と $4_1$ はそうではない．
 \end{example}
 
@@ -747,7 +752,7 @@ $5_2$ をその鏡像に取り替えると，2 つの値は入れ替わる．$P(
 反平行な 4-move については，不変量 $P(K;\I,z)$ が強い障害である．\cref{conj:anti} は，そのほかに障害がないと主張している．
 2 つの予想の一方から他方が従うかどうかは分からない．
 $K$ が \cref{eq:star} をみたすとする．
-このとき $2$ を法として $\Delta_K(t)\equiv1$ であるから，\cref{prop:alexander} により，$K$ は反平行な 4-move によって Alexander 多項式が自明な結び目 $K_0$ に移り，$K_0$ も \cref{eq:star} をみたす．
+このとき $2$ を法として $\Delta_K(t)\equiv1$ であるから，\cref{thm:alexander} により，$K$ は反平行な 4-move によって Alexander 多項式が自明な結び目 $K_0$ に移り，$K_0$ も \cref{eq:star} をみたす．
 したがって，Alexander 多項式が自明なすべての結び目について \cref{conj:anti} が成り立てば，すべての結び目について成り立つ．
 
 \section{\texorpdfstring{$5_2$}{5\_2} の 2-ケーブルはなぜ難しいのか}\label{sec:five-two}
@@ -782,7 +787,7 @@ Guerville-Ball\'e と Viu-Sos の定理（\cref{subsec:history}）により，4-
 2 つの場合の違いとして，次の 2 つを述べることができる．
 第 1 に，2-ケーブルが 4-move 自明である結び目 $3_1$，$4_1$，$T(2,5)$，$T(2,7)$ はファイバー結び目であり，その 2-ケーブルもファイバー結び目であるが，$5_2$ はファイバー結び目ではない．
 ただし，これが理由のすべてではない．我々の探索では，ファイバー結び目である $6_2$ と $6_3$ の 2-ケーブルもほどけなかった．
-第 2 に，$4_1$ の 2-ケーブルと $\cab{2}{\pm1}(5_2)$ は，反平行な 4-move について異なるふるまいをする．\cref{prop:alexander} により，後者はこのような手によって Alexander 多項式が自明な結び目に移るが，前者は移らない．
+第 2 に，$4_1$ の 2-ケーブルと $\cab{2}{\pm1}(5_2)$ は，反平行な 4-move について異なるふるまいをする．\cref{thm:alexander} により，後者はこのような手によって Alexander 多項式が自明な結び目に移るが，前者は移らない．
 
 \section{プログラムとデータ}\label{sec:files}
 
@@ -801,7 +806,7 @@ Guerville-Ball\'e と Viu-Sos の定理（\cref{subsec:history}）により，4-
 \subsection*{AI Declaration}
 本研究は，2026 年 10 月から 12 月にかけて，Claude（Anthropic．モデルは Opus 5.5，Opus 5.6，Fable 5.2）との広範な協働によって行われた．
 探索プログラムと確認プログラムは，Opus 5.5 および Opus 5.6 との対話の中で書かれ，実行された．列もこうして見つかった．
-現在の形の列，その確認プログラム，および \cref{sec:anti} の結果は，\cref{prop:alexander} の証明を含めて，Opus 5.6 を用いて得られた．
+現在の形の列，その確認プログラム，および \cref{sec:anti} の結果は，\cref{thm:alexander} の証明を含めて，Opus 5.6 を用いて得られた．
 文章と図の準備には，Fable 5.2 と Opus 5.6 を用いた．
 本稿の内容についての責任はすべて著者が負う．
 
