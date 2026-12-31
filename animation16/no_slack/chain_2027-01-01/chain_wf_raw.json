@@ -1,0 +1,76 @@
+{
+ "envs": {
+  "3": {
+   "NOTIDY": "1",
+   "GLOBADJ": "/tmp/tight/chain2/plan_03.pkl",
+   "PRES": "/tmp/tight/chain2/uni_03.pkl",
+   "BACK": "/tmp/tight/chain2/plan_04.pkl"
+  },
+  "4": {
+   "NOTIDY": "1",
+   "SETTLE": "0",
+   "PRES": "/tmp/tight/chain2/uni_04.pkl",
+   "BACK": "/tmp/tight/chain2/plan_05.pkl"
+  },
+  "5": {
+   "NOTIDY": "1",
+   "SETTLE": "0",
+   "PRES": "/tmp/tight/chain2/uni_05.pkl",
+   "BACK": "/tmp/tight/chain2/plan_06.pkl"
+  },
+  "6": {
+   "NOTIDY": "1",
+   "SETTLE": "0",
+   "PRES": "/tmp/tight/chain2/uni_06.pkl",
+   "BACK": "/tmp/tight/chain2/plan_07.pkl"
+  },
+  "7": {
+   "NOTIDY": "1",
+   "SETTLE": "0",
+   "PRES": "/tmp/tight/chain2/uni_07.pkl",
+   "BACK": "/tmp/tight/chain2/plan_08.pkl"
+  },
+  "8": {
+   "NOTIDY": "1",
+   "SETTLE": "0",
+   "PRES": "/tmp/tight/chain2/uni_08.pkl",
+   "BACK": "/tmp/tight/chain2/plan_09.pkl"
+  },
+  "9": {
+   "NOTIDY": "1",
+   "SETTLE": "0",
+   "PRES": "/tmp/tight/chain2/uni_09.pkl",
+   "BACK": "/tmp/tight/chain2/plan_10.pkl"
+  },
+  "10": {
+   "NOTIDY": "1",
+   "SETTLE": "0",
+   "PRES": "/tmp/tight/chain2/uni_10.pkl"
+  },
+  "11": {},
+  "12": {},
+  "13": {},
+  "14": {},
+  "15": {},
+  "16": {},
+  "17": {}
+ },
+ "mode": {
+  "3": "glob",
+  "4": "std",
+  "5": "std",
+  "6": "std",
+  "7": "std",
+  "8": "std",
+  "9": "std",
+  "10": "std",
+  "11": "plain",
+  "12": "plain",
+  "13": "plain",
+  "14": "plain",
+  "15": "plain",
+  "16": "plain",
+  "17": "plain"
+ },
+ "note": {}
+}
