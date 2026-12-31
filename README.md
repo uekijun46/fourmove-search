@@ -46,9 +46,10 @@ of the paper.
 
 ## Folders
 
-- `paper/`: the LaTeX source `ju_4move.tex`, a Japanese translation `ju_4move_ja.tex` (LuaLaTeX), `refs.bib` (style `amsalpha`;
-  the `.bbl` files are included) and the figures. `paper/figure_programs/`: the programs for the figures
-  (`FRAMES=<folder of the motion> python3 paper_figs21.py`).
+- `paper/`: the LaTeX source `ju_4move.tex`, a Japanese translation `ju_4move_ja.tex` (LuaLaTeX), `ju_4move.bib` (style `amsalpha`;
+  the `.bbl` files are included) and the figures `ju_4move_fig_cells.pdf`, `ju_4move_fig_move1.pdf`, `ju_4move_fig_cable.pdf`.
+  `paper/figure_programs/`: the programs for the figures (`paper_figs16.py` for the first two, `paper_figs21.py` for the third;
+  `FRAMES=<folder of the motion> python3 paper_figs21.py`).
 - `animation21/`: the programs of the animation of the 21 moves (see its README).
 - `search21/`: the second stage of the search, with 4-moves on twist regions and arc moves (see its README).
 - `notes/night_2026-12-26.md`: the last searches for T(4,13), T(5,8), T(5,9), T(6,7) and the 2-cables of knots with 5 to 8

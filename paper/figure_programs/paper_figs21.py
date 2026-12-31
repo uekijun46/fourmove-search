@@ -1,4 +1,4 @@
-"""Figures of the paper on the sequence of 21 four-moves: atlas_cells.pdf (21 pages), cable.pdf, move1.pdf, profile.pdf.
+"""Figures of the paper on the sequence of 21 four-moves: atlas_cells.pdf (21 pages), ju_4move_fig_cable.pdf (the figure of the current paper), move1.pdf, profile.pdf.
 
     python3 paper_figs21.py        # reads geoms21.pkl (geoms21.py), rows21.pkl (data21.py) and the frames of the animation
 
@@ -151,7 +151,7 @@ def main():
     R = pickle.load(open(MOVIE + '/part_00.pkl', 'rb')); R = [r for r in R if not r.get('explain') and 'blend' not in r]
     f = lambda r: (r['P'].astype(float), r['z'].astype(float)); n4 = [r for r in R if extract(*f(r))['n'] == 4]; mk = [r for r in R if r.get('mark') is not None][40]; last = R[-1]
     b = [(4 + 160 * i, 4, 146 + 160 * i, 146) for i in range(3)]
-    pic('cable.pdf', 474, 150, [(*f(n4[0]), [], b[0], 1.0), (*f(mk), [], b[1], 0.62), ring(f(mk)[0], b[1], mk['mark'][0], 7.5, 1.6 * 0.62), (*f(last), [], b[2], 1.0)], 1.6)
+    pic('ju_4move_fig_cable.pdf', 474, 150, [(*f(n4[0]), [], b[0], 1.0), (*f(mk), [], b[1], 0.62), ring(f(mk)[0], b[1], mk['mark'][0], 7.5, 1.6 * 0.62), (*f(last), [], b[2], 1.0)], 1.6)
     # the first arc move and the first 4-move
     R = pickle.load(open(MOVIE + '/part_01.pkl', 'rb')); a = R[0]; Pa, za = f(a); ha = un(a['hl'], len(Pa))
     T = [r for r in R if r['tint'] is not None]; e = T[-1]; Pe, ze = f(e); he = un(e['hl'], len(Pe)); X = [r for r in R if r.get('marks')]; x0 = next(r for r in X if 'z2' not in r); x1 = X[-1]

@@ -1,4 +1,4 @@
-"""Figures of the paper on the sequence of 16 four-moves: atlas_cells.pdf (16 pages), move1.pdf.
+"""Figures of the paper on the sequence of 16 four-moves: ju_4move_fig_cells.pdf (16 pages), ju_4move_fig_move1.pdf.
 
     python3 paper_figs16.py        # reads geoms16.pkl (geoms16.py) and the motion f16raw (anim21.py)
 
@@ -142,7 +142,7 @@ def mask_ivs(P, m, col):
 
 
 def main():
-    G = pickle.load(open('geoms16.pkl', 'rb')); w, h = 100, 94; surf = cairo.PDFSurface('atlas_cells.pdf', w, h); ctx = cairo.Context(surf)
+    G = pickle.load(open('geoms16.pkl', 'rb')); w, h = 100, 94; surf = cairo.PDFSurface('ju_4move_fig_cells.pdf', w, h); ctx = cairo.Context(surf)
     for P, z, iv in G:
         draw_diagram(ctx, P, z, [(a, b, c) for (a, b), c in zip(iv, (1, 2))], (3, 3, w - 3, h - 3), 1.0, red_scale=1.4); ctx.show_page()
     surf.finish()
@@ -158,7 +158,7 @@ def main():
     while i1 + 1 < len(R) and R[i1 + 1]['tint'] is not None: i1 += 1
     e = R[i1]; Pe, ze = f(e); he = un(e['hl'], len(Pe)); print('arc move frames', i0, i1, extract(Pa, za)['n'], extract(Pe, ze)['n'], ha.sum(), he.sum())
     b = [(4 + 119 * i + (8 if i > 1 else 0), 4, 104 + 119 * i + (8 if i > 1 else 0), 112) for i in range(4)]; m = 58
-    pic('move1.pdf', 476, 116, [(P0, z0, iv, b[0], 1), arrow(106, 121, m), (P1, z1, iv, b[1], 1), (Pa, za, mask_ivs(Pa, ha, 1), b[2], 1), arrow(352, 367, m), (Pe, ze, mask_ivs(Pe, he, 1), b[3], 1)], 1.25)
+    pic('ju_4move_fig_move1.pdf', 476, 116, [(P0, z0, iv, b[0], 1), arrow(106, 121, m), (P1, z1, iv, b[1], 1), (Pa, za, mask_ivs(Pa, ha, 1), b[2], 1), arrow(352, 367, m), (Pe, ze, mask_ivs(Pe, he, 1), b[3], 1)], 1.25)
 
 
 if __name__ == '__main__':
