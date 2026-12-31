@@ -598,7 +598,7 @@ def tidy_(mv,P,z,n,steps_,frames,focus,fwm):
     if adv is None:
         if forced is not None: mv.rate=rate; A.say('   adjustment in advance (a motion of its own): nothing done'); return P,z,quality(P,z,SP)
         pieces=W.way([out[0],out[-1]],c0)
-        if None in pieces and PEND and PEND[-1] in ('local','local+steps','steps') and int(env('PENDALL','1')):   # the way of the tidying itself, state by state (a few straight pieces between far states would crumple the strands on the way)
+        if None in pieces and PEND and PEND[-1] in ('local','local+steps','steps','file') and int(env('PENDALL','1')):   # the way of the tidying itself, state by state (a few straight pieces between far states would crumple the strands on the way)
             import guided as GD
             pieces=[q_ for i_ in range(len(out)-1) for q_ in W.way([out[i_],out[i_+1]],c0)]
             if None not in pieces:
