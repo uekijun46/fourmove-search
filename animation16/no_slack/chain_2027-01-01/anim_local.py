@@ -312,7 +312,7 @@ def prescribed(P,z,B,Aft,kind,hl):
     PLOG.append((k+1,ln(old)/g/SP,ln(arc)/g/SP,q['score'],other)); A.say('   prescribed arc %d: lifted %.0f SP, laid %.0f SP as in the next picture, quality %.2f (%d other points off the next picture)'%PLOG[-1])
     return dict(old=old,zold=zold,route=arc,rest=rest,zrest=zrest,newP=newP,newz=newz,zclean=zc,q=q,plan=dict(typ=typ),G=g,fixed=True)
 PEND=[]
-def pres_end(P,z,g):
+def pres_end(P,z,g,act=None):
     """PRES: after the last prescribed arc, the tidying before the 4-move ends at the tidy picture of the reference run (the stored
     picture before it was spread), so that the next part starts from the same picture as in the reference run.  States, or None"""
     if PRES is None or PEND or NEXT[0] is not None or not int(env('PRESEND','1')) or 'pics_before' not in PRES or len(PLOG)<len(PRES['pics'])-1: return None
@@ -325,6 +325,22 @@ def pres_end(P,z,g):
     Xe,ze=PRES['pics_before'][0]; tgt=((a*np.asarray(Xe,float)+b)/g,np.asarray(ze,float)); s0=first(P/g,z); c0=W.dg(*s0)[1]
     if W.dg(*tgt)[1]!=c0: A.say('   tidy picture of the reference run: another diagram'); return None
     if None not in W.way([s0,tgt],c0): PEND.append('straight'); A.say('   the tidying ends at the tidy picture of the reference run (reached straight)'); return [s0,tgt]
+    if os.environ.get('PENDDUMP'): pickle.dump((s0,tgt,c0,g),open(os.environ['PENDDUMP'],'wb'))
+    if os.environ.get('PENDWAY'):                                   # a way made beforehand (pend_way.py): its states
+        way=pickle.load(open(os.environ['PENDWAY'],'rb'))
+        if W.dg(*way[0])[1]==c0 and np.abs(way[0][0].mean(0)-s0[0].mean(0)).max()<0.05*SP and None not in W.way([s0,way[0]],c0) and None not in W.way(list(way),c0):
+            PEND.append('file'); A.say('   the tidying ends at the tidy picture of the reference run (way of the file, %d states)'%len(way)); return [s0]+list(way)
+        A.say('   the way of the file does not fit here')
+    if int(env('PENDLOCAL','1')) and act is not None:                # not straight: the usual tidying first (the tidy picture of the reference run was made by it), and from its result to that picture
+        try:
+            loc,_=local_states(P/g,z,act); s1=loc[-1]
+            if W.dg(*s1)[1]==c0:
+                pc=W.way([s1,tgt],c0); rm=lambda o: quality(o[0]*g,o[1],SP*g)['dss']
+                if None not in pc: PEND.append('local'); A.say('   the tidying ends at the tidy picture of the reference run (the usual tidying, %d states, then straight; strands at least %.2f SP apart)'%(len(loc),min(rm(o) for o in loc))); return list(loc)+[tgt]
+                g2=GD.guided(s1,tgt,c0,N=int(env('BACKSTEPS','24')),sig=env('BACKSIG','3'),say=A.say,tidy=(0.44,0.06,0,env('REP','2.7'),0.5),amin=40.0)
+                if g2 is not None and min(rm(o) for o in g2[0])>=0.6: PEND.append('local+steps'); A.say('   the tidying ends at the tidy picture of the reference run (the usual tidying, then %d small steps; strands at least %.2f SP apart)'%(len(g2[0])-1,min(rm(o) for o in list(loc)+list(g2[0])))); return list(loc)+list(g2[0][1:])
+                A.say('   from the usual tidying, the tidy picture of the reference run is not reached with room')
+        except AssertionError as e: A.say('   the usual tidying before the tidy picture of the reference run: '+repr(e))
     gd=GD.guided(s0,tgt,c0,N=int(env('BACKSTEPS','24')),sig=env('BACKSIG','3'),say=A.say,tidy=(0.44,0.06,0,env('REP','2.7'),0.5),amin=40.0)
     if gd is None: A.say('   tidy picture of the reference run: no way, the usual tidying instead'); return None
     PEND.append('steps'); A.say('   the tidying ends at the tidy picture of the reference run (%d small steps)'%(len(gd[0])-1)); return list(gd[0])
@@ -533,7 +549,7 @@ def tidy_(mv,P,z,n,steps_,frames,focus,fwm):
             s0=first(P/g,z)
             if None not in W.way([s0,fin['st']],W.dg(*s0)[1]): out=[s0,fin['st']]
             else: A.say('   the known final picture is not reached straight')
-        if out is None and forced is None: out=pres_end(P,z,g)
+        if out is None and forced is None: out=pres_end(P,z,g,act)
         if out is None: out,_=local_states(P/g,z,act)
     except AssertionError as e:
         A.say('   local tidying refused: '+repr(e)); mv.rate=rate; return P,z,quality(P,z,SP)
@@ -576,6 +592,13 @@ def tidy_(mv,P,z,n,steps_,frames,focus,fwm):
     if adv is None:
         if forced is not None: mv.rate=rate; A.say('   adjustment in advance (a motion of its own): nothing done'); return P,z,quality(P,z,SP)
         pieces=W.way([out[0],out[-1]],c0)
+        if None in pieces and PEND and PEND[-1] in ('local','local+steps','steps') and int(env('PENDALL','1')):   # the way of the tidying itself, state by state (a few straight pieces between far states would crumple the strands on the way)
+            import guided as GD
+            pieces=[q_ for i_ in range(len(out)-1) for q_ in W.way([out[i_],out[i_+1]],c0)]
+            if None not in pieces:
+                ev=GD.even_path(out,c0,sig_t=env('BACKSIGT','2.5'),sub=int(env('BACKSUB','4')),say=A.say)
+                if ev is not None: pieces=ev
+                nmax=BACKN; A.say('   the tidying follows its %d states (%d pieces)'%(len(out),len(pieces)))
         if None in pieces: pieces=W.way(out,c0)
     lin=[p for p in pieces if p is not None]
     if len(lin)<len(pieces) or not lin:
