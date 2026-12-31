@@ -609,9 +609,9 @@ def tidy_(mv,P,z,n,steps_,frames,focus,fwm):
     lin=[p for p in pieces if p is not None]
     if len(lin)<len(pieces) or not lin:
         A.say('   local tidying: no straight motion, left as it is'); mv.rate=rate; return P,z,quality(P,z,SP)
-    d=[0.0]+list(np.cumsum([np.linalg.norm(p[0]-p[1],axis=1).max() for p in lin])); s=mv.cam.s; px=d[-1]*g*s; N=int(np.clip(px/3.0,24,nmax)); cam=mv.cam
+    d=[0.0]+list(np.cumsum([np.linalg.norm(p[0]-p[1],axis=1).max() for p in lin])); s=mv.cam.s; px=d[-1]*g*s; N=int(np.clip(px/env('TPX','3.0'),24,nmax)); cam=mv.cam
     save=(mv.title,mv.sub,mv.badge); mv.title=('Taking out the slack (isotopy of the plane)','弛みを縮める（平面上の変形）') if forced is None else ('Making room for the next arcs (isotopy of the plane)','次に動かす弧の場所を空ける（平面上の変形）'); mv.sub=('The crossings stay the same.','交点の数と上下関係は変わらない'); mv.badge=A.TIDY
-    if forced is not None: N=int(np.clip(d[-1]/SP*7,24,nmax))        # (the factor may still be the one of the first picture)
+    if forced is not None: N=int(np.clip(d[-1]/SP*7*3.0/env('TPX','3.0'),24,nmax))        # (the factor may still be the one of the first picture)
     X0,X1=lin[0][0]*g,lin[-1][1]*g; a=(np.array(cam.c,float),cam.s); b=fit(cam,X1); hold=inside(cam,a[0],a[1],X0,4) and inside(cam,a[0],a[1],X1,4) and 0.87<b[1]/a[1]<1.15
     if not hold: VIEW.update(mode='move',a=a,b=b,t=0.0); VLOG.append('tidy')
     for j in range(N):
