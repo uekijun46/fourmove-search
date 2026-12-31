@@ -40,9 +40,21 @@ def room(st):
     return quality(st[0], st[1], TG.SP)['dss']
 
 
-def guided(s0, Y, c0, N=24, sig=6.0, say=print, tidy=None, amin=0.0, dmin=0.0, dsteps=8):
-    """states from s0 to Y and the straight pieces between them; None if the way gets stuck"""
-    X = s0; out = [s0]; n = 0; frac = 0.0; stuck = 0; pieces = []
+def apart(X, c0, rep, steps=24):
+    """the picture with its strands pushed apart by a few steps of the usual tightening, and the straight way to it; None if there is none"""
+    try: o, _ = TG.tighten(X[0], X[1], rep=rep, phases=((0.44, 0.06, steps),), ang=0.5)
+    except AssertionError: return None
+    for c_ in ([smooth(o[-1], c0, 3.0)[0]] if len(o) > 1 else []) + ([o[-1]] if len(o) > 1 else []):
+        pc = W.way([X, c_], c0)
+        if None not in pc and room(c_) > room(X) + 0.05: return c_, pc
+    return None
+
+
+def guided(s0, Y, c0, N=24, sig=6.0, say=print, tidy=None, amin=0.0, dmin=0.0, dsteps=8, escapes=0):
+    """states from s0 to Y and the straight pieces between them; None if the way gets stuck.
+    dmin: strands that come closer than this (SP) on the way are pushed apart before the next step.
+    escapes: so many times, a picture from which no step is possible is first pushed apart"""
+    X = s0; out = [s0]; n = 0; frac = 0.0; stuck = 0; pieces = []; esc = 0
     while frac < 1 - 1e-9:
         al = min(1.0, (1.0 / N) / max(1e-9, 1 - frac))              # a step of 1/N of the whole way, as a part of what is left
         while True:
@@ -52,7 +64,10 @@ def guided(s0, Y, c0, N=24, sig=6.0, say=print, tidy=None, amin=0.0, dmin=0.0, d
             pc = W.way([X, cand], c0) if cand is not None and TG.dg(*cand)[1] == c0 else [None]
             if None not in pc: break
             al /= 2; stuck += 1
-            if al < 1e-3 or stuck > 40: say('   guided way: stuck after %.0f %% of the way' % (100 * frac)); return None
+            if al < 1e-3 or stuck > 40 + 12 * esc:
+                e_ = apart(X, c0, tidy[3] if tidy else 2.7) if esc < escapes else None
+                if e_ is None: say('   guided way: stuck after %.0f %% of the way' % (100 * frac)); return None
+                esc += 1; X = e_[0]; out.append(X); pieces += e_[1]; al = min(1.0, (1.0 / N) / max(1e-9, 1 - frac))
         frac = frac + al * (1 - frac)
         if frac < 1 - 1e-9:
             sm, a_ = smooth(cand, c0, sig)
@@ -63,7 +78,8 @@ def guided(s0, Y, c0, N=24, sig=6.0, say=print, tidy=None, amin=0.0, dmin=0.0, d
                 lam, fr, steps, rep, ang = tidy
                 near = dmin > 0 and room(cand) < dmin               # two strands come close on the way: they are pushed apart before the next step
                 if near or angle(cand) < amin or amin <= 0:
-                    o, _ = TG.tighten(cand[0], cand[1], rep=rep, phases=((lam, fr, max(steps, dsteps) if near else steps),), ang=ang)
+                    try: o, _ = TG.tighten(cand[0], cand[1], rep=rep, phases=((lam, fr, max(steps, dsteps) if near else steps),), ang=ang)
+                    except AssertionError: o = [cand]
                     if len(o) > 1:
                         sm2, a2 = smooth(o[-1], c0, sig)              # (the tightening leaves small waves: the filter once more)
                         for c_ in ((sm2,) if a2 > 0 else ()) + (o[-1],):

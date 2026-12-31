@@ -110,12 +110,12 @@ J{\'o}zef~H. Przytycki, \emph{{$t_k$} moves on links}, Braids ({S}anta {C}ruz,
   Ramifications \textbf{25} (2016), no.~9, Paper No. 1641014, 26 pp.,
   \href{https://arxiv.org/abs/1512.09162}{arXiv:1512.09162}. \MR{3544442}
 
-\bibitem[Uek26a]{UekiCode}
-Jun Ueki, \emph{Programs and data for ``{U}nknotting by 4-moves''}, 2026,
+\bibitem[Uek27a]{UekiCode}
+Jun Ueki, \emph{Programs and data for ``{U}nknotting by 4-moves''}, 2027,
   Zenodo, \codedoi.
 
-\bibitem[Uek26b]{UekiVideo}
+\bibitem[Uek27b]{UekiVideo}
 \bysame, \emph{Unknotting the 2-cable of the figure-eight knot by 4-moves:
-  animation}, 2026, Zenodo, \videodoi; also available at \videourl.
+  animation}, 2027, Zenodo, \videodoi; also available at \videourl.
 
 \end{thebibliography}

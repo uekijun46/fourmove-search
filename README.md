@@ -46,7 +46,7 @@ of the paper.
 
 ## Folders
 
-- `paper/`: the LaTeX source `paper.tex`, a Japanese translation `paper_ja.tex` (LuaLaTeX), `refs.bib` (style `amsalpha`;
+- `paper/`: the LaTeX source `ju_4move.tex`, a Japanese translation `ju_4move_ja.tex` (LuaLaTeX), `refs.bib` (style `amsalpha`;
   the `.bbl` files are included) and the figures. `paper/figure_programs/`: the programs for the figures
   (`FRAMES=<folder of the motion> python3 paper_figs21.py`).
 - `animation21/`: the programs of the animation of the 21 moves (see its README).

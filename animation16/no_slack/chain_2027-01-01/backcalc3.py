@@ -40,5 +40,8 @@ def prez(Y_, z_):
         if TG.dg(Y_, z2)[1] == c0: PAIR.append(S_); return z2
     raise AssertionError('the target is not the diagram of the picture at which the adjustment starts, also not with two crossings changed')
 zY = prez(Y, zY); print('target: %s; length %.0f SP' % ('the same diagram' if not PAIR else 'the diagram with the crossings %s changed' % (PAIR[0],), leng(Y)))
+import straight as W
+if W.pair((Q, zq), (Y, zY)) is None:                                # the same curve, run through the other way
+    Y, zY = Y[::-1].copy(), zY[::-1].copy(); print('target: the points are taken in the other direction (%s)' % ('paired now' if W.pair((Q, zq), (Y, zY)) is not None else 'still not paired'))
 sh = cen(Q) - cen(Y); Y = Y + sh
 pickle.dump(dict(K=K, g=g, states=[(Q, zq), (Y, zY)], states_alt=None, c0=c0, src=RUN), open(OUT, 'wb')); print('written', OUT)
