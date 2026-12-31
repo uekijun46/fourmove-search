@@ -336,6 +336,12 @@ def pres_end(P,z,g,act=None):
             loc,_=local_states(P/g,z,act); s1=loc[-1]
             if W.dg(*s1)[1]==c0:
                 pc=W.way([s1,tgt],c0); rm=lambda o: quality(o[0]*g,o[1],SP*g)['dss']
+                if None not in pc and int(env('PENDEARLY','1')):      # the earliest state of the tidying from which that picture is reached straight with room: the tidying does not go further than needed and then back
+                    for j_ in range(1,len(loc)):
+                        pj=W.way([loc[j_],tgt],c0)
+                        if None in pj: continue
+                        mids=[((1-t_)*p_[0]+t_*p_[1],p_[2]) for p_ in pj for t_ in (0.25,0.5,0.75)]
+                        if min(rm(o) for o in mids)>=min(1.0,rm(loc[0]),rm(tgt))-1e-6: loc=loc[:j_+1]; s1=loc[-1]; A.say('   (the usual tidying is left after %d of its states: from there the tidy picture is reached straight with room)'%(j_+1)); break
                 if None not in pc: PEND.append('local'); A.say('   the tidying ends at the tidy picture of the reference run (the usual tidying, %d states, then straight; strands at least %.2f SP apart)'%(len(loc),min(rm(o) for o in loc))); return list(loc)+[tgt]
                 g2=GD.guided(s1,tgt,c0,N=int(env('BACKSTEPS','24')),sig=env('BACKSIG','3'),say=A.say,tidy=(0.44,0.06,0,env('REP','2.7'),0.5),amin=40.0)
                 if g2 is not None and min(rm(o) for o in g2[0])>=0.6: PEND.append('local+steps'); A.say('   the tidying ends at the tidy picture of the reference run (the usual tidying, then %d small steps; strands at least %.2f SP apart)'%(len(g2[0])-1,min(rm(o) for o in list(loc)+list(g2[0])))); return list(loc)+list(g2[0][1:])
