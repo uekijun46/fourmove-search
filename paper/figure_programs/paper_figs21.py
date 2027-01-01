@@ -4,7 +4,7 @@
 
 The two strands of a twist region are drawn in red and blue; at a crossing the under strand has a gap."""
 import math, os, pickle, sys
-sys.path[:0] = [os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', d) for d in ('animation21', '.')]
+sys.path[:0] = [os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', d) for d in ('earlier_versions/animation_second_sequence', 'earlier_versions')]
 import numpy as np
 import cairocffi as cairo
 from geom import extract, cumlen, zprofile
@@ -102,7 +102,7 @@ def draw_diagram(ctx, P, z, ivs, box, lw, red_scale=1.0, clear=1.05):
 
 
 
-MOVIE = os.environ.get('FRAMES', '../../animation21/w21')        # the folder of the motion written by anim21.py
+MOVIE = os.environ.get('FRAMES', '../../earlier_versions/animation_second_sequence/w21')        # the folder of the motion written by anim21.py
 
 
 def pic(name, w, h, items, lw):

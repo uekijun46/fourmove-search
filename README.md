@@ -17,10 +17,10 @@ arcs. Nakanishi's 4-move conjecture (1979) says that every knot is changed into 
 | Theorem A (1): the 59937 prime knots with at most 14 crossings | `results/moves/table/knots_a.txt.xz`, `knots_b.txt.xz` |
 | Theorem A (3), (4) and Table 2: 2-cables of T(2,5) and T(2,7), six torus knots | `results/moves/cable_T2_*.txt`, `results/moves/T*.txt` |
 | Theorem B and Table 3: antiparallel 4-moves for the 4734 knots with P(K; i, z) = 1 | `results/moves/table/antiparallel.txt.xz` |
-| Theorem C (Alexander polynomial modulo a prime) | a proof in the paper; a numerical test of its algebraic step: `search21/short/prop_primes.py` |
-| How the sequences were found (Section 3.6), the numbers of Section 6 | `search21/` (programs), `notes/` (searches that did not succeed) |
+| Theorem C (Alexander polynomial modulo a prime) | a proof in the paper; a numerical test of its algebraic step: `search/short/prop_primes.py` |
+| How the sequences were found (Section 3.6), the numbers of Section 6 | `search/` (programs), `notes/` (searches that did not succeed) |
 | The figures | `paper/figure_programs/` |
-| The animation of the 16 moves | `animation16/` (programs; the video itself is not in the repository) |
+| The animation of the sequence of Figure 5 | `animation/` (programs; the video itself is not in the repository) |
 | The LaTeX source | `paper/ju_4move.tex` (English), `paper/ju_4move_ja.tex` (Japanese) |
 
 ## How to check the sequences
@@ -61,7 +61,8 @@ python3 check_table_start.py results/moves/table/knots_a.txt results/moves/table
 | `table/knots_a.txt.xz`, `table/knots_b.txt.xz` | the 59937 prime knots with at most 14 crossings | | |
 | `table/antiparallel.txt.xz` | the 4734 of them with P(K; i, z) = 1, antiparallel 4-moves only | | |
 
-The numbers are those printed by `check_moves.py`.
+The numbers are those printed by `check_moves.py`. In the file names, `16moves`, `20moves` and `27moves` are the numbers of
+4-moves of a sequence (the paper has three sequences for this knot, with 27, 21 and 16 four-moves; see its Table 1).
 
 ## Folders
 
@@ -69,20 +70,19 @@ The numbers are those printed by `check_moves.py`.
 - `paper/`: the LaTeX source `ju_4move.tex`, the Japanese translation `ju_4move_ja.tex` (LuaLaTeX), `ju_4move.bib` (style
   `amsalpha`; the `.bbl` files are included), and the figures `ju_4move_fig_*.pdf`. `paper/figure_programs/`: the programs
   that drew the figures.
-- `search21/`: the search programs of the paper (C++ and Python): 4-moves on twist regions, arc moves, best-first search;
-  see its README. `search21/short/`: the search for short sequences and the programs for the antiparallel moves.
+- `search/`: the search programs of the paper (C++ and Python): 4-moves on twist regions, arc moves, best-first search;
+  see its README. `search/short/`: the search for short sequences and the programs for the antiparallel moves.
 - `notes/`: notes on the searches that did not succeed (T(4,13), T(5,8), T(5,9), T(6,7), the 2-cables of 5_2 and of other
   knots); partly in Japanese.
-- `animation16/`: the programs of the animation of the 16 moves; `animation21/`: the programs of the animation of the
-  second sequence (21 moves), whose modules `animation16/` uses. These are the working programs as they were run; see
-  the README files there.
-- `first_version/`: the first stage of the project. It holds the first search programs, the certificates of the first
+- `animation/`: the programs of the animation of the sequence of Figure 5. These are the working programs as they were run;
+  see its README.
+- `earlier_versions/`: the earlier stages of the project. It holds the first search programs, the certificates of the first
   version (another format, checked with SnapPy, spherogram and Regina; about 60000 files for the knots with at most 14
-  crossings), and the drawing modules used by the figures and the animations. The paper does not depend on it; see its
-  README.
+  crossings), the drawing modules used by the figures and the animations, and the programs of the animation of the second
+  sequence (`animation_second_sequence/`). The paper does not depend on this folder; see its README.
 
 `requirements.txt` lists the Python packages with the versions that we used (SnapPy 3.3.2, Regina 7.4.1); they are needed
-for `check_table_start.py`, for `first_version/`, and for the figures and animations, but not for `check_moves.py`.
+for `check_table_start.py`, for `earlier_versions/`, and for the figures and animations, but not for `check_moves.py`.
 `CLAUDE.md` holds the working instructions for the AI model with which the programs were written.
 
 ## License and citation

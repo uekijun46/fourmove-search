@@ -1,4 +1,4 @@
-# The first version (27 moves) and the drawing modules
+# Earlier versions: the first search (27 four-moves), its certificates, and the drawing modules
 
 This folder holds the first stage of the project, as it was in the root directory of the repository until January 2027:
 
@@ -8,13 +8,15 @@ This folder holds the first stage of the project, as it was in the root director
   `cert_*.json`), with their checkers `check.py` and `check_tables.py`;
 - the drawing modules (`geom.py`, `move.py`, `move2.py`, `record.py`, `relax2.py`, `quality.py`, `render2.py`,
   `anim_build2.py`, `scene.py`, `chain_frames.pkl`, ...), which the figures of the paper (`../paper/figure_programs/`) and
-  the animations (`../animation21/`, `../animation16/`) still use;
+  the animations (`animation_second_sequence/`, `../animation/`) still use;
+- `animation_second_sequence/`: the programs of the animation of the second sequence (21 four-moves), whose modules the
+  present animation (`../animation/`) uses;
 - `video_en/`: the texts of the first video; `burau_check.py`, `geom_check21.py`: two checks of the second version of the paper.
 
 **The paper does not depend on this folder.** Its sequences are in `../results/moves/` and are checked by
 `../check_moves.py` with the standard library of Python only.
 
-All commands below are meant to be run **inside this folder** (`cd first_version`); the paths `results/...` in this file
+All commands below are meant to be run **inside this folder** (`cd earlier_versions`); the paths `results/...` in this file
 are relative to it.
 
 

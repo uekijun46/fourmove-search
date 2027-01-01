@@ -9,20 +9,21 @@ and every claim of 4-move triviality must come with a certificate that passes an
 - `results/moves/fig8_2cable_16moves_merged.txt`: 16 four-moves and 34 arc moves (after one arc move from the braid
   closure) taking the (2,-1)-cable of 4_1 (17 crossings) to the diagram without crossings. This is the sequence of the
   paper (`paper/`, "Unknotting by 4-moves", since 2026-12-30). `..._merged2.txt` is the same sequence with the first two
-  Reidemeister II moves after the last 4-move replaced by one arc move; the animation (`animation16/`) uses it.
+  Reidemeister II moves after the last 4-move replaced by one arc move; the animation (`animation/`) uses it.
   `fig8_2cable_16moves.txt` is the sequence before three pairs of arc moves were merged (37 arc moves).
 - `results/moves/table/antiparallel.txt.xz`: sequences of antiparallel 4-moves for the 4734 prime knots with at most
   14 crossings that satisfy P(K; i, z) = 1 (Theorem B of the paper). Check: `xz -dk`, then
   `python3 check_moves.py --table --antiparallel FILE` (10 seconds).
 - `results/moves/fig8_2cable.txt`: 21 four-moves and 29 arc moves (after one arc move from the braid closure) taking the
   (2,-1)-cable of 4_1 (17 crossings) to the diagram without crossings. This was the sequence of the paper and of the
-  animation until 2026-12-26 (`animation21/`); `fig8_2cable_27moves.txt` is the first sequence in the same format.
+  animation until 2026-12-26 (`earlier_versions/animation_second_sequence/`); `fig8_2cable_27moves.txt` is the first sequence in the same format.
 - `results/moves/*.txt` and `results/moves/table/*.xz`: the other sequences of the paper, among them all 59937 prime knots with at
   most 14 crossings. `python3 check_moves.py results/moves/*.txt` checks them (standard library only, seconds; the tables with
   `--table` after `xz -dk`, 3 minutes). Run this first in a new session.
-- `search21/`: the current search (4-moves on twist regions with k >= 2, arc moves, best-first with a weight on the class of the
-  Alexander polynomial). `search21/short/`: the search for short sequences and the programs for the antiparallel
-  results. `animation16/`: the current animation (16 moves; `animation21/`: the one with 21 moves). `paper/`: the current
+- `search/`: the current search (4-moves on twist regions with k >= 2, arc moves, best-first with a weight on the class of the
+  Alexander polynomial). `search/short/`: the search for short sequences and the programs for the antiparallel
+  results. `animation/`: the current animation (16 four-moves; `earlier_versions/animation_second_sequence/`: the one of the second
+  sequence, 21 four-moves). The folder names carry no numbers of moves (a reader took `21` for a kind of move). `paper/`: the current
   paper (English and Japanese).
 - Unsolved, fewest crossings reached: T(4,13) 15, T(5,8) 16, T(5,9) 18, T(6,7) 25, 2-cables of 5_2 17 and 19, of 6_1 21,
   of 6_2 22; see `notes/night_2026-12-26.md`.
@@ -31,10 +32,10 @@ and every claim of 4-move triviality must come with a certificate that passes an
 
 ## The first version (27 moves, format `fourmove-cert/2`)
 
-Since 2027-01-01 all files of this section are in `first_version/`: the programs that were in the root directory, `cert_*.json`,
+Since 2027-01-01 all files of this section are in `earlier_versions/`: the programs that were in the root directory, `cert_*.json`,
 `chain_frames.pkl`, `video_en/`, and the certificates `results/{3,...,14}`, `results/cables`, `results/torus`, `results/*.json`
-(now `first_version/results/...`). Run the commands of this section inside `first_version/`. The root directory keeps
-`check_moves.py`, `check_table_start.py`, `results/moves/`, `paper/`, `search21/`, `animation16/`, `animation21/`, `notes/`;
+(now `earlier_versions/results/...`). Run the commands of this section inside `earlier_versions/`. The root directory keeps
+`check_moves.py`, `check_table_start.py`, `results/moves/`, `paper/`, `search/`, `animation/`, `notes/`;
 the root `README.md` is the guide for readers of the paper (which statement is in which file).
 
 - `cert_fig8_2cable.json`: 27 four-moves taking the (2,-1)-cable of 4_1 (17 crossings) to the unknot.
@@ -92,8 +93,8 @@ The animation packages (scipy and below in `requirements.txt`) are needed only f
 
 ## Rules
 
-1. Never edit an existing `cert_*.json` (in `first_version/`). New sequences go to `results/moves/`; new certificates of the
-   first version go to `first_version/results/`, one certificate per knot.
+1. Never edit an existing `cert_*.json` (in `earlier_versions/`). New sequences go to `results/moves/`; new certificates of the
+   first version go to `earlier_versions/results/`, one certificate per knot.
 2. A new sequence should be in the format of `check_moves.py` (see above). A certificate of the first version must be in the format `fourmove-cert/2` (see `certlib.py` and `results/fig8_2cable.json`):
    for every step the slot adjacency `D`, the PD code and the move, with `start` (a braid word or a name) and `end`.
    Run `python3 add_witnesses.py CERT` to record Reidemeister witnesses, then `python3 check.py CERT` must print OK.
@@ -103,7 +104,7 @@ The animation packages (scipy and below in `requirements.txt`) are needed only f
    results found so far. Cloud sessions stop after a period of inactivity.
 4. `kbeam.py` uses `Pool(2)`. When running on a machine with more cores, make the pool size a command-line
    option (default `os.cpu_count()`) rather than editing the constant in place.
-5. Do not delete or overwrite the files used by the animation pipeline (`chain_frames.pkl`, `*2.py`, `scene.py`; in `first_version/`).
+5. Do not delete or overwrite the files used by the animation pipeline (`chain_frames.pkl`, `*2.py`, `scene.py`; in `earlier_versions/`).
 
 ## Known gaps
 
@@ -119,5 +120,5 @@ The animation packages (scipy and below in `requirements.txt`) are needed only f
 - All certificates under `results/` are decided by Reidemeister moves (spherogram or Regina) at every step, so no
   step depends on SnapPy's numerical isometry test or on HFK (full check of 2026-12-22 with SnapPy 3.3.2,
   spherogram 2.4.1, Regina 7.4.1; `requirements.txt` pins these versions because the witness seeds depend on them).
-- `first_version/results/*.json` must contain only certificates (`python3 check.py results/*.json` inside `first_version/` is the
-  quick check); other result files go to subfolders, for example `first_version/results/tables/rolfsen_ht.json`.
+- `earlier_versions/results/*.json` must contain only certificates (`python3 check.py results/*.json` inside `earlier_versions/` is
+  the quick check); other result files go to subfolders, for example `earlier_versions/results/tables/rolfsen_ht.json`.

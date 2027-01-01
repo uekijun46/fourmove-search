@@ -1,5 +1,5 @@
 import pickle,sys,warnings; warnings.filterwarnings('ignore')
-import os; HERE=os.path.dirname(os.path.abspath(__file__)); sys.path[:0]=[os.path.join(HERE,'..','..'),os.path.join(HERE,'..','..','search21','short')]      # check_moves.py, hom.py
+import os; HERE=os.path.dirname(os.path.abspath(__file__)); sys.path[:0]=[os.path.join(HERE,'..','..'),os.path.join(HERE,'..','..','search','short')]      # check_moves.py, hom.py
 import snappy, spherogram, regina, re, cmath
 from check_moves import *
 L=[l.split() for l in open('ex16.txt')]; L=[(w[0],list(map(int,w[1:]))) for w in L if w]
