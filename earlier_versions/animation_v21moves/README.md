@@ -1,9 +1,9 @@
-# The animation of the second sequence (21 four-moves)
+# The animation of the version with 21 four-moves
 
 The programs import the drawing modules of `earlier_versions/` (`geom.py`, `move.py`, `move2.py`, `record.py`, `relax2.py`, `quality.py`, `render2.py`, ...),
 so run them in a copy:
 ```
-mkdir work && cp earlier_versions/*.py earlier_versions/chain_frames.pkl check_moves.py work/ && cp -r earlier_versions/animation_second_sequence/* work/ && cd work     # from the root directory
+mkdir work && cp earlier_versions/*.py earlier_versions/chain_frames.pkl check_moves.py work/ && cp -r earlier_versions/animation_v21moves/* work/ && cd work     # from the root directory
 python3 check_steps.py                 # the picture of the double of 4_1 used at the beginning
 python3 rcheck.py results/explicit/fig8_cable_21moves.txt
 python3 build_chain21.py               # sequence -> chain21.pkl

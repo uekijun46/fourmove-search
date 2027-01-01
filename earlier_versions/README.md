@@ -8,8 +8,8 @@ This folder holds the first stage of the project, as it was in the root director
   `cert_*.json`), with their checkers `check.py` and `check_tables.py`;
 - the drawing modules (`geom.py`, `move.py`, `move2.py`, `record.py`, `relax2.py`, `quality.py`, `render2.py`,
   `anim_build2.py`, `scene.py`, `chain_frames.pkl`, ...), which the figures of the paper (`../paper/figure_programs/`) and
-  the animations (`animation_second_sequence/`, `../animation/`) still use;
-- `animation_second_sequence/`: the programs of the animation of the second sequence (21 four-moves), whose modules the
+  the animations (`animation_v21moves/`, `../animation/`) still use;
+- `animation_v21moves/`: the programs of the animation of the version with 21 four-moves, whose modules the
   present animation (`../animation/`) uses;
 - `video_en/`: the texts of the first video; `burau_check.py`, `geom_check21.py`: two checks of the second version of the paper.
 

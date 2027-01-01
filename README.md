@@ -13,7 +13,7 @@ arcs. Nakanishi's 4-move conjecture (1979) says that every knot is changed into 
 |---|---|
 | Theorem A (2): the sequence of 16 four-moves for the (2,-1)-cable of the figure-eight knot (Section 3, Figure 5) | `results/moves/fig8_2cable_16moves_merged.txt` |
 | The checking program (Section 3.4) | `check_moves.py` (about 200 lines, standard library of Python only) |
-| The three sequences of Table 1 (27, 21 and 16 four-moves) | `results/moves/fig8_2cable_27moves.txt`, `fig8_2cable.txt`, `fig8_2cable_16moves_merged.txt` |
+| The three sequences of Table 1 (27, 21 and 16 four-moves) | `results/moves/fig8_2cable_27moves.txt`, `fig8_2cable_21moves.txt`, `fig8_2cable_16moves_merged.txt` |
 | Theorem A (1): the 59937 prime knots with at most 14 crossings | `results/moves/table/knots_a.txt.xz`, `knots_b.txt.xz` |
 | Theorem A (3), (4) and Table 2: 2-cables of T(2,5) and T(2,7), six torus knots | `results/moves/cable_T2_*.txt`, `results/moves/T*.txt` |
 | Theorem B and Table 3: antiparallel 4-moves for the 4734 knots with P(K; i, z) = 1 | `results/moves/table/antiparallel.txt.xz` |
@@ -50,9 +50,9 @@ python3 check_table_start.py results/moves/table/knots_a.txt results/moves/table
 | `fig8_2cable_16moves_merged.txt` | C(2,-1) of 4_1 | 16 | 35 (the first one leads from the braid closure to D_1) |
 | `fig8_2cable_16moves_merged2.txt` | the same sequence as used by the animation | 16 | 36 |
 | `fig8_2cable_16moves.txt` | an earlier record of the same 16 four-moves (three more Reidemeister moves of type II) | 16 | 35 |
-| `fig8_2cable.txt` | C(2,-1) of 4_1, the second sequence | 21 | 30 |
 | `fig8_2cable_20moves.txt` | C(2,-1) of 4_1 | 20 | 59 |
-| `fig8_2cable_27moves.txt` | C(2,-1) of 4_1, the first sequence | 27 | 50 |
+| `fig8_2cable_21moves.txt` | C(2,-1) of 4_1, the column "second" of Table 1 | 21 | 30 |
+| `fig8_2cable_27moves.txt` | C(2,-1) of 4_1, the column "first" of Table 1 | 27 | 50 |
 | `cable_T2_3_5.txt`, `cable_T2_3_7.txt` | C(2,5), C(2,7) of T(2,3) | 6, 9 | 37, 31 |
 | `cable_T2_5_9.txt`, `cable_T2_5_11.txt` | C(2,9), C(2,11) of T(2,5) | 13, 12 | 33, 38 |
 | `cable_T2_7_13.txt`, `cable_T2_7_15.txt` | C(2,13), C(2,15) of T(2,7) | 27, 23 | 54, 72 |
@@ -61,8 +61,8 @@ python3 check_table_start.py results/moves/table/knots_a.txt results/moves/table
 | `table/knots_a.txt.xz`, `table/knots_b.txt.xz` | the 59937 prime knots with at most 14 crossings | | |
 | `table/antiparallel.txt.xz` | the 4734 of them with P(K; i, z) = 1, antiparallel 4-moves only | | |
 
-The numbers are those printed by `check_moves.py`. In the file names, `16moves`, `20moves` and `27moves` are the numbers of
-4-moves of a sequence (the paper has three sequences for this knot, with 27, 21 and 16 four-moves; see its Table 1).
+The numbers are those printed by `check_moves.py`. In the names of files and folders, `16moves`, `20moves`, `21moves`
+and `27moves` give the number of 4-moves in a sequence. All moves are 4-moves; there are no "21-moves" here.
 
 ## Folders
 
@@ -78,8 +78,8 @@ The numbers are those printed by `check_moves.py`. In the file names, `16moves`,
   see its README.
 - `earlier_versions/`: the earlier stages of the project. It holds the first search programs, the certificates of the first
   version (another format, checked with SnapPy, spherogram and Regina; about 60000 files for the knots with at most 14
-  crossings), the drawing modules used by the figures and the animations, and the programs of the animation of the second
-  sequence (`animation_second_sequence/`). The paper does not depend on this folder; see its README.
+  crossings), the drawing modules used by the figures and the animations, and the programs of the animation of the earlier
+  version with 21 four-moves (`animation_v21moves/`). The paper does not depend on this folder; see its README.
 
 `requirements.txt` lists the Python packages with the versions that we used (SnapPy 3.3.2, Regina 7.4.1); they are needed
 for `check_table_start.py`, for `earlier_versions/`, and for the figures and animations, but not for `check_moves.py`.

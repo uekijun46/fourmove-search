@@ -8,7 +8,7 @@ is not in the repository. The programs were written in stages, and each stage us
 | folder | stage |
 |---|---|
 | `../earlier_versions/` | the drawing modules (`geom.py`, `move.py`, `move2.py`, `record.py`, `relax2.py`, `quality.py`, `render2.py`, `anim_build2.py`, `chain_frames.pkl`) |
-| `../earlier_versions/animation_second_sequence/` | the animation of the second sequence (21 four-moves): `anim21.py`, `arcs21.py`, `ribbon.py`, ... |
+| `../earlier_versions/animation_v21moves/` | the animation of the earlier version with 21 four-moves (`fig8_2cable_21moves.txt`): `anim21.py`, `arcs21.py`, `ribbon.py`, ... |
 | this folder | the first animation of the 16 moves (2026-12-27 to 12-29): motion (`anim16.py`), captions (`explain16.py`, `annotate16.py`), checks (`check16.py`, `check_heights.py`, `check_pictures.py`), rendering (`render16.py`) |
 | `no_slack/` | the slack of the curve is taken out after every move (2026-12-29): `anim_tight.py`, `tight.py`, `straight.py`, `annotate22.py`, `render22.py` |
 | `no_slack/chain_2027-01-01/` | **the programs of the present video** (2027-01-01); see below |
@@ -25,13 +25,13 @@ The programs of `no_slack/chain_2027-01-01/`:
   under in every frame), `qscan.py` (distances between strands), `end_scan.py`, `end_gap.py`, `end_sheet.py` (the ends of the arcs).
 
 These are the working programs as they were run, not a program that makes the video with one command: they contain the paths
-`/home/claude/w16` (a working copy with the files of `../earlier_versions/`, `../earlier_versions/animation_second_sequence/`, this folder and `no_slack/`) and
+`/home/claude/w16` (a working copy with the files of `../earlier_versions/`, `../earlier_versions/animation_v21moves/`, this folder and `no_slack/`) and
 `/tmp/tight` (the programs of `no_slack/chain_2027-01-01/`) of the machine on which they were run.
 
 ## The first animation (2026-12-27)
 
-Same pipeline as `../earlier_versions/animation_second_sequence`, whose modules are needed: run in a copy that holds the `*.py` files and
-`chain_frames.pkl` of `../earlier_versions`, `../check_moves.py`, the files of `../earlier_versions/animation_second_sequence/`, and the files of
+Same pipeline as `../earlier_versions/animation_v21moves`, whose modules are needed: run in a copy that holds the `*.py` files and
+`chain_frames.pkl` of `../earlier_versions`, `../check_moves.py`, the files of `../earlier_versions/animation_v21moves/`, and the files of
 this directory.
 ```
 python3 -c "import build_chain16 as b; b.main('ex16.txt')"        # sequence -> chain16.pkl
