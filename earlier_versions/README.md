@@ -256,7 +256,7 @@ Requires: `pip install snappy` (Python 3).
 - The finger tips become the two twisting columns by a continuous morph (checked frame by frame to keep the number
   of crossings); the finger growth stops just short of full length, so the columns never appear for a single frame.
 
-## 5_2 cable retry (November 2026), branch claude/5_2-cable-retry
+## 5_2 cable retry (November 2026)
 - `../notes/5_2_cable_retry_2026-11.md`: what was tried and the numbers (in Japanese). Run logs in `results/cables_retry/`. No new certificate.
 - `mfw_search.py`: knot-level beam ranked by crossings + LAM * MFW (Morton-Franks-Williams bound of the braid index, Regina's HOMFLYPT).
 - `multi_search.py`: the same with the Tait core (`--mu`), re-polishings (`--alt`), a database of certified knots (`--db`), resume from a saved front (`--resume`) and a one-move lookahead (`--look`).
