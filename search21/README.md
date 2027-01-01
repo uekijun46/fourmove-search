@@ -9,6 +9,8 @@
 - `src/close.cpp`: all diagrams that are reached under a bound on the crossings, by all 4-moves (k >= 0) and by arc moves that
   raise the number of crossings by at most 1; used for the numbers in Sections 6 and 7 of the paper.
 - `solve.py`, `braids.py`: many short runs for the solved torus knots and cables, and the closures of braids.
+- `short/`: the search for short sequences (the sequences of 21 and 16 four-moves) and the programs for the antiparallel
+  4-moves; see its README.
 
 Compile with `MXN` at least 4 larger than the number of crossings of every diagram to which moves are applied, for example
 ```

@@ -1,9 +1,9 @@
-import sys; sys.path.insert(0,'/home/claude/fourmove-search')
+import sys, os; HERE=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,os.path.join(HERE,'..','..'))      # check_moves.py is in the root directory
 from check_moves import *
 import regina
 from collections import defaultdict
 from multiprocessing import Pool
-s=open('/tmp/par.py').read(); a=s.index('def orient'); b=s.index('def types'); exec(s[a:b])
+s=open(os.path.join(HERE,'par.py')).read(); a=s.index('def orient'); b=s.index('def types'); exec(s[a:b])
 def P(a):                                    # HOMFLYPT as {(x,y):c}
     if not a: return {(0,0):1}
     t=str(regina.Link.fromPD(pd(a)).homflyAZ()).replace(' - ',' + -').split(' + '); c={}

@@ -1,6 +1,36 @@
 # The animation of the 16 moves
 
-Same pipeline as `../animation21`, whose modules are needed: run in a copy that holds the root directory's `*.py` and `chain_frames.pkl`, the files of
+The present video shows the sequence `../results/moves/fig8_2cable_16moves_merged2.txt`; `ex16.txt` in this folder is
+the record of the same 16 four-moves used by the first animation (`../results/moves/fig8_2cable_16moves.txt` from the diagram
+D_1 on). The video file itself
+is not in the repository. The programs were written in stages, and each stage uses the files of the stages before it:
+
+| folder | stage |
+|---|---|
+| `../first_version/` | the drawing modules (`geom.py`, `move.py`, `move2.py`, `record.py`, `relax2.py`, `quality.py`, `render2.py`, `anim_build2.py`, `chain_frames.pkl`) |
+| `../animation21/` | the animation of the second sequence (21 moves): `anim21.py`, `arcs21.py`, `ribbon.py`, ... |
+| this folder | the first animation of the 16 moves (2026-12-27 to 12-29): motion (`anim16.py`), captions (`explain16.py`, `annotate16.py`), checks (`check16.py`, `check_heights.py`, `check_pictures.py`), rendering (`render16.py`) |
+| `no_slack/` | the slack of the curve is taken out after every move (2026-12-29): `anim_tight.py`, `tight.py`, `straight.py`, `annotate22.py`, `render22.py` |
+| `no_slack/chain_2027-01-01/` | **the programs of the present video** (2027-01-01); see below |
+| `no_slack/prototype/`, `no_slack/tight_2026-12-31/` | copies of the programs on the way from one stage to the next; kept as a record, not needed |
+
+The programs of `no_slack/chain_2027-01-01/`:
+
+- `chain_bc3.py` runs the whole animation part by part (`anim_local.py` makes one part). Before a 4-move the diagram is
+  adjusted once, so that the arc moves after it need no tidying between them: `reverse_arcs.py`, `union.py` (the pictures of
+  a part with its arc moves undone), `switch_ends.py` (the ends of the arcs), `backcalc3.py` (the way to the first picture).
+- `redo2.sh` makes the frames and the video: `fin4.sh` (captions, pace, annotation, checks), `fix_own.py`, `endflow.py` (after
+  the last 4-move the diagram is deformed into a circle), `px3.py` (check of the pixels), `../render22.py`.
+- Checks and measurements: `check16.py` (all diagrams of the sequence occur in the frames, in their order), `ud20.py` (over and
+  under in every frame), `qscan.py` (distances between strands), `end_scan.py`, `end_gap.py`, `end_sheet.py` (the ends of the arcs).
+
+These are the working programs as they were run, not a program that makes the video with one command: they contain the paths
+`/home/claude/w16` (a working copy with the files of `../first_version/`, `../animation21/`, this folder and `no_slack/`) and
+`/tmp/tight` (the programs of `no_slack/chain_2027-01-01/`) of the machine on which they were run.
+
+## The first animation (2026-12-27)
+
+Same pipeline as `../animation21`, whose modules are needed: run in a copy that holds the `*.py` files and `chain_frames.pkl` of `../first_version`, `../check_moves.py`, the files of
 `animation21/`, and the files of this directory.
 ```
 python3 -c "import build_chain16 as b; b.main('ex16.txt')"        # sequence -> chain16.pkl

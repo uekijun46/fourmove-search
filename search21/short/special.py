@@ -1,5 +1,5 @@
 # N_K(w)=P(K;i,z) with w=iz : N_+ + N_- = w N_0.  x=w^2=-z^2
-import sys; sys.path[:0]=['/home/claude/anti','/home/claude/fourmove-search']
+import sys, os; HERE=os.path.dirname(os.path.abspath(__file__)); sys.path[:0]=[HERE,os.path.join(HERE,'..','..')]
 from hom import *
 import pickle
 def g(l):

@@ -1,7 +1,7 @@
 """Layouts of E_1..E_21 for the figures: (P, z, intervals of the two strands of the twist region)."""
 import sys, pickle, warnings; warnings.filterwarnings('ignore'); sys.argv=['x','w']
-import os; HERE=os.path.dirname(os.path.abspath(__file__)); ROOT=os.path.join(HERE,'..','..'); ANIM=os.path.join(ROOT,'animation21')
-sys.path[:0]=[ANIM,ROOT]; os.chdir(ROOT)      # chain_frames.pkl is read from the root directory
+import os; HERE=os.path.dirname(os.path.abspath(__file__)); ROOT=os.path.join(HERE,'..','..','first_version'); ANIM=os.path.join(HERE,'..','..','animation21')
+sys.path[:0]=[ANIM,ROOT]; os.chdir(ROOT)      # chain_frames.pkl is read from first_version/
 import numpy as np
 import anim21 as T, ribbon as rb
 from relax2 import relax2

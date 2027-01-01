@@ -1,12 +1,12 @@
 cff-version: 1.2.0
-message: "If you use these programs or certificates, please cite the paper below."
-title: "fourmove-search: programs and data for \"Unknotting the 2-cable of the figure-eight knot by 4-moves\""
+message: "If you use these programs or data, please cite the paper below."
+title: "fourmove-search: programs and data for \"Unknotting by 4-moves\""
 authors:
   - family-names: Ueki
     given-names: Jun
     affiliation: Ochanomizu University
-version: "2.0.0"
-date-released: "2026-12-26"
+version: "3.0.0"
+date-released: "2027-01-01"
 license: MIT
 repository-code: "https://github.com/uekijun46/fourmove-search"
 keywords:
@@ -17,9 +17,9 @@ keywords:
   - computer search
 preferred-citation:
   type: article
-  title: "Unknotting the 2-cable of the figure-eight knot by 4-moves"
+  title: "Unknotting by 4-moves"
   authors:
     - family-names: Ueki
       given-names: Jun
-  year: 2026
+  year: 2027
   notes: "Preprint"

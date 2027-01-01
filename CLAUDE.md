@@ -27,8 +27,15 @@ and every claim of 4-move triviality must come with a certificate that passes an
 - Unsolved, fewest crossings reached: T(4,13) 15, T(5,8) 16, T(5,9) 18, T(6,7) 25, 2-cables of 5_2 17 and 19, of 6_1 21,
   of 6_2 22; see `notes/night_2026-12-26.md`.
 - A new sequence goes to `results/moves/` in the format of `check_moves.py` and counts only if that program prints OK.
+- When a file is added or moved, the table "Where to find what" of `README.md` is brought up to date in the same commit.
 
 ## The first version (27 moves, format `fourmove-cert/2`)
+
+Since 2027-01-01 all files of this section are in `first_version/`: the programs that were in the root directory, `cert_*.json`,
+`chain_frames.pkl`, `video_en/`, and the certificates `results/{3,...,14}`, `results/cables`, `results/torus`, `results/*.json`
+(now `first_version/results/...`). Run the commands of this section inside `first_version/`. The root directory keeps
+`check_moves.py`, `check_table_start.py`, `results/moves/`, `paper/`, `search21/`, `animation16/`, `animation21/`, `notes/`;
+the root `README.md` is the guide for readers of the paper (which statement is in which file).
 
 - `cert_fig8_2cable.json`: 27 four-moves taking the (2,-1)-cable of 4_1 (17 crossings) to the unknot.
   The same certificate in the current format is `results/fig8_2cable.json`; `python3 check.py results/*.json`
@@ -85,7 +92,8 @@ The animation packages (scipy and below in `requirements.txt`) are needed only f
 
 ## Rules
 
-1. Never edit an existing `cert_*.json`. New results go to `results/`, one certificate per knot.
+1. Never edit an existing `cert_*.json` (in `first_version/`). New sequences go to `results/moves/`; new certificates of the
+   first version go to `first_version/results/`, one certificate per knot.
 2. A new sequence should be in the format of `check_moves.py` (see above). A certificate of the first version must be in the format `fourmove-cert/2` (see `certlib.py` and `results/fig8_2cable.json`):
    for every step the slot adjacency `D`, the PD code and the move, with `start` (a braid word or a name) and `end`.
    Run `python3 add_witnesses.py CERT` to record Reidemeister witnesses, then `python3 check.py CERT` must print OK.
@@ -95,7 +103,7 @@ The animation packages (scipy and below in `requirements.txt`) are needed only f
    results found so far. Cloud sessions stop after a period of inactivity.
 4. `kbeam.py` uses `Pool(2)`. When running on a machine with more cores, make the pool size a command-line
    option (default `os.cpu_count()`) rather than editing the constant in place.
-5. Do not delete or overwrite the files used by the animation pipeline (`chain_frames.pkl`, `*2.py`, `scene.py`).
+5. Do not delete or overwrite the files used by the animation pipeline (`chain_frames.pkl`, `*2.py`, `scene.py`; in `first_version/`).
 
 ## Known gaps
 
@@ -111,5 +119,5 @@ The animation packages (scipy and below in `requirements.txt`) are needed only f
 - All certificates under `results/` are decided by Reidemeister moves (spherogram or Regina) at every step, so no
   step depends on SnapPy's numerical isometry test or on HFK (full check of 2026-12-22 with SnapPy 3.3.2,
   spherogram 2.4.1, Regina 7.4.1; `requirements.txt` pins these versions because the witness seeds depend on them).
-- `results/*.json` must contain only certificates (`python3 check.py results/*.json` is the quick check); other
-  result files go to subfolders, for example `results/tables/rolfsen_ht.json`.
+- `first_version/results/*.json` must contain only certificates (`python3 check.py results/*.json` inside `first_version/` is the
+  quick check); other result files go to subfolders, for example `first_version/results/tables/rolfsen_ht.json`.
