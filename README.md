@@ -20,7 +20,7 @@ arcs. Nakanishi's 4-move conjecture (1979) says that every knot is changed into 
 | Theorem C (Alexander polynomial modulo a prime) | a proof in the paper; a numerical test of its algebraic step: `search/short/prop_primes.py` |
 | How the sequences were found (Section 3.6), the numbers of Section 6 | `search/` (programs), `notes/` (searches that did not succeed) |
 | The figures | `paper/figure_programs/` |
-| The animation of the sequence of Figure 5 | `animation/` (programs; the video itself is not in the repository) |
+| The animation of the sequence of Figure 5 | `animation/video/` (programs and input data, `make_video.sh`; the video itself is not in the repository) |
 | The LaTeX source | `paper/ju_4move.tex` (English), `paper/ju_4move_ja.tex` (Japanese) |
 
 ## How to check the sequences
@@ -74,8 +74,9 @@ and `27moves` give the number of 4-moves in a sequence. All moves are 4-moves; t
   see its README. `search/short/`: the search for short sequences and the programs for the antiparallel moves.
 - `notes/`: notes on the searches that did not succeed (T(4,13), T(5,8), T(5,9), T(6,7), the 2-cables of 5_2 and of other
   knots); partly in Japanese.
-- `animation/`: the programs of the animation of the sequence of Figure 5. These are the working programs as they were run;
-  see its README.
+- `animation/`: the programs of the animation of the sequence of Figure 5. `animation/video/` holds the programs of the
+  published video with their input data (`bash animation/video/make_video.sh WORK` makes it again); the other folders are
+  the earlier stages of these programs, as they were run; see its README.
 - `earlier_versions/`: the earlier stages of the project. It holds the first search programs, the certificates of the first
   version (another format, checked with SnapPy, spherogram and Regina; about 60000 files for the knots with at most 14
   crossings), the drawing modules used by the figures and the animations, and the programs of the animation of the earlier

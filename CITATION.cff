@@ -5,7 +5,7 @@ authors:
   - family-names: Ueki
     given-names: Jun
     affiliation: Ochanomizu University
-version: "3.0.0"
+version: "1.0.0"
 date-released: "2027-01-01"
 license: MIT
 repository-code: "https://github.com/uekijun46/fourmove-search"

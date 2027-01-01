@@ -10,7 +10,7 @@ This folder holds the first stage of the project, as it was in the root director
   `anim_build2.py`, `scene.py`, `chain_frames.pkl`, ...), which the figures of the paper (`../paper/figure_programs/`) and
   the animations (`animation_v21moves/`, `../animation/`) still use;
 - `animation_v21moves/`: the programs of the animation of the version with 21 four-moves, whose modules the
-  present animation (`../animation/`) uses;
+  animations of the present version (`../animation/`) use (`../animation/video/` has its own copies);
 - `video_en/`: the texts of the first video; `burau_check.py`, `geom_check21.py`: two checks of the second version of the paper.
 
 **The paper does not depend on this folder.** Its sequences are in `../results/moves/` and are checked by

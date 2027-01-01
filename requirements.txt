@@ -11,3 +11,6 @@ scikit-image
 cairocffi
 imageio-ffmpeg
 Pillow
+matplotlib              # animation/video only (paths and polygons)
+opencv-python-headless  # animation/video only (pictures, checks of the pixels)
+# animation/video also needs the program ffmpeg and the font "Noto Sans CJK JP" (captions in Japanese)

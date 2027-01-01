@@ -22,8 +22,10 @@ and every claim of 4-move triviality must come with a certificate that passes an
   `--table` after `xz -dk`, 3 minutes). Run this first in a new session.
 - `search/`: the current search (4-moves on twist regions with k >= 2, arc moves, best-first with a weight on the class of the
   Alexander polynomial). `search/short/`: the search for short sequences and the programs for the antiparallel
-  results. `animation/`: the current animation (16 four-moves; `earlier_versions/animation_v21moves/`: the one of the version
-  with 21 four-moves). In names, write `21moves` or `v21moves` for the number of 4-moves, never a bare `21` or `21-moves`
+  results. `animation/video/`: the programs and input data of the published video (16 four-moves, 4 min 59 s;
+  `bash animation/video/make_video.sh WORK` makes it again, see its README; do not change these programs without running it
+  again and comparing the frames); the other folders of `animation/` are the earlier stages, as they were run
+  (`earlier_versions/animation_v21moves/`: the animation of the version with 21 four-moves). In names, write `21moves` or `v21moves` for the number of 4-moves, never a bare `21` or `21-moves`
   (that reads like a kind of move). `paper/`: the current
   paper (English and Japanese).
 - Unsolved, fewest crossings reached: T(4,13) 15, T(5,8) 16, T(5,9) 18, T(6,7) 25, 2-cables of 5_2 17 and 19, of 6_1 21,
